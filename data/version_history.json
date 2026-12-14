@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgriTwin Cyber-Physical Version & Governance Registry",
+  "platform": "AgriTwin (Master Suite)",
+  "current_version": "3.1.0",
+  "release_channel": "stable",
+  "last_updated": "2026-11-17",
+  "protocol": {
+    "name": "SemVer Ciberfísico (Cyber-Physical Semantic Versioning)",
+    "rules": {
+      "MAJOR": "Salto Arquitectónico o Ruptura del Modelo Biofísico (X.0.0). Cambios estructurales en el gemelo, reemplazo de modelos matemáticos base (ej. migración de FAO-56 plano a Richards 1D / Campbell / MONICA, o incorporación de contratos OGC EDR / WFS3 / STA). Rompe retrocompatibilidad con esquemas anteriores.",
+      "MINOR": "Ampliación Funcional y Nuevas Capas Biofísicas (0.Y.0). Incorporación retrocompatible de nuevas capacidades: adición de predios piloto, subcuencas DGA, nuevas capas raster (NDRE, NDWI), integración de algoritmos de optimización de riego o nuevos sensores IoT sin alterar esquemas base.",
+      "PATCH": "Parches de Corrección y Actualizaciones Gráficas / Shaders Predio 3D (0.0.Z). Modificaciones de renderizado en Three.js / WebGL, shaders de follaje procedural, curvas de nivel visuales, texturizado PBR, ajustes de paleta (ej. Thermal Twilight), correcciones de CSS/UI, calibración de labels y corrección de bugs menores en frontend/backend."
+    },
+    "predio_3d_clarification": "El gemelo digital predial ('Predio 3D') cuenta con iteraciones de refinamiento sensorial y gráfico continuo. Bajo el SemVer Ciberfísico, las mejoras en iluminación PBR, postprocesado WebGL, shaders de follaje y curvas de nivel no alteran el motor biofísico de fondo ni las APIs, por lo que se catalogan formalmente como 'Patches Gráficos' (0.0.Z) dentro de la versión de generación activa (ej. v3.0.1 -> v3.0.4)."
+  },
+  "generations": [
+    {
+      "generation": "Gen 1",
+      "version_range": "1.0.0 - 1.4.2",
+      "codename": "Basal / Vibe-coded",
+      "period": "Enero 2024 - Junio 2024",
+      "status": "deprecated",
+      "description": "Versión fundacional basada en maquetas estáticas, datos tabulares locales simulados y estimación empírica simplificada.",
+      "milestones": [
+        "Prototipo exploratorio de interfaz predial con render inicial de parcelas.",
+        "Cálculo estático de requerimientos hídricos con FAO-56 monofactorial plano.",
+        "Ausencia de acoplamiento de caudales de cuenca ni asimilación satelital en tiempo real.",
+        "Monolito prototípico en Node.js sin contratos tipados ni estándares geoespaciales abiertos."
+      ]
+    },
+    {
+      "generation": "Gen 2",
+      "version_range": "2.0.0 - 2.5.1",
+      "codename": "Doctrina DestinE & Comando C2",
+      "period": "Julio 2024 - Octubre 2024",
+      "status": "legacy_active",
+      "description": "Consolidación de la doctrina Destination Earth (DestinE), asimilación multiescala satelital (Sentinel-1/2, ERA5-Land), 8 Momentos Operacionales y Matriz de Riesgo C2 R = (H x V)/100.",
+      "milestones": [
+        "Integración de series temporales de caudales observados DGA (estaciones Río Loncomilla / Maule) 2013-2020.",
+        "Pipeline de Hindcast de inundaciones validado con Sentinel-1 SAR (Nash-Sutcliffe NSE > 0.82).",
+        "Incorporación de la Matriz C2 (Command & Control) para alerta temprana y gobernanza táctica predial/cuenca.",
+        "Arquitectura de Sombra Digital con resiliencia en terreno rural (tolerancia a caídas de red)."
+      ]
+    },
+    {
+      "generation": "Gen 3",
+      "version_range": "3.0.0 - 3.1.0",
+      "codename": "Multi-referente Científico & Tactical Field Intelligence",
+      "period": "Noviembre 2026 - Presente",
+      "status": "active_production",
+      "description": "Unificación de la física de cultivos MONICA (ZALF), Richards 1D con retención de Campbell, meta-modelos Surrogate RL (Konya), buffer WAL circular SPIFFS para IoT, y pila geoespacial nativa OGC (EDR, WFS 3.0, STA-Lite, STAC 1.0.0 / COG) bajo servidor monolítico único en puerto 7777.",
+      "milestones": [
+        "Motor Richards 1D y acoplamiento hidráulico tridimensional (ZALF MONICA) operando a 60 FPS en navegador mediante WASM/Surrogate RL.",
+        "Stack OGC nativo en server.cjs: /api/ogc/edr, /api/ogc/features, /api/ogc/sta, /api/ogc/stac.",
+        "Compatibilidad con IDE Chile / SNIT (EPSG:4326 y EPSG:32719 UTM 19S) para interoperabilidad nacional.",
+        "Módulo 9 y Módulo 8 en el Vault: Documentación viva de estándares OGC y visor de changelog de versiones.",
+        "Almacenamiento tipado dual: Base biofísica Common Core vs. Bóvedas privadas Multi-Tenant de predios.",
+        "Migración 8.2-B (v3.1.0): Malla Hexagonal H3 ZALF (AMR N1-N4) con pipeline de 4 pasos (DEM 30m, ISRIC SoilGrids Saxton/Campbell, Sentinel-2 NDMI Feddes y Richards 1D).",
+        "Scrubber Temporal Unificado Windy 168h con meteograma multi-variable (14 parámetros climáticos y edafológicos horario) y modo compacto 44px.",
+        "Herramientas de acción interactiva en lienzo: Trazado ROI con cálculo CutSheetRX (desmonte, terraplén, drenaje), perfil transversal y calicata 1D instantánea.",
+        "Transición cinematográfica de cortinas de nubes laterales y sincronización bidireccional de geometría, coordenadas y línea de tiempo entre Visor Satelital y Gemelo Predial 3D."
+      ]
+    }
+  ],
+  "components_status": {
+    "agritwin-platform": {
+      "version": "3.0.0",
+      "target_port": 7777,
+      "state": "active_production"
+    },
+    "agritwin-cuenca": {
+      "version": "3.0.0",
+      "engine": "BasinHydrologyEngine + DestinE ERA5-Land",
+      "state": "stable"
+    },
+    "agritwin-predio-3d": {
+      "version": "3.0.4",
+      "engine": "Three.js r128 + Custom Shaders",
+      "state": "stable",
+      "patch_history": [
+        {
+          "patch": "3.0.1",
+          "description": "Iluminación PBR y sombras dinámicas direccionales según acimut solar."
+        },
+        {
+          "patch": "3.0.2",
+          "description": "Follaje procedural y optimización de LOD para especies leñosas y pasturas."
+        },
+        {
+          "patch": "3.0.3",
+          "description": "Superposición visual de curvas de nivel, líneas de escorrentía Keyline y cotas topográficas."
+        },
+        {
+          "patch": "3.0.4",
+          "description": "Paleta cromática 'Thermal Twilight', supresión de elementos residuales de IA y render monocromo/editorial."
+        }
+      ]
+    },
+    "agritwin-monica-surrogate": {
+      "version": "3.0.0",
+      "engine": "Richards 1D + Campbell + Neural Surrogate",
+      "state": "production_active"
+    },
+    "agritwin-ogc-stack": {
+      "version": "3.0.0",
+      "engine": "OGC EDR / WFS3 / STA-Lite / STAC 1.0.0",
+      "state": "production_active"
+    },
+    "tactical_surface_amr": {
+      "version": "3.1.0",
+      "status": "active",
+      "standard": "H3 Hexagonal / OGC Features / EDR",
+      "description": "Malla Adaptativa Multiescala N1-N4 con interpolación Richards 1D"
+    },
+    "cutsheetrx_engine": {
+      "version": "3.1.0",
+      "status": "active",
+      "standard": "Microtopographic Earthwork & Kinematic Overland",
+      "description": "Cálculo de desmonte/terraplén, índice de acumulación de flujo y desagües naturales"
+    },
+    "windy_weather_scrubber": {
+      "version": "3.1.0",
+      "status": "active",
+      "standard": "ECMWF / Open-Meteo 14-Param",
+      "description": "Línea temporal continua de 168 horas con meteograma desplegable"
+    }
+  }
+}

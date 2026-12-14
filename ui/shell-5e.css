@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   5E Quinto Elemento — Cáscara Profesional de 2 Niveles (`shell-5e.css`)
+   Separa variables del Marco (--e5-chrome-*) y de la Hoja de Lectura (--e5-*).
+   Default: "Grafito & Papel" (Marco Grafito & Ámbar oscuro + Hoja Clara nítida).
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+:root,
+html[data-5e-theme="grafito-papel"] {
+  /* Marco Oscuro (Cabecera 48px + Sidebar 224px) */
+  --e5-chrome-bg: #121318;
+  --e5-chrome-hover: #1c1e26;
+  --e5-chrome-border: rgba(255, 255, 255, 0.10);
+  --e5-chrome-text: #f8fafc;
+  --e5-chrome-muted: #a1a1aa;
+  --e5-chrome-accent: #f59e0b;
+  --e5-chrome-accent-soft: rgba(245, 158, 11, 0.16);
+  --e5-chrome-accent-border: rgba(251, 191, 36, 0.45);
+  /* Hoja de Lectura Clara (Nivel 1 #e5Main) */
+  --e5-bg: #f4f5f7;
+  --e5-panel: #ffffff;
+  --e5-card: #ffffff;
+  --e5-card-hover: #f8fafc;
+  --e5-border: #d4d8e0;
+  --e5-accent: #b45309;
+  --e5-accent-soft: rgba(180, 83, 9, 0.10);
+  --e5-accent-border: rgba(180, 83, 9, 0.38);
+  --e5-text: #0f172a;
+  --e5-muted: #475569;
+  --e5-ok: #047857;
+  --e5-warn: #b45309;
+  --e5-crit: #b91c1c;
+  --e5-water: #0369a1;
+}
+
+html[data-5e-theme="grafito"] {
+  --e5-chrome-bg: #141519;
+  --e5-chrome-hover: #22252d;
+  --e5-chrome-border: rgba(255, 255, 255, 0.12);
+  --e5-chrome-text: #f8fafc;
+  --e5-chrome-muted: #a1a1aa;
+  --e5-chrome-accent: #f59e0b;
+  --e5-chrome-accent-soft: rgba(245, 158, 11, 0.16);
+  --e5-chrome-accent-border: rgba(251, 191, 36, 0.48);
+  --e5-bg: #0c0c0e;
+  --e5-panel: #141519;
+  --e5-card: #1a1c22;
+  --e5-card-hover: #22252d;
+  --e5-border: rgba(255, 255, 255, 0.12);
+  --e5-accent: #f59e0b;
+  --e5-accent-soft: rgba(245, 158, 11, 0.16);
+  --e5-accent-border: rgba(251, 191, 36, 0.48);
+  --e5-text: #f8fafc;
+  --e5-muted: #a1a1aa;
+  --e5-ok: #22c55e;
+  --e5-warn: #fbbf24;
+  --e5-crit: #ef4444;
+  --e5-water: #38bdf8;
+}
+
+html[data-5e-theme="terreno"] {
+  --e5-chrome-bg: #ffffff;
+  --e5-chrome-hover: #f1f5f9;
+  --e5-chrome-border: #cbd5e1;
+  --e5-chrome-text: #0f172a;
+  --e5-chrome-muted: #475569;
+  --e5-chrome-accent: #0369a1;
+  --e5-chrome-accent-soft: rgba(3, 105, 161, 0.10);
+  --e5-chrome-accent-border: rgba(3, 105, 161, 0.38);
+  --e5-bg: #f1f5f9;
+  --e5-panel: #ffffff;
+  --e5-card: #ffffff;
+  --e5-card-hover: #f8fafc;
+  --e5-border: #cbd5e1;
+  --e5-accent: #0369a1;
+  --e5-accent-soft: rgba(3, 105, 161, 0.11);
+  --e5-accent-border: rgba(3, 105, 161, 0.40);
+  --e5-text: #0f172a;
+  --e5-muted: #475569;
+  --e5-ok: #047857;
+  --e5-warn: #b45309;
+  --e5-crit: #b91c1c;
+  --e5-water: #0369a1;
+}
+
+/* Cabecera fija superior (48px) — usa variables del Marco */
+#e5Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 950;
+  background: var(--e5-chrome-bg);
+  border-bottom: 1px solid var(--e5-chrome-border);
+  color: var(--e5-chrome-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#e5Header .e5-btn {
+  background: var(--e5-chrome-hover);
+  border-color: var(--e5-chrome-border);
+  color: var(--e5-chrome-text);
+}
+
+#e5Header .e5-pill {
+  background: var(--e5-chrome-accent-soft);
+  border-color: var(--e5-chrome-accent-border);
+  color: var(--e5-chrome-text);
+}
+
+/* Sidebar Izquierdo Nivel 1 (224px, plegable a 56px en modo Mapa) — usa variables del Marco */
+#e5Sidebar {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  bottom: 0;
+  width: 224px;
+  z-index: 940;
+  background: var(--e5-chrome-bg);
+  border-right: 1px solid var(--e5-chrome-border);
+  color: var(--e5-chrome-text);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: width 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-5e-mode="map"] #e5Sidebar { width: 56px; }
+html[data-5e-mode="map"] #e5Sidebar .e5-nav-label,
+html[data-5e-mode="map"] #e5Sidebar .e5-footer-text { display: none; }
+html[data-5e-mode="map"] #e5Sidebar .e5-nav-btn { justify-content: center; padding: 0; }
+
+#e5NavList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.e5-nav-btn {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--e5-chrome-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.e5-nav-btn:hover {
+  color: var(--e5-chrome-text);
+  background: var(--e5-chrome-hover);
+}
+
+.e5-nav-btn.active {
+  color: var(--e5-chrome-text);
+  background: var(--e5-chrome-accent-soft);
+  border-color: var(--e5-chrome-accent-border);
+}
+
+/* Área principal de Nivel 1 (Hoja de Lectura) */
+#e5Main {
+  position: fixed;
+  top: 48px;
+  left: 224px;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: var(--e5-bg);
+  color: var(--e5-text);
+  overflow-y: auto;
+  padding: 22px 26px 44px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-5e-mode="map"] #e5Main { display: none !important; }
+
+/* Nivel 2: Mapa de Cuenca Intacto — acoplado al borde exacto de 56px sin solapamiento */
+html[data-product="satelite"][data-5e-shell="on"][data-5e-mode="map"] #view-territory {
+  display: block !important;
+  position: fixed !important;
+  top: 48px !important;
+  left: 56px !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 880 !important;
+}
+
+html[data-product="satelite"][data-5e-shell="on"][data-5e-mode="map"] #territorialSidebar {
+  left: 56px !important;
+  top: 48px !important;
+  bottom: 0 !important;
+  z-index: 910 !important;
+}
+
+html[data-product="satelite"][data-5e-shell="on"][data-5e-mode="map"] #btnExpandTerritorialSidebar {
+  left: 56px !important;
+  z-index: 915 !important;
+}
+
+html[data-product="satelite"][data-5e-shell="on"][data-5e-mode="map"] #cuencaWindyTimelineScrubber {
+  left: 504px !important;
+  z-index: 905 !important;
+}
+
+/* Componentes internos de Nivel 1 */
+.e5-card {
+  background: var(--e5-card);
+  border: 1px solid var(--e5-border);
+  border-radius: 10px;
+  padding: 15px 18px;
+}
+
+.e5-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--e5-border);
+  background: var(--e5-card);
+  color: var(--e5-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.e5-btn:hover {
+  background: var(--e5-card-hover);
+  border-color: var(--e5-accent-border);
+}
+
+.e5-btn-primary {
+  background: var(--e5-accent);
+  border-color: var(--e5-accent);
+  color: #ffffff;
+}
+
+.e5-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--e5-accent);
+}
+
+.e5-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.e5-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid var(--e5-border);
+  background: var(--e5-accent-soft);
+  color: var(--e5-text);
+}
+
+.e5-dropdown {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  min-width: 240px;
+  background: var(--e5-chrome-bg);
+  border: 1px solid var(--e5-chrome-border);
+  color: var(--e5-chrome-text);
+  border-radius: 10px;
+  padding: 6px;
+  z-index: 980;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.e5-hidden { display: none !important; }

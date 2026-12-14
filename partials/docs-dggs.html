@@ -1,0 +1,83 @@
+<div class="p-6 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">ESTÁNDAR OGC DGGS / H3 · AGRITWIN v3.3.0 POST-MIGRACIÓN</span>
+                            <h3 class="text-lg font-serif font-bold text-stone-900 mt-1">Integración Multiresolución (DGGS / H3), Estándar Híbrido y Asimilación Kalman</h3>
+                        </div>
+                        <span class="text-xs font-mono text-stone-500">122.070 ha · Maule Sur</span>
+                    </div>
+                    <p class="text-xs text-stone-700 leading-relaxed">
+                        A diferencia de plataformas que mezclan grillas crudas de distinta escala (el problema clásico <strong>COSP — Change of Support Problem</strong> y <strong>MAUP</strong>), <strong>AgriTwin v3.3.0</strong> adopta el <strong>Estándar Híbrido de la industria geoespacial</strong>:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-1.5">
+                            <div class="font-mono font-bold text-sky-900">1. Campos Continuos (Atmósfera, Helada, Viento, NDVI)</div>
+                            <p class="text-stone-700 leading-relaxed">Renderizado continuo con desaturación satelital B&amp;N (<em>Patrón Windy</em>) y rampas perceptualmente uniformes (<em>Fabio Crameri</em>) para variables meteorológicas y espectrales sin bordes artificiales.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-1.5">
+                            <div class="font-mono font-bold text-emerald-900">2. Grilla Discreta H3 (Suelo, MONICA 1D, Aptitud y Kalman)</div>
+                            <p class="text-stone-700 leading-relaxed">Teselación hexagonal oficial (<code>h3-js</code>, 0 huecos): <strong>358 hexágonos Res 7</strong> (~516 ha) en macro-cuenca, subdivididos dinámicamente a <strong>Res 8</strong> (~74 ha) y <strong>Res 9</strong> (~10,5 ha, pivote compatible con ISRIC SoilGrids 250 m), mostrando el borde del hexágono padre al clic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3">
+                    <h4 class="text-sm font-serif font-bold text-stone-900">Matriz de Soporte Espacial y Reglas de Remuestreo (v3.3.0)</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-[#FAF7F2] border-b border-[#E7DAC6] font-mono text-[10.5px] text-stone-600 uppercase">
+                                    <th class="p-2.5">Fuente / Motor Real</th>
+                                    <th class="p-2.5">Resolución Nativa</th>
+                                    <th class="p-2.5">Nivel H3 / Capa</th>
+                                    <th class="p-2.5">Regla de Remuestreo</th>
+                                    <th class="p-2.5">Modo de Ejecución</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#F0E7D8] text-stone-700">
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">Open-Meteo / ERA5</td>
+                                    <td class="p-2.5 font-mono">~9 km (0.1°)</td>
+                                    <td class="p-2.5">Res 7 (Padre) + Continuo</td>
+                                    <td class="p-2.5">Downscaling físico (-0,65 °C/100 m) + balance radiativo Stefan-Boltzmann / Brutsaert + HAND.</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-bold">⚡ En vivo (:7777)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">ISRIC SoilGrids 2.0</td>
+                                    <td class="p-2.5 font-mono">250 m (0–30 cm)</td>
+                                    <td class="p-2.5">Res 9 (Pivote Suelo)</td>
+                                    <td class="p-2.5">Consulta REST por centroide H3 con caché persistente en disco y respaldo regional explícito.</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-bold">⚡ En vivo + Caché</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">MONICA Richards 1D (Campbell + Feddes + C/N)</td>
+                                    <td class="p-2.5 font-mono">Columna 1D multicapa</td>
+                                    <td class="p-2.5">Clic en celda H3 + Virtuales</td>
+                                    <td class="p-2.5"><strong>Reemplaza el antiguo modelo de cubeta única:</strong> resuelve gradiente mátrico, anoxia Feddes y nitrato por estrato usando textura SoilGrids.</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-bold">⚡ En vivo (:7777)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">Sentinel-2 L2A (STAC COG)</td>
+                                    <td class="p-2.5 font-mono">10 m – 20 m</td>
+                                    <td class="p-2.5">Cuarteles + Pasadas STAC</td>
+                                    <td class="p-2.5">Agregación zonal (NDVI, NDWI, NDMI) + catálogo de pasadas limpias (<code>/api/sat/stac/passes</code>).</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-bold">⚡ En vivo (:7777)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">Asimilación Kalman (<code>assimilateObservation</code>)</td>
+                                    <td class="p-2.5 font-mono">Puntual (0 m · Sonda/Calicata)</td>
+                                    <td class="p-2.5">Corrección <em>prior → posterior</em></td>
+                                    <td class="p-2.5">Construye línea base con clima+satélite+suelo y corrige sesgo al ingresar lecturas físicas LoRa/terreno.</td>
+                                    <td class="p-2.5 font-mono text-emerald-700 font-bold">⚡ En vivo (:7777)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-mono font-bold text-stone-900">Flujo D8 DEM · Rothermel 2D · Saint-Venant 2D · Theobald</td>
+                                    <td class="p-2.5 font-mono">12,5 m (~7,8M píxeles)</td>
+                                    <td class="p-2.5">Capas vector/tile servidas al instante</td>
+                                    <td class="p-2.5">Precalculado en batch (Python/GDAL/GEE) y servido como <code>data/precomputed/*.geojson</code> (&lt;100 ms al usuario).</td>
+                                    <td class="p-2.5 font-mono text-amber-700 font-bold">🗺️ Precalculado (Offline)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>

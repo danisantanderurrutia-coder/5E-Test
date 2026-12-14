@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "orchestrator": "scripts/offline-pipelines/run_all.py",
+  "updatedAt": "2026-12-06T10:02:19.567586+00:00",
+  "total_duration_s": 0.33,
+  "summary": {
+    "ok": 5,
+    "planned": 0,
+    "error": 0
+  },
+  "steps": [
+    {
+      "id": "step_01_h3_dem_hand",
+      "title": "DEM Real + Pendiente + HAND por Celda H3 (Res 7 Cuenca + Res 9 Meniel)",
+      "status": "ok",
+      "output_file": "agritwin/data/precomputed/h3_dem_hand.json",
+      "size_bytes": 77459,
+      "sha256_16": "15be66f10678b8cd",
+      "last_run_at": "2026-12-05T13:18:37.912399+00:00",
+      "duration_s": 2.6,
+      "source": "🛰️ Copernicus DEM GLO-90 (Open-Meteo Elevation API) · Precalculado Offline por celda H3",
+      "counts": {
+        "res7": 358,
+        "res9_meniel": 163,
+        "total_cells": 521
+      },
+      "summary": {
+        "elev_min_m": 138.0,
+        "elev_max_m": 1187.0,
+        "hand_p10_zero_cells": 17
+      },
+      "consumers": [
+        "GET /api/h3/basin",
+        "GET /api/h3/cell/:h3Id",
+        "GET /api/simulation/frost"
+      ],
+      "last_checked_at": "2026-12-06T10:02:19.239209+00:00"
+    },
+    {
+      "id": "step_02_d8_drainage",
+      "title": "Red de Drenaje Acumulado D8 + Insolación DEM (ALOS PALSAR 12.5m)",
+      "status": "ok",
+      "output_file": "agritwin/data/precomputed/d8_drainage_basin.geojson",
+      "size_bytes": 43769,
+      "sha256_16": "a74533e97c7abeae",
+      "last_run_at": "2026-12-06T10:02:19.339887+00:00",
+      "duration_s": 0.1,
+      "source": "Simulación Física D8 sobre Copernicus DEM 90m (Malla H3 Res 7)",
+      "counts": {
+        "segments": 132,
+        "max_acc_cells": 60
+      },
+      "summary": null,
+      "consumers": [
+        "📐 Keyline & Terreno (Capa D8/Insolación)"
+      ]
+    },
+    {
+      "id": "step_03_rothermel_2d",
+      "title": "Grilla de Combustible & Propagación Rothermel 2D (122.070 ha)",
+      "status": "ok",
+      "output_file": "agritwin/data/precomputed/rothermel_fuel_grid.geojson",
+      "size_bytes": 212648,
+      "sha256_16": "7fcbc02e6c96eea8",
+      "last_run_at": "2026-12-06T10:02:19.422893+00:00",
+      "duration_s": 0.08,
+      "source": "Simulación Física Rothermel 2D (viento estival 25 km/h + DEM Copernicus)",
+      "counts": {
+        "cells": 358,
+        "high_risk_cells": 108
+      },
+      "summary": null,
+      "consumers": [
+        "⚡ Riesgos Climáticos (Incendios WUI)"
+      ]
+    },
+    {
+      "id": "step_04_saint_venant_2d",
+      "title": "Manchas de Inundación Saint-Venant 2D (Tr = 10, 50, 100 años)",
+      "status": "ok",
+      "output_file": "agritwin/data/precomputed/saint_venant_flood_zones.geojson",
+      "size_bytes": 47527,
+      "sha256_16": "438e1a4ef613e35c",
+      "last_run_at": "2026-12-06T10:02:19.495353+00:00",
+      "duration_s": 0.07,
+      "source": "Simulación Hidráulica Saint-Venant / HAND-Manning (Tr = 10, 50, 100 años)",
+      "counts": {
+        "flood_cells": 94,
+        "Tr10": 20,
+        "Tr50": 19,
+        "Tr100": 55
+      },
+      "summary": null,
+      "consumers": [
+        "⚡ Riesgos Climáticos (Inundaciones)"
+      ]
+    },
+    {
+      "id": "step_05_theobald_corridors",
+      "title": "Corredores Ecológicos Least-Cost Paths (Theobald / Landscapen)",
+      "status": "ok",
+      "output_file": "agritwin/data/precomputed/theobald_corridors.geojson",
+      "size_bytes": 2647,
+      "sha256_16": "3bba1b916a4e04e5",
+      "last_run_at": "2026-12-06T10:02:19.567576+00:00",
+      "duration_s": 0.07,
+      "source": "Simulación de Conectividad Theobald / Least-Cost Path (Malla H3 + HAND)",
+      "counts": {
+        "corridors": 3
+      },
+      "summary": null,
+      "consumers": [
+        "🛰️ Capas SIG & Satélite (Biodiversidad)"
+      ]
+    }
+  ]
+}

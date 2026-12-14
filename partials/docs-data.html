@@ -1,0 +1,1306 @@
+<!-- Header Principal: Fuentes de Datos Territoriales & Doctrina de Ingesta Desacoplada -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-sky-50 via-white to-emerald-50 border border-sky-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-sans">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-700 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            📡
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-100 text-sky-900 border border-sky-300">TRL 8 OPERACIONAL</span>
+                                <span class="text-xs text-stone-400">•</span>
+                                <span class="text-xs font-mono text-emerald-700 font-bold">7 Fuentes Oficiales</span>
+                                <span class="text-xs text-stone-400">•</span>
+                                <span class="text-xs font-mono text-blue-700 font-semibold">STAC COGs &amp; REST APIs</span>
+                                <span class="text-xs text-stone-400">•</span>
+                                <span class="text-xs font-mono text-amber-700 font-bold">On-Demand Clipping</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-stone-900 font-serif">
+                                5. Fuentes de Datos Territoriales, APIs &amp; Datasets
+                            </h3>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-1 max-w-4xl leading-relaxed">
+                                Catálogo institucional de los 7 proveedores de teledetección satelital, agrometeorología, hidrometría y edafología global acoplados al gemelo digital. Cada fuente cuenta con su reseña histórica, parámetros de captura y pipeline de recorte predial bajo demanda.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs shrink-0 w-full md:w-auto flex-wrap">
+                        <button onclick="switchMasterView('dashboard'); switchAdminTab('profile');" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
+                            <span>📋</span> <span>Pasaporte del Predio (Expediente) ➔</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUBMÓDULO 1: CATÁLOGO CANÓNICO DE PROVEEDORES OFICIALES (7 FICHAS CON HISTORIA & FOTO) -->
+                <div class="space-y-4 font-sans">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">🏛️</span>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-900 font-mono uppercase tracking-wider">Catálogo Institucional de Proveedores &amp; Reseñas Históricas</h4>
+                                <p class="text-[11px] text-stone-500">Haz clic en cualquier organismo para inspeccionar en vivo el payload JSON extraído, su protocolo de ingesta y utilidad agronómica.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 font-bold flex items-center gap-1.5 shadow-2xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>8 Organismos Auditados</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de 7 Tarjetas Clickeables -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                        <!-- Ficha 1: DGA-MOP -->
+                        <div onclick="inspectDataSource('dga')" id="source-card-dga" class="source-provider-card ring-2 ring-emerald-600 border-emerald-600 bg-emerald-50/15 p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-md space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/dga_logo.jpg" alt="DGA-MOP Chile" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">DGA-MOP Chile</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fundado en 1969 • Chile 🇨🇱</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded border border-blue-200 shrink-0">API REST</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Creada bajo la Ley 16.640 de Reforma Agraria (1969) para fiscalizar las aguas de Chile. Opera la red fluviométrica nacional y el Banco Nacional de Aguas (BNA).
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Estación Piloto:</b> Longaví en El Canelo (07354002-1)</div>
+                                    <div><b>Variables:</b> Caudal ($m^3/s$), Nivel ($m$), Pozos SHAC</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 2: ISRIC SoilGrids 2.0 -->
+                        <div onclick="inspectDataSource('isric')" id="source-card-isric" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/isric_museum_thumb.jpg" alt="ISRIC World Soil Museum" class="max-w-full max-h-full object-cover rounded-lg">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">ISRIC SoilGrids 2.0</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fund. 1966 • Países Bajos 🇳🇱</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-200 shrink-0">WCS / REST</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Fundado en 1966 por la UNESCO y el ISSS en Wageningen. Custodio del World Soil Museum. Modela propiedades globales del suelo a 250m con bosques aleatorios cuantílicos.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Capas Clave:</b> SOC ($g/kg$), BDOD, Textura, CRF</div>
+                                    <div><b>Stock SOCS:</b> $0\text{-}5\,\text{cm}$ ($16.62\,\text{t C/ha}$ en Meniel)</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 3: Copernicus / Sentinel-2 -->
+                        <div onclick="inspectDataSource('copernicus')" id="source-card-copernicus" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/esa_logo.svg" alt="ESA Copernicus" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">Copernicus Sentinel-2</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fund. 1998 • Europa 🇪🇺</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">STAC / COG</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Programa insignia de la Unión Europea y la ESA. Constelación de satélites multiespectrales (10-20m) con revisita de 5 días para monitoreo de vegetación y agua.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Bandas L2A BOA:</b> 10 bandas ($B02\text{-}B12$)</div>
+                                    <div><b>Índices:</b> NDVI, NDRE, MCARI, NDWI, SAVI</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 4: AGROMET-INIA -->
+                        <div onclick="inspectDataSource('inia')" id="source-card-inia" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/inia_logo.jpg" alt="INIA Chile" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">AGROMET-INIA</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fund. 1964 • Chile 🇨🇱</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">API REST</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Creado en 1964 como el principal instituto de investigación agropecuaria de Chile. Opera la Red Agrometeorológica Nacional con >320 estaciones automáticas.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Estación Longaví:</b> Las Mercedes (ST-342)</div>
+                                    <div><b>Balance FAO-56:</b> $ET_0 = 5.42\,\text{mm/d}$, Radiación</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 5: CONAF / NASA FIRMS -->
+                        <div onclick="inspectDataSource('conaf')" id="source-card-conaf" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/conaf_logo.png" alt="CONAF Chile" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">CONAF &amp; NASA FIRMS</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fund. 1970 • Chile / EE.UU.</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-red-100 text-red-800 px-1.5 py-0.5 rounded border border-red-200 shrink-0">API FIRMS</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> CONAF gestiona los bosques y el combate de incendios desde 1970 (SIDCO). Acoplada a NASA FIRMS (2007) para detección satelital térmica VIIRS/MODIS a 375m.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Sensores:</b> VIIRS 375m &amp; MODIS 1km</div>
+                                    <div><b>Física Pirogénica:</b> Rothermel, Albini (Pavesas)</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 6: ECMWF ERA5-Land -->
+                        <div onclick="inspectDataSource('ecmwf')" id="source-card-ecmwf" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                            <img src="assets/sources/ecmwf_logo.svg" alt="ECMWF" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">ECMWF ERA5-Land</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Fund. 1975 • Europa 🇪🇺</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded border border-purple-200 shrink-0">CDS API</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Creado en 1975 en Reading (Reino Unido). Referente mundial en predicción numérica del clima. ERA5-Land reanaliza el clima terrestre a 9km horario desde 1950.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Capas Vadosas:</b> Humedad en 4 niveles ($0\text{-}289\,\text{cm}$)</div>
+                                    <div><b>Termodinámica:</b> CAPE, Cizalladura vertical $S_{0-6}$</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 7: Red Centinela KioT -->
+                        <div onclick="inspectDataSource('kiot')" id="source-card-kiot" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center shrink-0 shadow-xs text-xl">
+                                            📡
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-emerald-900 transition-colors">Red Centinela KioT</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">2024 • AgriTwin SpA 🇨🇱</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200 shrink-0">LoRaWAN</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Infraestructura sensorial frugal desarrollada por AgriTwin para validar la zona vadosa profunda y pozos APR sin depender de costosas mallas comerciales.
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Hardware:</b> RP2040 / ESP32 + LoRa AU915</div>
+                                    <div><b>Asimilación:</b> Filtro Kalman con Sentinel-2</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-bold group-hover:text-emerald-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload &amp; Operación</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Ficha 8: Copernicus Sentinel-1 SAR (Radar Banda C) -->
+                        <div onclick="inspectDataSource('copernicus_sar')" id="source-card-copernicus-sar" class="source-provider-card p-4 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 flex flex-col justify-between cursor-pointer hover:border-cyan-500 hover:shadow-md transition-all group">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800 p-1 flex items-center justify-center shrink-0 shadow-xs text-xl">
+                                            🛰️
+                                        </div>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-stone-900 font-serif leading-tight group-hover:text-cyan-900 transition-colors">Copernicus Sentinel-1 SAR</h5>
+                                            <span class="text-[10px] font-mono text-stone-500">Banda C (5.4 GHz) • ESA 🇪🇺</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold bg-cyan-100 text-cyan-800 px-1.5 py-0.5 rounded border border-cyan-200 shrink-0">SAR GRD</span>
+                                </div>
+                                <p class="text-[11px] text-stone-600 leading-snug">
+                                    <b>Historia &amp; Misión:</b> Constelación radar de la ESA operativa desde 2014. Su longitud de onda de 5.6 cm penetra la densa nubosidad de los ríos atmosféricos. En agua libre genera retrodispersión especular (&sigma;₀ &lt; -18 dB).
+                                </p>
+                                <div class="p-2 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6] text-[10px] font-mono text-stone-700 space-y-0.5">
+                                    <div><b>Polarización:</b> VV + VH Dual Pol (10m)</div>
+                                    <div><b>Eventos Auditados:</b> Mataquito, Longaví, Ancoa 2023</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-cyan-800 font-bold group-hover:text-cyan-900">
+                                <span class="flex items-center gap-1.5"><span>🔍</span> <span>Ver Payload Radar SAR</span></span>
+                                <span>➔</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISOR OPERACIONAL & MUESTRA DE DATOS EXTRAÍDOS (INTERACTIVO) -->
+                    <div id="dataSourceInspector" class="mt-4 p-4 sm:p-6 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-4 transition-all">
+                        <!-- Cabecera del Inspector -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E7DAC6] pb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                                    <img id="inspectorSourceLogo" src="assets/sources/dga_logo.jpg" alt="Organismo" class="max-w-full max-h-full object-contain">
+                                </div>
+                                <div class="space-y-0.5">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 id="inspectorSourceName" class="text-sm font-bold text-stone-900 font-serif">Dirección General de Aguas (DGA-MOP Chile)</h4>
+                                        <span id="inspectorSourceProtocol" class="text-[10px] font-mono px-2 py-0.5 rounded border bg-blue-100 text-blue-800 border-blue-300">API REST SNIH / BNA</span>
+                                    </div>
+                                    <p id="inspectorSourceCountry" class="text-xs text-stone-500 font-mono">Chile 🇨🇱 • Fundado en 1969</p>
+                                    <p id="inspectorSourceHeadline" class="text-xs text-stone-600 font-sans mt-0.5">Red Hidrométrica Oficial de Cauces Fluviales y Pozos de Agua Subterránea (SHAC)</p>
+                                </div>
+                            </div>
+
+                            <!-- Selector de Pestañas del Inspector -->
+                            <div class="flex items-center gap-1.5 p-1 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] shrink-0 self-start lg:self-auto overflow-x-auto">
+                                <button onclick="setSourceInspectorTab('payload')" id="inspectorTabBtn-payload" class="inspector-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer bg-emerald-800 text-white shadow-xs">
+                                    <span>📑</span> <span>Muestra de Datos (JSON Real)</span>
+                                </button>
+                                <button onclick="setSourceInspectorTab('operation')" id="inspectorTabBtn-operation" class="inspector-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer bg-white text-stone-700 hover:bg-stone-50">
+                                    <span>⚙️</span> <span>Cómo Opera la Fuente</span>
+                                </button>
+                                <button onclick="setSourceInspectorTab('agronomic')" id="inspectorTabBtn-agronomic" class="inspector-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer bg-white text-stone-700 hover:bg-stone-50">
+                                    <span>🌾</span> <span>Guía para el Agricultor</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Barra de Métricas Clave de la Fuente -->
+                        <div id="inspectorSourceMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+
+                        <!-- Contenedor Dinámico de la Pestaña Activa -->
+                        <div id="inspectorTabContent" class="transition-all">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMÓDULO 2: MATRIZ DE COBERTURAS, RESOLUCIONES & LICENCIAS -->
+                <div class="p-5 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3 font-sans">
+                    <div class="flex items-center justify-between border-b border-[#E7DAC6] pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">📋</span>
+                            <div>
+                                <h4 class="text-xs font-bold text-stone-900 font-mono uppercase tracking-wider">Matriz Técnica de Cobertura, Frecuencia &amp; Mecanismos de Ingesta</h4>
+                                <p class="text-[11px] text-stone-500">Detalle comparativo de latencia, resolución espacial y licencia de cada proveedor.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono">
+                            <thead>
+                                <tr class="bg-stone-50 border-b border-stone-200 text-stone-700">
+                                    <th class="py-2.5 px-3 font-bold">Fuente / Institución</th>
+                                    <th class="py-2.5 px-3 font-bold">Ámbito / Jurisdicción</th>
+                                    <th class="py-2.5 px-3 font-bold">Resolución Espacial</th>
+                                    <th class="py-2.5 px-3 font-bold">Frecuencia / Latencia</th>
+                                    <th class="py-2.5 px-3 font-bold">Protocolo de Acceso</th>
+                                    <th class="py-2.5 px-3 font-bold">Licencia de Datos</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100 text-stone-600 text-[11px]">
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">DGA-MOP</td>
+                                    <td class="py-2 px-3">Chile (Nacional)</td>
+                                    <td class="py-2 px-3">Puntual (Estaciones)</td>
+                                    <td class="py-2 px-3 text-emerald-700 font-bold">Horaria / Diaria</td>
+                                    <td class="py-2 px-3">API SNIA / CSV</td>
+                                    <td class="py-2 px-3">Open Data (Gobierno)</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">ISRIC SoilGrids 2.0</td>
+                                    <td class="py-2 px-3">Global (Continentes)</td>
+                                    <td class="py-2 px-3 text-emerald-700 font-bold">250 metros</td>
+                                    <td class="py-2 px-3">Estática (v2.0)</td>
+                                    <td class="py-2 px-3">REST API v2 / WCS</td>
+                                    <td class="py-2 px-3">CC-BY 4.0</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">Copernicus Sentinel-2</td>
+                                    <td class="py-2 px-3">Global Terrestre</td>
+                                    <td class="py-2 px-3 text-emerald-700 font-bold">10 m / 20 m</td>
+                                    <td class="py-2 px-3">5 días (Constelación)</td>
+                                    <td class="py-2 px-3">AWS COGs / STAC</td>
+                                    <td class="py-2 px-3">Copernicus Open Access</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">AGROMET - INIA</td>
+                                    <td class="py-2 px-3">Chile (Agrícola)</td>
+                                    <td class="py-2 px-3">Puntual (380+ EMAs)</td>
+                                    <td class="py-2 px-3 text-emerald-700 font-bold">Horaria continua</td>
+                                    <td class="py-2 px-3">agrometeorologia.cl</td>
+                                    <td class="py-2 px-3">Pública Sectorial</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">CONAF / NASA FIRMS</td>
+                                    <td class="py-2 px-3">Chile / Global</td>
+                                    <td class="py-2 px-3">375 m (VIIRS)</td>
+                                    <td class="py-2 px-3 text-rose-700 font-bold">Tiempo real (~3h)</td>
+                                    <td class="py-2 px-3">FIRMS API / WFS</td>
+                                    <td class="py-2 px-3">NASA Open Data</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">ECMWF ERA5-Land</td>
+                                    <td class="py-2 px-3">Global Terrestre</td>
+                                    <td class="py-2 px-3">~9 km (0.1°)</td>
+                                    <td class="py-2 px-3">Horaria (1950-hoy)</td>
+                                    <td class="py-2 px-3">Copernicus CDS API</td>
+                                    <td class="py-2 px-3">C3S Licence</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50/50">
+                                    <td class="py-2 px-3 font-bold text-stone-900">Red Centinela KioT</td>
+                                    <td class="py-2 px-3">Predio &amp; Cuenca</td>
+                                    <td class="py-2 px-3 text-purple-700 font-bold">Micro-parcela ($0\text{-}60\,\text{cm}$)</td>
+                                    <td class="py-2 px-3 text-purple-700 font-bold">15 minutos</td>
+                                    <td class="py-2 px-3">LoRaWAN / NATS</td>
+                                    <td class="py-2 px-3">Propietaria Predio</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SUBMÓDULO 3: CONSOLA DE SCRIPTS, MODELOS & DATASETS REPRODUCIBLES -->
+
+                <!-- SUBMÓDULO 3: CONSOLA INTEGRADA DE MODELOS & DATASETS REPRODUCIBLES -->
+                <div class="rounded-2xl bg-white border border-[#E7DAC6] shadow-sm overflow-hidden font-sans">
+                    <!-- 1. Header Bar de la Consola con Buscador y Control del Flujo -->
+                    <div class="p-4 sm:p-5 bg-white border-b border-[#E7DAC6] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl shrink-0">
+                                ⚙️
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-stone-900 font-serif">Catálogo Unificado de Modelos Biofísicos &amp; Datasets Territoriales</h3>
+                                <p class="text-xs text-stone-600 mt-0.5">Selecciona cualquier script o dataset en el panel izquierdo para inspeccionar su código, ajustar sus parámetros en el simulador en vivo o exportar sus geometrías.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="togglePipelineFlowDiagram()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-xs font-mono text-stone-700 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs">
+                                <span>📊</span> <span id="pipelineToggleLabel">Ocultar Flujo</span>
+                            </button>
+                            <input type="text" id="scriptSearchInput" oninput="filterScriptsAndDatasets(this.value)" placeholder="🔍 Filtrar scripts o datasets..." class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] text-xs font-mono text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-amber-500 w-52 sm:w-64">
+                        </div>
+                    </div>
+
+                    <!-- 2. Diagrama de Pipeline de Ejecución (Sub-sección colapsable integrada) -->
+                    <div id="pipelineDiagramContainer" class="p-4 sm:p-5 bg-[#FAF7F2] border-b border-[#E7DAC6] space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">📊</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-stone-900 font-mono uppercase tracking-wider">Pipeline de Ejecución &amp; Dependencia de Scripts Biofísicos</h4>
+                                    <p class="text-[11px] text-stone-500">Flujo ordenado desde los inputs geofísicos (DEM / Clima) hasta la gobernanza comunitaria y balance MRV.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto py-2 bg-white p-3 rounded-xl border border-[#E7DAC6]">
+                            <svg viewBox="0 0 940 180" class="w-full min-w-[880px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <filter id="pipeShadow" x="-10%" y="-10%" width="120%" height="130%">
+                                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1C1917" flood-opacity="0.06"/>
+                                </filter>
+                                <marker id="pipeArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                                </marker>
+                                <marker id="pipeArrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+                                </marker>
+                            </defs>
+
+                            <!-- Conectores entre Etapas -->
+                            <path d="M 170 85 L 205 85" stroke="#059669" stroke-width="2.5" marker-end="url(#pipeArr)"/>
+                            <path d="M 355 85 L 390 85" stroke="#059669" stroke-width="2.5" marker-end="url(#pipeArr)"/>
+                            <path d="M 540 85 L 575 85" stroke="#059669" stroke-width="2.5" marker-end="url(#pipeArr)"/>
+                            <path d="M 725 85 L 760 85" stroke="#D97706" stroke-width="2.5" marker-end="url(#pipeArrAmber)"/>
+
+                            <!-- ETAPA 1: INPUTS Y TELEMETRÍA TERRITORIAL -->
+                            <g filter="url(#pipeShadow)">
+                                <rect x="15" y="25" width="155" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+                                <rect x="15" y="25" width="155" height="24" rx="12" fill="#F0F9FF"/>
+                                <text x="24" y="41" fill="#0369A1" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="10">📡 1. INPUTS PRIMARIOS</text>
+                                <text x="24" y="65" fill="#1C1917" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Datasets Base</text>
+                                <text x="24" y="82" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• catastro_10_predios</text>
+                                <text x="24" y="98" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• telemetria_centinela</text>
+                                <text x="24" y="114" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• pozos_apr_longavi</text>
+                                <text x="24" y="132" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">FDR • DGA • OpenMeteo</text>
+                            </g>
+
+                            <!-- ETAPA 2: HIDROLOGÍA & PIRO-CLIMA -->
+                            <g filter="url(#pipeShadow)">
+                                <rect x="205" y="25" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+                                <rect x="205" y="25" width="150" height="24" rx="12" fill="#ECFDF5"/>
+                                <text x="214" y="41" fill="#065F46" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="10">💧 2. CLIMA & RIESGO</text>
+                                <text x="214" y="65" fill="#1C1917" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Motores Macro/Micro</text>
+                                <text x="214" y="82" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">fao56_penman.py</text>
+                                <text x="214" y="96" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="8.5">ET₀ 4.82 mm • Balance</text>
+                                <text x="214" y="114" fill="#D97706" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">canadian_puelche.py</text>
+                                <text x="214" y="128" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="8.5">FWI 48.2 • Alerta 30-30</text>
+                            </g>
+
+                            <!-- ETAPA 3: AMORTIGUACIÓN KEYLINE & INFRAESTRUCTURA -->
+                            <g filter="url(#pipeShadow)">
+                                <rect x="390" y="25" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+                                <rect x="390" y="25" width="150" height="24" rx="12" fill="#F0FDFA"/>
+                                <text x="399" y="41" fill="#0F766E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="10">🌊 3. INFRAESTRUCTURA</text>
+                                <text x="399" y="65" fill="#1C1917" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Keyline & Resiliencia</text>
+                                <text x="399" y="85" fill="#0D9488" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">keyline_buffer.py</text>
+                                <text x="399" y="103" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• Atenuación crecidas</text>
+                                <text x="399" y="119" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• Tranque 18.5k m³</text>
+                                <text x="399" y="133" fill="#0D9488" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="bold">44 Días Autonomía APR</text>
+                            </g>
+
+                            <!-- ETAPA 4: METABOLISMO PREDIAL & PRV VOISIN -->
+                            <g filter="url(#pipeShadow)">
+                                <rect x="575" y="25" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+                                <rect x="575" y="25" width="150" height="24" rx="12" fill="#ECFDF5"/>
+                                <text x="584" y="41" fill="#047857" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="10">🏡 4. PREDIO & VOISIN</text>
+                                <text x="584" y="65" fill="#1C1917" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Manejo Holístico</text>
+                                <text x="584" y="85" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">predio_prv.py</text>
+                                <text x="584" y="103" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• 8 Potreros Rotación</text>
+                                <text x="584" y="119" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9">• Carga 1.8 UGM/ha</text>
+                                <text x="584" y="133" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="bold">Descanso Óptimo 38d</text>
+                            </g>
+
+                            <!-- ETAPA 5: GOBERNANZA DAO & BALANCE CARBONO MRV -->
+                            <g filter="url(#pipeShadow)">
+                                <rect x="760" y="25" width="165" height="120" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+                                <rect x="760" y="25" width="165" height="24" rx="12" fill="#F5F3FF"/>
+                                <text x="769" y="41" fill="#5B21B6" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="10">🤝 5. DAO & CARBONO</text>
+                                <text x="769" y="65" fill="#1C1917" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Gobernanza & MRV</text>
+                                <text x="769" y="82" fill="#7C3AED" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">dao_governance.py</text>
+                                <text x="769" y="96" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="8.5">Voto Cuadrático C = V²</text>
+                                <text x="769" y="114" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">carbon_mrv.py</text>
+                                <text x="769" y="128" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="8.5">+4.8 t CO₂e/ha/año PRV</text>
+                            </g>
+                        </svg>
+                        </div>
+                    </div>
+
+                    <!-- 3. Consola Maestro-Detalle (Workspace Integrado) -->
+                    <div class="p-4 sm:p-6 bg-white">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- PANEL IZQUIERDO: Lista Agrupada de Scripts y Datasets -->
+                    <div class="lg:col-span-4 space-y-4 bg-white p-3.5 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                        
+                        <!-- Categoría 1: Algoritmos & Motores Biofísicos -->
+                        <div class="space-y-1.5">
+                            <div class="text-[10px] font-mono font-bold text-emerald-800 uppercase px-2 py-1 tracking-wider bg-emerald-50/80 rounded-lg flex items-center justify-between border border-emerald-200/60">
+                                <span class="flex items-center gap-1.5">
+                                    <span>⚙️ Algoritmos Biofísicos</span>
+                                </span>
+                                <span>6 Scripts</span>
+                            </div>
+
+                            <button onclick="switchScriptDatasetItem('prv')" id="script-nav-prv" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🏡</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">predio_prv_metabolism.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Pastoreo Voisin & Metabolismo Predial</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded font-bold">Rama 1</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('fao56')" id="script-nav-fao56" class="script-nav-item script-item-active w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">💧</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">fao56_penman_monteith.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Evapotranspiración Diaria y Demanda Riego</div>
+                                </div>
+                                
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('fwi')" id="script-nav-fwi" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🔥</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">canadian_puelche_fwi.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Índice Meteorológico de Incendio Puelche</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">Python</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('keyline')" id="script-nav-keyline" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🌊</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">keyline_hydrology_buffer.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Retención e Infiltración de Crecidas</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded">Python</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('dao')" id="script-nav-dao" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🤝</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">dao_quadratic_governance.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Mecanismo Voice Credits (V²)</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">Python</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('soilgrids')" id="script-nav-soilgrids" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🌱</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">isric_soilgrids_soc.R</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Carbono Orgánico en Suelo (250m) & R geodata</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-cyan-700 bg-cyan-100 px-1.5 py-0.5 rounded font-bold">R / API</span>
+                            </button>
+                            <button onclick="switchScriptDatasetItem('carbon')" id="script-nav-carbon" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">🌿</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">carbon_mrv_biomass.py</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Secuestro de Carbono y Biomasa PRV</div>
+                                </div>
+                                
+                            </button>
+                        </div>
+
+                        <!-- Categoría 2: Datasets Territoriales & Geoespaciales -->
+                        <div class="space-y-1.5 pt-2 border-t border-[#E7DAC6]">
+                            <div class="text-[10px] font-mono font-bold text-sky-800 uppercase px-2 py-1 tracking-wider bg-sky-50/80 rounded-lg flex items-center justify-between border border-sky-200/60">
+                                <span>🗺️ Datasets Geoespaciales</span>
+                                <span>3 Datasets</span>
+                            </div>
+
+                            <button onclick="switchScriptDatasetItem('catastro')" id="script-nav-catastro" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">📍</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">catastro_10_predios.geojson</div>
+                                    <div class="text-[10px] text-stone-500 truncate">Polígonos 508 ha, Roles SII y Derechos</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded">GeoJSON</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('telemetry')" id="script-nav-telemetry" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">📊</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">telemetria_red_centinela.json</div>
+                                    <div class="text-[10px] text-stone-500 truncate">9 Nodos IoT en Vivo (FDR, Caudal, Viento)</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-teal-700 bg-teal-100 px-1.5 py-0.5 rounded">JSON</span>
+                            </button>
+
+                            <button onclick="switchScriptDatasetItem('pozos')" id="script-nav-pozos" class="script-nav-item w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-center gap-2.5">
+                                <span class="text-lg">📡</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-xs text-stone-900 truncate">pozos_apr_acuifero_longavi.json</div>
+                                    <div class="text-[10px] text-stone-500 truncate">5 Pozos APR y Niveles Freáticos</div>
+                                </div>
+                                <span class="text-[9px] font-mono text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">JSON</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PANEL DERECHO: Visor Expandido de Script o Dataset Seleccionado -->
+                    <div class="lg:col-span-8 space-y-6">
+
+                        <!-- SCRIPT 0: PREDIO PRV & METABOLISMO (RAMA 1) -->
+                        <div id="script-detail-prv" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🏡</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">predio_prv_metabolism.py</h3>
+                                        <span class="text-[10px] font-mono text-emerald-800 bg-emerald-100 font-bold px-2 py-0.5 rounded border border-emerald-300">RAMA 1: PREDIO</span>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Modelación Biofísica de Pastoreo Racional Voisin (8 Potreros), Aforo Forrajero y Balance Metabólico Hídrico/Solar (Fundo Meniel 24.8 ha).</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="copyCodeToClipboard('code-prv')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                        <span>📋</span> <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bloque de Código -->
+                            <pre id="code-prv" class="p-4 rounded-xl bg-stone-900 text-emerald-400 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>def calculate_voisin_grazing_rotation(
+    ugm_herd: float = 1.8,
+    rest_days_target: int = 38,
+    num_paddocks: int = 8,
+    total_area_ha: float = 12.8,
+    forage_biomass_kg_ms_ha: float = 2800.0,
+    daily_consumption_pct_pv: float = 0.03
+):
+    """
+    Motor Biofísico de Pastoreo Racional Voisin (Leyes de André Voisin)
+    calibrado para Fundo Meniel (Longaví, Maule Sur - Rama 1: Predio).
+    
+    1ª Ley (Descanso): Permite que la pastura alcance su 'llamarada de crecimiento'.
+    2ª Ley (Ocupación): Tiempo de permanencia breve (&lt; 3 días) para proteger el rebrote.
+    3ª Ley (Carga Máxima): Rendimientos máximos mediante alta densidad instantánea.
+    """
+    effective_pasture_ha = total_area_ha * 0.72  # 9.2 ha netas en 8 potreros (1.15 ha c/u)
+    paddock_area_ha = effective_pasture_ha / num_paddocks
+    
+    # 1 UGM = 450 kg PV. Consumo diario = 3% PV = 13.5 kg MS / UGM / día
+    daily_herd_consumption_kg = ugm_herd * 450.0 * daily_consumption_pct_pv
+    
+    # Días de ocupación por potrero según tiempo de reposo
+    paddocks_resting = num_paddocks - 1
+    occupation_days = max(1.0, round(rest_days_target / paddocks_resting, 1))
+    
+    # Oferta forrajera por potrero (70% eficiencia de consumo no selectivo)
+    forage_available_paddock = paddock_area_ha * forage_biomass_kg_ms_ha * 0.70
+    
+    # Autonomía en días de forraje antes de agotar la reserva
+    days_supportable = round(forage_available_paddock / daily_herd_consumption_kg, 1)
+    
+    # Carga instantánea (UGM/ha) durante el pastoreo
+    instantaneous_stocking_rate = round(ugm_herd / paddock_area_ha, 2)
+    
+    # Metabolismo Casa Tudor, Invernadero y Pozo APR
+    water_home_l_day = 1200.0       # Consumo doméstico 4 habitantes + huerto
+    solar_pv_generation_kwh = 28.5  # 16 módulos bifaciales 550W en cubierta Tudor
+    solar_home_demand_kwh = 14.2    # Consumo residencial + bomba trifásica pozo
+    solar_surplus_kwh = solar_pv_generation_kwh - solar_home_demand_kwh
+    
+    return {
+        "occupation_days_recommended": occupation_days,
+        "days_supportable_per_paddock": days_supportable,
+        "instantaneous_stocking_ugm_ha": instantaneous_stocking_rate,
+        "daily_consumption_kg_ms": round(daily_herd_consumption_kg, 1),
+        "voisin_law_2_compliant": occupation_days &lt;= 3.0,
+        "solar_surplus_kwh_day": round(solar_surplus_kwh, 1),
+        "water_balance_status": "SUPERÁVIT_TRANQUE_18500M3"
+    }</code></pre>
+
+                            <!-- Simulador Interactivo en Vivo -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="flex items-center justify-between border-b border-[#E7DAC6] pb-2">
+                                    <span class="text-xs font-bold text-stone-800 font-mono uppercase flex items-center gap-1.5">
+                                        <span>▶️</span> Simulador Interactivo en Tiempo Real (Rama 1: Predio Meniel)
+                                    </span>
+                                    <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Calibración 24.8 ha / 8 Potreros</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Carga Rebaño (UGM):</span>
+                                            <span id="prv-ugm-val" class="text-amber-800 font-bold">1.8 UGM</span>
+                                        </div>
+                                        <input type="range" id="prv-ugm" min="0.5" max="4.0" step="0.1" value="1.8" class="w-full accent-amber-600 cursor-pointer" oninput="runInteractivePRV()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Descanso Óptimo:</span>
+                                            <span id="prv-rest-val" class="text-emerald-800 font-bold">38 Días</span>
+                                        </div>
+                                        <input type="range" id="prv-rest" min="20" max="60" step="1" value="38" class="w-full accent-emerald-600 cursor-pointer" oninput="runInteractivePRV()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Biomasa Forraje:</span>
+                                            <span id="prv-biomass-val" class="text-sky-800 font-bold">2,800 kg/ha</span>
+                                        </div>
+                                        <input type="range" id="prv-biomass" min="1200" max="4500" step="100" value="2800" class="w-full accent-sky-600 cursor-pointer" oninput="runInteractivePRV()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Estado de Rotación & Balance Predio:</span>
+                                    <span id="prv-result" class="text-xs sm:text-sm font-bold text-emerald-800 font-mono">Ocupación: 5.4 d/potrero (⚠️ Ajustar a &lt;3d) • Carga: 1.57 UGM/ha • Consumo: 24.3 kg MS/d • Autonomía: 92.8 d</span>
+                                    <button type="button" onclick="runBioScript('predio_prv')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Tabla 8 Potreros</button>
+                                </div>
+                                <div id="console-predio-prv" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- SCRIPT 1: PENMAN-MONTEITH FAO-56 -->
+                        <div id="script-detail-fao56" class="script-detail-panel space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">💧</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">fao56_penman_monteith.py</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Cálculo de Evapotranspiración Referencial Diaria según Estándar FAO-56 para Clima Mediterráneo Subhúmedo Maule Sur.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="copyCodeToClipboard('code-fao56')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                        <span>📋</span> <span>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bloque de Código -->
+                            <pre id="code-fao56" class="p-4 rounded-xl bg-stone-900 text-emerald-400 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>import math
+
+def calculate_fao56_et0(t_mean: float, wind_2m: float, net_radiation: float, 
+                        soil_heat_flux: float, rh_mean: float) -> float:
+    """
+    Calcula la Evapotranspiración de Referencia ET₀ (mm/día) bajo estándar FAO-56.
+    Calibrado para latitud 36.1°S (Parral / Longaví, Maule Sur).
+    """
+    # Parámetros psicrométricos a nivel de Parral (~160 msnm)
+    delta = 0.188  # Pendiente de la curva de presión de vapor (kPa/°C)
+    gamma = 0.066  # Constante psicrométrica (kPa/°C)
+    
+    # Presión de vapor a saturación e_s y actual e_a
+    es = 0.6108 * math.exp((17.27 * t_mean) / (t_mean + 237.3))
+    ea = es * (rh_mean / 100.0)
+    
+    # Ecuación de Penman-Monteith
+    numerador = 0.408 * delta * (net_radiation - soil_heat_flux) + gamma * (900.0 / (t_mean + 273.0)) * wind_2m * (es - ea)
+    denominador = delta + gamma * (1.0 + 0.34 * wind_2m)
+    
+    return round(numerador / denominador, 2)</code></pre>
+
+                            <!-- Simulador Interactivo en Vivo -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="flex items-center justify-between border-b border-[#E7DAC6] pb-2">
+                                    <span class="text-xs font-bold text-stone-800 font-mono uppercase flex items-center gap-1.5">
+                                        <span>▶️</span> Simulador Interactivo en Tiempo Real
+                                    </span>
+                                    <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Calibración Fundo Meniel</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Temp Media:</span>
+                                            <span id="fao-temp-val" class="text-amber-800 font-bold">24.5 °C</span>
+                                        </div>
+                                        <input type="range" id="fao-temp" min="10" max="38" step="0.5" value="24.5" class="w-full accent-amber-600 cursor-pointer" oninput="runInteractiveFAO56()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Viento u₂:</span>
+                                            <span id="fao-wind-val" class="text-sky-800 font-bold">2.4 m/s</span>
+                                        </div>
+                                        <input type="range" id="fao-wind" min="0.5" max="8" step="0.1" value="2.4" class="w-full accent-sky-600 cursor-pointer" oninput="runInteractiveFAO56()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Rad Neta Rn:</span>
+                                            <span id="fao-rn-val" class="text-emerald-800 font-bold">18.5 MJ</span>
+                                        </div>
+                                        <input type="range" id="fao-rn" min="5" max="30" step="0.5" value="18.5" class="w-full accent-emerald-600 cursor-pointer" oninput="runInteractiveFAO56()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Evapotranspiración Referencial Diaria (ET₀):</span>
+                                    <span id="fao-result" class="text-sm sm:text-base font-black text-emerald-800 font-mono">4.82 mm/día (48.2 m³/ha/día)</span>
+                                    <button type="button" onclick="runBioScript('fao56')" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Tabla Multi-Escala</button>
+                                </div>
+                                <div id="console-fao56" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- SCRIPT 2: CANADIAN PUELCHE FWI -->
+                        <div id="script-detail-fwi" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🔥</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">canadian_puelche_fwi.py</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Sistema Canadiense de Índice de Tiempo de Incendios Forestales (FWI) adaptado al fenómeno eólico Puelche.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-fwi')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-fwi" class="p-4 rounded-xl bg-stone-900 text-amber-300 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>import math
+
+def compute_puelche_fwi(temp_c: float, rel_humidity: float, wind_kmh: float, rain_24h: float = 0.0):
+    """
+    Canadian Forest Fire Weather Index adaptado al secano interior y precordillera de Maule Sur.
+    Detecta condiciones críticas de Viento Puelche (Viento > 30 km/h y Humedad < 30%).
+    """
+    # FFMC: Fine Fuel Moisture Code
+    m = 147.2 * (101.0 - rel_humidity) / (59.5 + rel_humidity)
+    ffmc = 59.5 * (250.0 - m) / (147.2 + m)
+    
+    # ISI: Initial Spread Index
+    isi = 0.208 * math.exp(0.05039 * wind_kmh) * (91.9 * math.exp(-0.1386 * m) * (1.0 + (m**5.31) / 4.93e7))
+    fwi = round(isi * 1.62, 1)
+    
+    category = "Bajo" if fwi < 20 else ("Moderado" if fwi < 35 else ("Alto" if fwi < 50 else "EXTREMO"))
+    puelche_alert = wind_kmh > 30 and rel_humidity < 30
+    
+    return {"fwi": fwi, "category": category, "puelche_alert": puelche_alert}</code></pre>
+
+                            <!-- Simulador Interactivo FWI -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="flex items-center justify-between border-b border-[#E7DAC6] pb-2">
+                                    <span class="text-xs font-bold text-stone-800 font-mono uppercase flex items-center gap-1.5">
+                                        <span>▶️</span> Simulador FWI & Viento Puelche
+                                    </span>
+                                    <span class="text-[10px] font-mono text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Previsión Maule Sur</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Temperatura:</span>
+                                            <span id="fwi-temp-val" class="text-amber-800 font-bold">31.0 °C</span>
+                                        </div>
+                                        <input type="range" id="fwi-temp" min="15" max="42" step="0.5" value="31.0" class="w-full accent-amber-600 cursor-pointer" oninput="runInteractiveFWI()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Humedad Relativa:</span>
+                                            <span id="fwi-rh-val" class="text-sky-800 font-bold">22 %</span>
+                                        </div>
+                                        <input type="range" id="fwi-rh" min="10" max="85" step="1" value="22" class="w-full accent-sky-600 cursor-pointer" oninput="runInteractiveFWI()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Viento Puelche:</span>
+                                            <span id="fwi-wind-val" class="text-rose-800 font-bold">38 km/h</span>
+                                        </div>
+                                        <input type="range" id="fwi-wind" min="5" max="75" step="1" value="38" class="w-full accent-rose-600 cursor-pointer" oninput="runInteractiveFWI()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Índice FWI & Alerta:</span>
+                                    <span id="fwi-result" class="text-sm sm:text-base font-black text-rose-800 font-mono">FWI 48.2 • ALTO (🚨 Alerta Puelche Activa)</span>
+                                    <button type="button" onclick="runBioScript('fire')" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Tabla Rothermel</button>
+                                </div>
+                                <div id="console-fire" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- SCRIPT 3: KEYLINE HYDROLOGY BUFFER -->
+                        <div id="script-detail-keyline" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🌊</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">keyline_hydrology_buffer.py</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Modelación de retención e infiltración aluvial de crecidas del Río Longaví para autonomía APR.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-keyline')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-keyline" class="p-4 rounded-xl bg-stone-900 text-sky-300 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>def calculate_keyline_buffer(basin_inflow_m3s: float, storage_cap_m3: float = 20000.0):
+    """
+    Amortiguación de puntas de crecida en el Río Longaví mediante tranque y surcos Keyline.
+    """
+    max_gate_diversion = 4.2  # m³/s capacidad máxima compuerta telemétrica
+    diversion = min(basin_inflow_m3s * 0.15, max_gate_diversion)
+    mitigated_peak = max(0.0, basin_inflow_m3s - diversion)
+    days_reserve_apr = round(storage_cap_m3 / 450.0) # 450 m³/día consumo comité APR
+    
+    return {
+        "mitigated_peak_m3s": round(mitigated_peak, 1),
+        "attenuation_m3s": round(diversion, 1),
+        "days_reserve_apr": days_reserve_apr
+    }</code></pre>
+
+                            <!-- Simulador Interactivo Keyline -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Caudal Crecida Longaví:</span>
+                                            <span id="keyline-inflow-val" class="text-sky-800 font-bold">180 m³/s</span>
+                                        </div>
+                                        <input type="range" id="keyline-inflow" min="40" max="450" step="5" value="180" class="w-full accent-sky-600 cursor-pointer" oninput="runInteractiveKeyline()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Capacidad Tranque Keyline:</span>
+                                            <span id="keyline-cap-val" class="text-emerald-800 font-bold">20,000 m³</span>
+                                        </div>
+                                        <input type="range" id="keyline-cap" min="5000" max="40000" step="1000" value="20000" class="w-full accent-emerald-600 cursor-pointer" oninput="runInteractiveKeyline()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Peak Amortiguado / Autonomía:</span>
+                                    <span id="keyline-result" class="text-sm sm:text-base font-black text-sky-800 font-mono">175.8 m³/s (-4.2 m³/s) • 44 Días Autonomía APR</span>
+                                    <button type="button" onclick="runBioScript('keyline')" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Tabla SCS-CN</button>
+                                </div>
+                                <div id="console-keyline" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- SCRIPT 4: DAO QUADRATIC GOVERNANCE -->
+                        <div id="script-detail-dao" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🤝</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">dao_quadratic_governance.py</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Motor de votación cuadrática para acuerdos de borde entre los 10 predios de Maule Sur.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-dao')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-dao" class="p-4 rounded-xl bg-stone-900 text-purple-300 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>import hashlib
+
+def execute_quadratic_vote(available_credits: int, votes_cast: int, proposal_id: str, parcel_id: str):
+    """
+    Costo en Créditos = (Votos Deseados)².
+    Genera un digest SHA-256 inmutable de la resolución aprobada.
+    """
+    credit_cost = votes_cast ** 2
+    if credit_cost > available_credits:
+        raise ValueError("Créditos de voz insuficientes.")
+        
+    remaining = available_credits - credit_cost
+    payload = f"{parcel_id}:{proposal_id}:{votes_cast}:{credit_cost}"
+    tx_digest = hashlib.sha256(payload.encode()).hexdigest()
+    
+    return {"cost": credit_cost, "remaining": remaining, "tx_hash": tx_digest}</code></pre>
+
+                            <!-- Simulador Interactivo DAO -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Créditos de Voz Iniciales:</span>
+                                            <span class="text-purple-800 font-bold">100 Créditos</span>
+                                        </div>
+                                        <input type="range" min="50" max="200" step="10" value="100" class="w-full accent-purple-600 cursor-not-allowed" disabled>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1 font-mono">
+                                            <span class="text-stone-600">Votos a Ejercer (V):</span>
+                                            <span id="dao-votes-val" class="text-amber-800 font-bold">7 Votos</span>
+                                        </div>
+                                        <input type="range" id="dao-votes" min="1" max="10" step="1" value="7" class="w-full accent-amber-600 cursor-pointer" oninput="runInteractiveDAO()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Costo (V²) y Créditos Restantes:</span>
+                                    <span id="dao-result" class="text-sm sm:text-base font-black text-purple-800 font-mono">Costo: 49 Créditos (7²) • Restan: 51 Créditos</span>
+                                    <button type="button" onclick="runBioScript('dao')" class="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Escrutinio DAO</button>
+                                </div>
+                                <div id="console-dao" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+
+                        <!-- SCRIPT NUEVO: ISRIC SOILGRIDS 2.0 & R GEODATA (CARBONO EN SUELO 250M) -->
+                        <div id="script-detail-soilgrids" class="script-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🌱</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">isric_soilgrids_soc.R</h3>
+                                        <span class="text-[10px] font-mono text-emerald-800 bg-emerald-100 font-bold px-2 py-0.5 rounded border border-emerald-300">RAMA EDAFOLOGÍA & CARBONO</span>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Extracción y Modelación de Carbono Orgánico del Suelo (SOC) con ISRIC SoilGrids 2.0 (250m) mediante API REST y paquete R <code>geodata::soil_world(var="soc", depth=5)</code>.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="copyCodeToClipboard('code-soilgrids-r')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                        <span>📋</span> <span>Copiar R</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Formulación Matemática KaTeX -->
+                            <div class="p-4 rounded-xl bg-gradient-to-r from-emerald-50 via-white to-sky-50 border border-emerald-200 text-stone-800 text-xs space-y-2">
+                                <div class="font-bold text-emerald-950 font-serif flex items-center gap-1.5">
+                                    <span>📐</span> Formulación Canónica de Stock de Carbono Orgánico en Suelo (SOCS)
+                                </div>
+                                <div class="text-stone-700 leading-relaxed font-mono text-[11.5px]">
+                                    $$\text{SOCS} = \text{SOC} \times \text{BDOD} \times \left(1 - \frac{\text{CRF}}{100}\right) \times \text{depth} \times 0.1 \quad \left[\frac{\text{t C}}{\text{ha}}\right]$$
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px] text-stone-600 pt-1">
+                                    <div>&bull; <b>SOC:</b> Contenido de Carbono Orgánico (g/kg o promil). SoilGrids raw en dg/kg ($/ 10$).</div>
+                                    <div>&bull; <b>BDOD:</b> Densidad Aparente del suelo fino ($g/cm^3$). SoilGrids raw en $cg/cm^3$ ($/ 100$).</div>
+                                    <div>&bull; <b>CRF:</b> Fracción volumétrica de fragmentos gruesos ($cm^3/dm^3$ o %).</div>
+                                    <div>&bull; <b>depth:</b> Profundidad del horizonte evaluado ($5\text{ cm}$ en capa superior).</div>
+                                </div>
+                            </div>
+
+                            <!-- Código R -->
+                            <pre id="code-soilgrids-r" class="p-4 rounded-xl bg-stone-900 text-emerald-400 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code># ==============================================================================
+# AGRITWIN • EXTRACCIÓN Y AUDITORÍA ISRIC SOILGRIDS 2.0 (250 M)
+# ==============================================================================
+library(geodata)
+library(terra)
+library(sf)
+library(jsonlite)
+
+# 1. MÉTODO A: Descarga Raster Regional con paquete 'geodata'
+# var = "soc" (Soil Organic Carbon en dg/kg)
+# depth = 5 representa 0-5 cm a resolución nominal de 250 m
+soc_world_raster <- soil_world(var = "soc", depth = 5, stat = "mean", path = "data/soilgrids")
+
+# Bounding box Cuenca Longaví / Maule Sur (EPSG:4326)
+cuenca_extent <- ext(-71.75, -71.45, -36.35, -36.15)
+soc_cuenca <- crop(soc_world_raster, cuenca_extent)
+
+# Conversión a g/kg y porcentaje de SOC
+soc_g_kg <- soc_cuenca / 10.0
+soc_pct  <- soc_g_kg / 10.0
+
+# 2. MÉTODO B: Consulta puntual vía API REST v2.0 de ISRIC
+fetch_soilgrids_point <- function(lon = -71.6050, lat = -36.2115, depth = "0-5cm") {
+  url <- sprintf("https://rest.isric.org/soilgrids/v2.0/properties/query?lon=%f&lat=%f&property=soc&property=bdod&property=cfvo&depth=%s",
+                 lon, lat, depth)
+  res <- fromJSON(url)
+  
+  # Extraer propiedades promedio
+  layers <- res$properties$layers
+  soc_dg_kg    <- layers[layers$name == "soc", ]$depths[[1]]$values$mean
+  bdod_cg_cm3  <- layers[layers$name == "bdod", ]$depths[[1]]$values$mean
+  cfvo_cm3_dm3 <- layers[layers$name == "cfvo", ]$depths[[1]]$values$mean
+  
+  soc_g_kg   <- soc_dg_kg / 10.0
+  bdod_g_cm3 <- bdod_cg_cm3 / 100.0
+  crf_pct    <- cfvo_cm3_dm3 / 10.0
+  
+  # Cálculo de Stock de Carbono (t C / ha en 0-5cm)
+  stock_5cm_t_ha  <- soc_g_kg * bdod_g_cm3 * (1 - crf_pct / 100.0) * 5.0 * 0.1
+  co2e_5cm_t_ha   <- stock_5cm_t_ha * (44.0 / 12.0)
+  
+  return(list(
+    soc_g_kg = round(soc_g_kg, 2),
+    soc_pct = round(soc_g_kg / 10.0, 2),
+    bdod = round(bdod_g_cm3, 2),
+    crf = round(crf_pct, 1),
+    carbon_stock_t_ha = round(stock_5cm_t_ha, 2),
+    co2e_equivalent_t_ha = round(co2e_5cm_t_ha, 2)
+  ))
+}
+
+# Ejecutar auditoría para Fundo Meniel
+meniel_soil <- fetch_soilgrids_point(-71.6050, -36.2115)
+print(meniel_soil)</code></pre>
+
+                            <!-- Calculador Interactivo en Vivo de Stock de Carbono -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="flex items-center justify-between border-b border-[#E7DAC6] pb-2">
+                                    <span class="text-xs font-bold text-stone-800 font-mono uppercase flex items-center gap-1.5">
+                                        <span>▶️</span> Calculador Interactivo de Stock de Carbono (ISRIC / IPCC Tier 1)
+                                    </span>
+                                    <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">En Vivo</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono text-xs">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-stone-600">SOC (g/kg):</span>
+                                            <span id="sg-soc-val" class="text-emerald-800 font-bold">38.5 g/kg</span>
+                                        </div>
+                                        <input type="range" id="sg-soc" min="10" max="70" step="0.5" value="38.5" class="w-full accent-emerald-600 cursor-pointer" oninput="runInteractiveSoilGridsCalc()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-stone-600">Densidad (g/cm³):</span>
+                                            <span id="sg-bdod-val" class="text-sky-800 font-bold">1.28</span>
+                                        </div>
+                                        <input type="range" id="sg-bdod" min="0.9" max="1.6" step="0.02" value="1.28" class="w-full accent-sky-600 cursor-pointer" oninput="runInteractiveSoilGridsCalc()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-stone-600">Frag. Gruesos (%):</span>
+                                            <span id="sg-crf-val" class="text-amber-800 font-bold">6.5%</span>
+                                        </div>
+                                        <input type="range" id="sg-crf" min="0" max="30" step="0.5" value="6.5" class="w-full accent-amber-600 cursor-pointer" oninput="runInteractiveSoilGridsCalc()">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-stone-600">Profundidad (cm):</span>
+                                            <span id="sg-depth-val" class="text-purple-800 font-bold">5 cm</span>
+                                        </div>
+                                        <input type="range" id="sg-depth" min="5" max="30" step="5" value="5" class="w-full accent-purple-600 cursor-pointer" oninput="runInteractiveSoilGridsCalc()">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Stock Resultante & Equivalente CO₂e:</span>
+                                    <span id="sg-calc-result" class="text-xs sm:text-sm font-bold text-emerald-800 font-mono">Stock: 23.04 t C/ha &bull; Equivalente: 84.48 t CO₂e/ha &bull; SOM: 6.64%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SCRIPT 5: CARBON MRV & BIOMASS -->
+                        <div id="script-detail-carbon" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🌿</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">carbon_mrv_biomass.py</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Monitoreo, Reporte y Verificación (MRV) de Secuestro de Carbono y Materia Orgánica en Pastoreo Voisin.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-carbon')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-carbon" class="p-4 rounded-xl bg-stone-900 text-emerald-400 font-mono text-[11px] overflow-x-auto border border-stone-800 leading-relaxed shadow-inner"><code>def calculate_soil_carbon_sequestration(area_ha: float, prv_years: int):
+    """
+    Tasa de captura: 4.6 t CO₂e/ha/año en pradera polifítica regenerativa vs 0.8 en testigo.
+    Incremento de Materia Orgánica: +0.3% MO por año de pastoreo PRV no selectivo.
+    """
+    annual_co2e_rate = 4.6  # t CO₂e / ha / año
+    total_sequestered = round(area_ha * annual_co2e_rate * prv_years, 1)
+    biomass_ms_ha = 4820.0  # kg MS/ha/año
+    
+    return {
+        "annual_co2e_ton": round(area_ha * annual_co2e_rate, 1),
+        "total_co2e_ton": total_sequestered,
+        "biomass_annual_kg": round(area_ha * biomass_ms_ha, 0)
+    }</code></pre>
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-3">
+                                <div class="flex flex-wrap items-center justify-between p-3 rounded-xl bg-white border border-[#E7DAC6] shadow-sm gap-2">
+                                    <span class="text-xs font-semibold text-stone-700">Balance Carbono IPCC Tier-2 &amp; MRV:</span>
+                                    <button type="button" onclick="runBioScript('ipcc')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-[11px] font-bold cursor-pointer shrink-0 shadow-sm">⚡ Generar Tabla IPCC Tier-2</button>
+                                </div>
+                                <div id="console-ipcc" class="rounded-xl bg-stone-950 p-3 text-slate-200 empty:hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- DATASET 1: CATASTRO 10 PREDIOS GEOJSON -->
+                        <div id="script-detail-catastro" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">📍</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">catastro_10_predios.geojson</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Capa Vectorial Poligonal de 10 Predios Rurales Catastrados en Maule Sur (508 ha, Roles SII, Derechos DGA y FWI).</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="copyGeoJSONToClipboard()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                        <span>📋</span> <span>Copiar GeoJSON</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tabla Resumen de Predios en el Dataset -->
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-stone-800 font-mono uppercase">Resumen de Atributos Catastrales (Features)</span>
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-left text-xs font-mono border-collapse">
+                                        <thead>
+                                            <tr class="bg-[#F5EFEB] text-stone-700 border-b border-[#E7DAC6]">
+                                                <th class="py-2 px-3">Predio</th>
+                                                <th class="py-2 px-3">Rol SII</th>
+                                                <th class="py-2 px-3">Superficie</th>
+                                                <th class="py-2 px-3">Cultivo / Bioma</th>
+                                                <th class="py-2 px-3">Derechos DGA</th>
+                                                <th class="py-2 px-3">FWI</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-700" id="parcelsDatasetTableBody">
+                                            <!-- Populated dynamically from geojsonPredios -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Visor de Código GeoJSON -->
+                            <div class="space-y-1.5">
+                                <span class="text-xs font-bold text-stone-800 font-mono uppercase">Payload GeoJSON (EPSG:4326)</span>
+                                <pre id="geojsonCodeView" class="p-4 rounded-xl bg-stone-900 text-slate-300 font-mono text-[10px] overflow-x-auto max-h-64 border border-stone-800 leading-relaxed shadow-inner">// Cargando geometrías vectoriales...</pre>
+                            </div>
+                        </div>
+
+                        <!-- DATASET 2: TELEMETRÍA RED CENTINELA -->
+                        <div id="script-detail-telemetry" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">📊</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">telemetria_red_centinela.json</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Estructura del registro telemétrico en tiempo real emitido por los 9 nodos centinela desplegados en Maule Sur.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-telemetry-json')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-telemetry-json" class="p-4 rounded-xl bg-stone-900 text-teal-300 font-mono text-[10px] overflow-x-auto max-h-72 border border-stone-800 leading-relaxed shadow-inner"><code>{
+  "basin": "Rio Longavi - Maule Sur",
+  "active_nodes_count": 9,
+  "nodes": [
+    { "id": "node-01", "name": "Fundo Meniel - FDR Master", "temp_c": 24.5, "rh": 45, "soil_fdr_10cm": 36.2, "status": "ONLINE" },
+    { "id": "node-02", "name": "DGA Puente Quiriquina", "river_flow_m3s": 124.5, "flood_threshold_t50": 180.0, "status": "ONLINE" },
+    { "id": "node-03", "name": "Tranque Keyline Meniel", "storage_level_m3": 18500, "inflow_diversion_m3s": 3.8, "status": "ONLINE" },
+    { "id": "node-04", "name": "APR Meniel Rural - Pozo 1", "freatic_level_m": -12.4, "water_reserve_days": 42, "status": "ONLINE" },
+    { "id": "node-05", "name": "Estación Meteorológica Las Rosas", "fwi": 24, "wind_kmh": 18, "status": "ONLINE" }
+  ]
+}</code></pre>
+                        </div>
+
+                        <!-- DATASET 3: POZOS APR -->
+                        <div id="script-detail-pozos" class="script-detail-panel hidden space-y-4 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">📡</span>
+                                        <h3 class="text-base font-bold text-stone-900 font-mono">pozos_apr_acuifero_longavi.json</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Catálogo de los 5 pozos de Agua Potable Rural (APR) conectados a la red de monitoreo freático.</p>
+                                </div>
+                                <button onclick="copyCodeToClipboard('code-pozos-json')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer">
+                                    <span>📋</span> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <pre id="code-pozos-json" class="p-4 rounded-xl bg-stone-900 text-indigo-300 font-mono text-[10px] overflow-x-auto max-h-72 border border-stone-800 leading-relaxed shadow-inner"><code>[
+  { "id": "APR-01", "name": "APR Las Rosas", "families": 45, "depth_m": 38, "level_m": -14.2, "recharge_source": "Keyline Tranque" },
+  { "id": "APR-02", "name": "APR Meniel Rural", "families": 30, "depth_m": 32, "level_m": -12.4, "recharge_source": "Keyline Tranque" },
+  { "id": "APR-03", "name": "APR El Ajial", "families": 60, "depth_m": 45, "level_m": -18.7, "recharge_source": "Río Longaví" },
+  { "id": "APR-04", "name": "APR Vega del Molino", "families": 25, "depth_m": 28, "level_m": -9.8, "recharge_source": "Cordillera" },
+  { "id": "APR-05", "name": "APR Mesamávida", "families": 55, "depth_m": 50, "level_m": -22.1, "recharge_source": "Acuífero Aluvial" }
+]</code></pre>
+                        </div>
+
+                    </div>
+                </div>
+                    </div>
+                </div>

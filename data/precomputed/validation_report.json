@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAt": "2026-12-05T14:14:28.154771+00:00",
+  "duration_s": 0.39,
+  "phase_1_automated_era5": {
+    "monica_vs_fao56": {
+      "id": "val_01_monica_vs_fao56",
+      "title": "MONICA Richards 1D (5 estratos) vs. Cubeta Única FAO-56 sobre 2 años reales ERA5-Land (2023–2024)",
+      "source": "🛰️ ERA5-Land Historical Archive (ECMWF via Open-Meteo)",
+      "period": {
+        "start": "2023-01-01",
+        "end": "2024-12-31",
+        "days": 731
+      },
+      "soil_moisture_pct_vol": {
+        "surface_0_7cm_vs_0_10cm": {
+          "monica": {
+            "rmse": 6.1,
+            "mae": 5.39,
+            "bias": -5.05,
+            "r": 0.952
+          },
+          "baseline": {
+            "rmse": 4.94,
+            "mae": 4.33,
+            "bias": -0.88,
+            "r": 0.967
+          },
+          "skill_score": -0.523
+        },
+        "mid_7_28cm_vs_10_25cm": {
+          "monica": {
+            "rmse": 6.48,
+            "mae": 5.18,
+            "bias": -4.79,
+            "r": 0.925
+          },
+          "baseline": {
+            "rmse": 4.42,
+            "mae": 3.73,
+            "bias": -1.83,
+            "r": 0.973
+          },
+          "skill_score": -1.15
+        },
+        "deep_28_100cm_vs_25_100cm": {
+          "monica": {
+            "rmse": 5.87,
+            "mae": 4.33,
+            "bias": -3.72,
+            "r": 0.919
+          },
+          "baseline": {
+            "rmse": 5.1,
+            "mae": 4.13,
+            "bias": -1.58,
+            "r": 0.872
+          },
+          "skill_score": -0.324
+        },
+        "root_zone_0_100cm": {
+          "monica": {
+            "rmse": 5.62,
+            "mae": 4.2,
+            "bias": -4.05,
+            "r": 0.949
+          },
+          "baseline": {
+            "rmse": 4.42,
+            "mae": 3.64,
+            "bias": -1.59,
+            "r": 0.925
+          },
+          "skill_score": -0.621
+        }
+      },
+      "soil_temperature_c_fourier_vs_air": {
+        "surface_0_7cm": {
+          "monica": {
+            "rmse": 2.62,
+            "mae": 2.09,
+            "bias": -0.97,
+            "r": 0.943
+          },
+          "baseline": {
+            "rmse": 1.98,
+            "mae": 1.54,
+            "bias": -1.02,
+            "r": 0.983
+          },
+          "skill_score": -0.749
+        },
+        "deep_28_100cm": {
+          "monica": {
+            "rmse": 1.81,
+            "mae": 1.48,
+            "bias": -0.52,
+            "r": 0.971
+          },
+          "baseline": {
+            "rmse": 2.83,
+            "mae": 2.25,
+            "bias": -0.78,
+            "r": 0.881
+          },
+          "skill_score": 0.588
+        }
+      }
+    },
+    "kalman_ablation": {
+      "id": "val_02_kalman_ablation",
+      "title": "Ablación de Asimilación Kalman (Prior → Posterior) y Detector drift_flag (731 días)",
+      "cadences": {
+        "prior_only": {
+          "interval_days": 0,
+          "updates": 0,
+          "rmse_pct": 6.04,
+          "mae_pct": 5.13,
+          "skill_score_vs_prior": 0
+        },
+        "monthly_30d": {
+          "interval_days": 30,
+          "updates": 23,
+          "rmse_pct": 3.23,
+          "mae_pct": 2.29,
+          "skill_score_vs_prior": 0.714
+        },
+        "weekly_7d": {
+          "interval_days": 7,
+          "updates": 104,
+          "rmse_pct": 2.19,
+          "mae_pct": 1.39,
+          "skill_score_vs_prior": 0.869
+        },
+        "daily_kiot_1d": {
+          "interval_days": 1,
+          "updates": 730,
+          "rmse_pct": 1.81,
+          "mae_pct": 1.15,
+          "skill_score_vs_prior": 0.91
+        }
+      },
+      "fault_detection_drift_flag": {
+        "injected_faults": 8,
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.875
+      }
+    }
+  },
+  "phase_2_chile_stations": {
+    "frost_dmc_stations": {
+      "id": "val_03_frost_dmc_stations",
+      "title": "Validación de Heladas Nocturnas contra Estaciones Físicas DMC Chile (Inviernos 2021–2024)",
+      "source": "🟢 Estaciones físicas WMO/DMC (Meteostat Bulk: Curicó 85629, Chillán 85672) vs. ERA5 Archive",
+      "stations": [
+        {
+          "station": "Curicó (DMC/WMO)",
+          "station_id": "85629",
+          "elev_m": 228,
+          "nights_evaluated": 609,
+          "observed_frost_nights": 44,
+          "baseline_era5_raw": {
+            "mae_c": 1.22,
+            "tp": 28,
+            "fp": 14,
+            "fn": 16,
+            "tn": 551,
+            "pod": 0.636,
+            "far": 0.333,
+            "csi": 0.483,
+            "f1": 0.651
+          },
+          "agritwin_radiative_hand": {
+            "mae_c_vs_screen": 1.93,
+            "tp": 39,
+            "fp": 62,
+            "fn": 5,
+            "tn": 503,
+            "pod": 0.886,
+            "far": 0.614,
+            "csi": 0.368,
+            "f1": 0.538
+          },
+          "agritwin_screen_calibrated_minus1_2c": {
+            "tp": 33,
+            "fp": 31,
+            "fn": 11,
+            "tn": 534,
+            "pod": 0.75,
+            "far": 0.484,
+            "csi": 0.44,
+            "f1": 0.611
+          }
+        },
+        {
+          "station": "Chillán (DMC/WMO)",
+          "station_id": "85672",
+          "elev_m": 124,
+          "nights_evaluated": 612,
+          "observed_frost_nights": 92,
+          "baseline_era5_raw": {
+            "mae_c": 1.34,
+            "tp": 41,
+            "fp": 3,
+            "fn": 51,
+            "tn": 517,
+            "pod": 0.446,
+            "far": 0.068,
+            "csi": 0.432,
+            "f1": 0.603
+          },
+          "agritwin_radiative_hand": {
+            "mae_c_vs_screen": 1.38,
+            "tp": 70,
+            "fp": 43,
+            "fn": 22,
+            "tn": 477,
+            "pod": 0.761,
+            "far": 0.381,
+            "csi": 0.519,
+            "f1": 0.683
+          },
+          "agritwin_screen_calibrated_minus1_2c": {
+            "tp": 55,
+            "fp": 13,
+            "fn": 37,
+            "tn": 507,
+            "pod": 0.598,
+            "far": 0.191,
+            "csi": 0.524,
+            "f1": 0.688
+          }
+        }
+      ]
+    },
+    "hydro_dga_proxy_basin": {
+      "id": "val_04_hydro_proxy_basin",
+      "title": "Test de Klemeš (Split-Sample 2013–2017 vs. Megasequía 2018–2020 y Proxy-Basin en 3 Cuencas DGA)",
+      "source": "🟢 Aforos diarios reales DGA (`dga_observed_streamflows_2013_2020.csv`) + ERA5 Archive",
+      "basins": [
+        {
+          "basin": "Río Purapel en Sauzal (Maule Sur · Pluvial)",
+          "scale_factor_from_2013_2017": 1.165,
+          "raw_engine_all_2013_2020": {
+            "n_days": 1934,
+            "mean_obs_m3s": 2.34,
+            "mean_sim_m3s": 2.0,
+            "r": 0.787,
+            "kge": 0.5,
+            "nse": 0.571,
+            "pbias_pct": -14.6
+          },
+          "area_scaled_period_A_2013_2017": {
+            "n_days": 1452,
+            "mean_obs_m3s": 2.87,
+            "mean_sim_m3s": 2.87,
+            "r": 0.785,
+            "kge": 0.602,
+            "nse": 0.602,
+            "pbias_pct": 0.0
+          },
+          "area_scaled_period_B_2018_2020_drought": {
+            "n_days": 482,
+            "mean_obs_m3s": 0.74,
+            "mean_sim_m3s": 0.69,
+            "r": 0.808,
+            "kge": 0.399,
+            "nse": 0.513,
+            "pbias_pct": -6.9
+          }
+        },
+        {
+          "basin": "Río Maipo en El Manzano (RM · Nivo-Pluvial Andino)",
+          "scale_factor_from_2013_2017": 1.639,
+          "raw_engine_all_2013_2020": {
+            "n_days": 2258,
+            "mean_obs_m3s": 78.23,
+            "mean_sim_m3s": 47.43,
+            "r": 0.354,
+            "kge": 0.238,
+            "nse": -0.977,
+            "pbias_pct": -39.4
+          },
+          "area_scaled_period_A_2013_2017": {
+            "n_days": 1437,
+            "mean_obs_m3s": 88.31,
+            "mean_sim_m3s": 88.31,
+            "r": 0.321,
+            "kge": -0.2,
+            "nse": -2.68,
+            "pbias_pct": 0.0
+          },
+          "area_scaled_period_B_2018_2020_drought": {
+            "n_days": 821,
+            "mean_obs_m3s": 60.58,
+            "mean_sim_m3s": 59.22,
+            "r": 0.315,
+            "kge": 0.308,
+            "nse": -0.508,
+            "pbias_pct": -2.3
+          }
+        },
+        {
+          "basin": "Río Malleco en Collipulli (Araucanía · Pluvial-Nival)",
+          "scale_factor_from_2013_2017": 1.711,
+          "raw_engine_all_2013_2020": {
+            "n_days": 2187,
+            "mean_obs_m3s": 22.41,
+            "mean_sim_m3s": 13.56,
+            "r": 0.728,
+            "kge": 0.226,
+            "nse": 0.35,
+            "pbias_pct": -39.5
+          },
+          "area_scaled_period_A_2013_2017": {
+            "n_days": 1635,
+            "mean_obs_m3s": 22.44,
+            "mean_sim_m3s": 22.44,
+            "r": 0.725,
+            "kge": 0.537,
+            "nse": 0.516,
+            "pbias_pct": 0.0
+          },
+          "area_scaled_period_B_2018_2020_drought": {
+            "n_days": 552,
+            "mean_obs_m3s": 22.3,
+            "mean_sim_m3s": 25.44,
+            "r": 0.775,
+            "kge": 0.699,
+            "nse": 0.58,
+            "pbias_pct": 14.1
+          }
+        }
+      ]
+    }
+  },
+  "phase_3_planned": [
+    "val_05_soil_wosis_ciren.py (ISRIC WoSIS + CIREN VII Región + ISMN sondas mediterráneas)",
+    "val_06_spatial_modis_lst.py (MODIS MOD11A1 LST nocturno 1km vs HAND H3 122k ha)"
+  ]
+}

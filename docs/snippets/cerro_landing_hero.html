@@ -1,0 +1,796 @@
+<!-- Héroe AoE Cumbre del Cerro (preservado para 5E Quinto Elemento en Pinza Posterior) -->
+        <!-- 1. ETAPA DIEGÉTICA AOE II FULL-SCREEN • LA CUMBRE DEL CERRO (PAISAJE & CUENCA) -->
+        <div class="relative w-full h-[calc(100vh-3.5rem)] min-h-[520px] overflow-hidden flex items-center justify-center select-none bg-black">
+            <!-- Fullscreen Panorama Background Re-diseñado Orgánico -->
+            <img src="assets/ui/cerro_landing_bg.jpg" alt="La Cumbre del Cerro Maule Sur" class="w-full h-full object-cover filter contrast-105 brightness-95 pointer-events-none" draggable="false">
+            <div class="diegetic-vignette"></div>
+
+            <!-- Floating Pixel Inspector Popup Modal / HUD -->
+            <div id="cerroPixelInspectorPopup" class="hidden absolute top-28 left-6 z-40 w-84 p-4 rounded-2xl bg-[#070b14]/95 border border-purple-500/50 shadow-2xl backdrop-blur-2xl font-mono text-xs text-slate-200 animate-fadeIn space-y-2.5">
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                    <span class="flex items-center gap-2 font-bold text-purple-300 text-xs">
+                        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                        INSPECTOR DE PÍXEL SATELITAL
+                    </span>
+                    <button onclick="document.getElementById('cerroPixelInspectorPopup').classList.add('hidden')" class="w-6 h-6 rounded-full bg-white/5 hover:bg-white/20 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer text-sm">&times;</button>
+                </div>
+                <div class="space-y-1 text-[11px] bg-black/40 p-2.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between"><span class="text-slate-400">Coordenadas:</span><b id="pixCoord" class="text-sky-300">36°12'41"S 71°36'19"W</b></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Sector / Unidad:</span><b id="pixSector" class="text-white">Fundo Meniel • Vega Fluvial</b></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Cota msnm:</span><b id="pixCota" class="text-amber-300">340 msnm</b></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[10px]">
+                    <div class="p-2 rounded-xl bg-black/60 border border-white/10">
+                        <div class="text-slate-400">NDVI (Vigor):</div>
+                        <div id="pixNdvi" class="text-emerald-400 font-bold text-sm mt-0.5">0.78 (Óptimo)</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-black/60 border border-white/10">
+                        <div class="text-slate-400">NDWI (Humedad):</div>
+                        <div id="pixNdwi" class="text-sky-400 font-bold text-sm mt-0.5">+0.32 (Húmedo)</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-black/60 border border-white/10">
+                        <div class="text-slate-400">LST Superficie:</div>
+                        <div id="pixLst" class="text-yellow-400 font-bold text-sm mt-0.5">21.4 °C</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-black/60 border border-white/10">
+                        <div class="text-slate-400">Biomasa Forraje:</div>
+                        <div id="pixBiomass" class="text-lime-300 font-bold text-sm mt-0.5">4.820 kg MS/ha</div>
+                    </div>
+                </div>
+                <div class="pt-1">
+                    <button onclick="exportPixelToCanvaReport()" class="w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-[10px] text-center transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 active:scale-95">
+                        <span>📋</span> Transferir Píxel a Canva Report Studio
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─── TABLÓN DE CAMPAÑA AOE II DE CUENCA (LA CUMBRE DEL CERRO) ─── -->
+            <div class="workshop-campaign-board" id="cerroCampaignBoard" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 50; max-width: 590px; width: 92%;">
+              <div class="board-wood-plaque glass-panel" style="background: rgba(10, 18, 32, 0.94); backdrop-filter: blur(20px); border: 1px solid rgba(14, 165, 233, 0.45); border-radius: 24px; padding: 22px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.85), 0 0 35px rgba(14, 165, 233, 0.15);">
+                
+                <!-- Ribbon Cabecera -->
+                <div class="board-top-ribbon" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 16px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="background: #0284c7; color: #ffffff; font-size: 9px; font-weight: 900; font-family: 'JetBrains Mono', monospace; padding: 2.5px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">MOMENTO 2 • CUENCA</span>
+                    <span style="font-size: 11px; font-weight: 700; color: #7dd3fc; font-family: 'Plus Jakarta Sans', sans-serif;">CUENCA RÍO LONGAVÍ (COTA 680M)</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #94a3b8;">122.070 ha • Macro-Paisaje & APR</span>
+                    <button onclick="toggleCerroCampaignBoard(false)" style="width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='white'" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#cbd5e1'" title="Minimizar tablón para ver mirador panorámico">✕</button>
+                  </div>
+                </div>
+
+                <!-- Modos Principales de Cuenca (3 Acciones) -->
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; position: relative;">
+                  <!-- Botón 1: Explorar Gemelo GIS -->
+                  <button onclick="toggleCerroCampaignBoard(false); openCerroMap();" class="aoe-action-card" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(3, 105, 161, 0.15)); border: 1px solid rgba(14, 165, 233, 0.5);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span style="font-size: 24px;">🗺️</span>
+                      <div>
+                        <div style="font-weight: 800; font-size: 13px; color: #bae6fd; font-family: 'Plus Jakarta Sans', sans-serif;">Explorar Gemelo GIS en Mapa Satelital</div>
+                        <div style="font-size: 11px; color: #cbd5e1; font-family: 'JetBrains Mono', monospace;">Sentinel-2B • Capas Hidrológicas • 122.070 ha</div>
+                      </div>
+                    </div>
+                    <span style="font-weight: 800; color: #38bdf8; font-size: 14px;">▶</span>
+                  </button>
+
+                  <!-- Botón 2: Simulador de Crecidas & Piro-Clima -->
+                  <button onclick="toggleCerroCampaignBoard(false); setCerroSubView('sim');" class="aoe-action-card" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(30, 58, 138, 0.2)); border: 1px solid rgba(56, 189, 248, 0.4);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span style="font-size: 24px;">⚡</span>
+                      <div>
+                        <div style="font-weight: 800; font-size: 13px; color: #7dd3fc; font-family: 'Plus Jakarta Sans', sans-serif;">Simulador de Crecidas & Modelo Piro-Climático</div>
+                        <div style="font-size: 11px; color: #cbd5e1; font-family: 'JetBrains Mono', monospace;">Dual-Curve T=10/50/100 • Viento Puelche • Rothermel</div>
+                      </div>
+                    </div>
+                    <span style="font-weight: 800; color: #38bdf8; font-size: 14px;">↗</span>
+                  </button>
+
+                  <!-- Botón 3: Visores Satelitales & Telemetría Cuenca Live -->
+                  <button onclick="toggleCerroCampaignBoard(false); toggleCerroControlDrawer();" class="aoe-action-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.18)); border: 1px solid rgba(16, 185, 129, 0.45);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span style="font-size: 24px;">🛰️</span>
+                      <div>
+                        <div style="font-weight: 800; font-size: 13px; color: #6ee7b7; font-family: 'Plus Jakarta Sans', sans-serif;">Visores Satelitales & Telemetría Cuenca Live</div>
+                        <div style="font-size: 11px; color: #cbd5e1; font-family: 'JetBrains Mono', monospace;">Río Longaví 124.5 m³/s • Embalse Bullileo • 5 Pozos APR</div>
+                      </div>
+                    </div>
+                    <span style="font-weight: 800; color: #34d399; font-size: 14px;">↗</span>
+                  </button>
+                </div>
+
+                <!-- Acciones Secundarias -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; font-family: 'Plus Jakarta Sans', sans-serif; position: relative;">
+                  <button onclick="toggleCerroCampaignBoard(false); setCerroSubView('decreto');" class="aoe-secondary-btn">
+                    <span>📜</span> Expediente
+                  </button>
+                  <button onclick="openCuencaAdvisorsModal()" class="aoe-secondary-btn">
+                    <span>🧠</span> 3 Asesores
+                  </button>
+                  <button onclick="switchMasterView('landing')" class="aoe-secondary-btn">
+                    <span>🏛️</span> Volver al Hub
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Botón Flotante para Reabrir Tablón de Cuenca al Minimizar -->
+            <button id="btnOpenCerroCampaignBoard" onclick="toggleCerroCampaignBoard(true)" style="display: none; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 30; background: rgba(10, 18, 32, 0.94); border: 1px solid rgba(14, 165, 233, 0.6); backdrop-filter: blur(16px); color: #7dd3fc; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 10px 22px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.7); cursor: pointer; align-items: center; gap: 8px; transition: all 0.2s;" onmouseover="this.style.transform='translateX(-50%) translateY(-2px)'" onmouseout="this.style.transform='translateX(-50%) translateY(0)'">
+              <span>🏔️</span> Abrir Menú de Campaña Cuenca
+            </button>
+
+            <!-- ─── 6 SPRITES DIEGÉTICOS SINCRONIZADOS (ESTÁNDAR AOE 3 CAPAS • LA CUMBRE DEL CERRO) ─── -->
+            <!-- 1. Drone Autónomo VTOL Sentinel-2 (Surcando el cielo sobre el valle, centro-izq) -->
+            <div class="diegetic-sprite-anchor" style="top: 15%; left: 34%; width: 145px; color: #38bdf8;" onclick="openCerroHotspotModal('drone')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_drone.png" alt="Drone Sentinel-2" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-sky-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('drone')">
+                    <div class="aoe-badge-title">🛰️ Drone Sentinel-2</div>
+                    <div class="aoe-badge-metric">10m Multiespectral • NDVI</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-sky-400 border-b border-sky-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-01</span>
+                        <span class="bg-sky-500/20 px-1.5 py-0.5 rounded text-sky-300">SENTINEL-2 / 10M</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Monitoreo Aéreo & Coberturas LULC</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Ortomosaico multiespectral, clasificación de suelos de la cuenca (agrícola, forestal, nativo) y vigor NDVI.
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-sky-300">
+                        <span>▶ Clic para abrir inspector</span>
+                        <span class="text-slate-400">3 submódulos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Veleta Puelche & Estación Clima (En risco y bosque ladera izquierda) -->
+            <div class="diegetic-sprite-anchor" style="top: 56%; left: 9%; width: 105px; color: #f59e0b;" onclick="openCerroHotspotModal('clima')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_weather.png" alt="Veleta Puelche" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-amber-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('clima')">
+                    <div class="aoe-badge-title">🌤️ Veleta Puelche</div>
+                    <div class="aoe-badge-metric">FWI 24 • Viento Este</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-amber-400 border-b border-amber-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-04</span>
+                        <span class="bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-300">RIESGO FWI 24</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Piro-Riesgo FWI & Viento Puelche</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Monitoreo de ráfagas secas del este, combustible fino FFMC y frente de llama Rothermel sobre plantaciones contiguas.
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-amber-300">
+                        <span>▶ Clic para evaluar piro-riesgo</span>
+                        <span class="text-slate-400">CONAF / DMC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Mirador Panorámico / Telescopio de Bronce (En la balaustrada de piedra, mirando al valle) -->
+            <div class="diegetic-sprite-anchor" style="top: 55%; left: 47%; width: 110px; color: #22d3ee;" onclick="openCerroHotspotModal('mirador')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_telescope.png" alt="Telescopio Panorámico" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-cyan-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('mirador')">
+                    <div class="aoe-badge-title">🔭 Mirador Cuenca</div>
+                    <div class="aoe-badge-metric">122k ha • 6 Hitos Clave</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-cyan-400 border-b border-cyan-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-02</span>
+                        <span class="bg-cyan-500/20 px-1.5 py-0.5 rounded text-cyan-300">VISTAS CLAVE</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Mirador & Locaciones Estratégicas</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Vuela de inmediato a Fundo Meniel, Embalse Bullileo, Retiro Pueblo, Parral Centro o el Cruce del Río Longaví.
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-cyan-300">
+                        <span>▶ Clic para seleccionar locación</span>
+                        <span class="text-slate-400">6 puntos clave</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Faja Cortafuego & Planos de Obras (Sobre la mesa de campo de los asesores) -->
+            <div class="diegetic-sprite-anchor" style="top: 67%; left: 77%; width: 125px; color: #facc15;" onclick="openCerroHotspotModal('obras')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_blueprints.png" alt="Plan de Obras" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-yellow-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('obras')">
+                    <div class="aoe-badge-title">📐 Plan Obras & Fajas</div>
+                    <div class="aoe-badge-metric">420M CLP • 4 Proyectos</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-yellow-400 border-b border-yellow-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-06</span>
+                        <span class="bg-yellow-500/20 px-1.5 py-0.5 rounded text-yellow-300">INVERSIÓN 420M CLP</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Obras Paisajísticas & Mitigación</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Portafolio de 4 obras territoriales: Tranque Bullileo 2, Faja Cortafuegos Borde Cordillera y Reforestación Ribereña.
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-yellow-300">
+                        <span>▶ Clic para auditar obras</span>
+                        <span class="text-slate-400">4 proyectos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Tablet Rugged Táctica / Telemetría Hídrica (Junto a los planos en la mesa de madera) -->
+            <div class="diegetic-sprite-anchor" style="top: 73%; left: 88%; width: 105px; color: #60a5fa;" onclick="openCerroHotspotModal('hidro')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_tablet.png" alt="Tablet Hidrológica" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-blue-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('hidro')">
+                    <div class="aoe-badge-title">📱 Crecidas & Caudal</div>
+                    <div class="aoe-badge-metric">124.5 m³/s • Hidro T=50</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-blue-400 border-b border-blue-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-03</span>
+                        <span class="bg-blue-500/20 px-1.5 py-0.5 rounded text-blue-300">HIDROLOGÍA T=50</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Dinámica Hídrica & Batimetría</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Caudal Longaví (124.5 m³/s), amortiguación con Keyline, batimetría Bullileo y simulador de anegamiento T=10/50/100.
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-blue-300">
+                        <span>▶ Clic para simular crecidas</span>
+                        <span class="text-slate-400">Simulador activo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Torre Repetidora LoRaWAN / VHF & Red Pozos APR (Cumbre montañosa derecha) -->
+            <div class="diegetic-sprite-anchor" style="top: 26%; left: 91%; width: 85px; color: #34d399;" onclick="openCerroHotspotModal('lora')" onmouseenter="playDiegeticAudio('wood')">
+                <img src="assets/ui/sprite_cerro_antenna.png" alt="Torre Repetidora LoRa" class="diegetic-sprite-img" style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));">
+                <span class="diegetic-sprite-ping bg-emerald-400"></span>
+                <div class="aoe-unified-station-badge" onclick="event.stopPropagation(); openCerroHotspotModal('lora')">
+                    <div class="aoe-badge-title">📡 Pozos APR & LoRa</div>
+                    <div class="aoe-badge-metric">5 Pozos • 9 Nodos Red</div>
+                </div>
+                <div class="diegetic-tooltip">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400 border-b border-emerald-500/20 pb-1 mb-1.5">
+                        <span>OBJ-CUENCA-05</span>
+                        <span class="bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300">RED CENTINELA APR</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-white">Telemetría de Cuenca & Pozos APR</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-snug">
+                        Cobertura LoRaWAN y niveles freáticos de los 5 Comités de Agua Potable Rural (Retiro, Copihue, Romeral, Villaseca).
+                    </p>
+                    <div class="mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-emerald-300">
+                        <span>▶ Clic para ver 5 pozos</span>
+                        <span class="text-slate-400">9 nodos online</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tactical Bottom Action Dock -->
+            <div class="hidden absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pointer-events-none z-30">
+                <div class="pointer-events-auto bg-black/85 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/15 flex items-center gap-2 shadow-2xl overflow-x-auto">
+                    <span class="text-[11px] font-mono text-slate-400 font-bold hidden md:inline">Vistas Rápidas:</span>
+                    <button onclick="flyToCerroLocation(-36.21156, -71.60530, 15, 'Fundo Meniel (Keyline)', 'tab-territory')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-[11px] font-mono border border-emerald-500/40 transition-colors whitespace-nowrap">
+                        🏡 Meniel
+                    </button>
+                    <button onclick="flyToCerroLocation(-36.2800, -71.4200, 13, 'Embalse Bullileo', 'tab-water')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 text-[11px] font-mono border border-sky-500/40 transition-colors whitespace-nowrap">
+                        🌊 Bullileo
+                    </button>
+                    <button onclick="flyToCerroLocation(-36.0500, -71.7667, 14, 'Retiro Pueblo', 'tab-centinela')" class="px-2.5 py-1 rounded-lg bg-yellow-500/20 hover:bg-yellow-500/40 text-yellow-300 text-[11px] font-mono border border-yellow-500/40 transition-colors whitespace-nowrap">
+                        🌾 Retiro
+                    </button>
+                    <button onclick="flyToCerroLocation(-36.1800, -71.6400, 14, 'Río Longaví Crossing', 'tab-water')" class="px-2.5 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/40 text-blue-300 text-[11px] font-mono border border-blue-500/40 transition-colors whitespace-nowrap">
+                        🌊 Longaví
+                    </button>
+                </div>
+
+                <div class="pointer-events-auto flex items-center gap-2">
+                    <button onclick="openCerroMap()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black text-xs font-mono flex items-center justify-center gap-1.5 shadow-xl transition-all active:scale-95">
+                        <span>🗺️</span> Entrar al Mapa GIS (122k ha)
+                    </button>
+                    <button onclick="openCerroHotspotModal('mirador')" class="px-3 py-2 rounded-xl bg-sky-600/30 hover:bg-sky-600/50 text-sky-200 border border-sky-500/40 text-xs font-mono transition-colors flex items-center gap-1 shadow-lg">
+                        <span>🔭</span> Mirador
+                    </button>
+                    <button onclick="document.getElementById('cerroDetailSection').scrollIntoView({behavior:'smooth'})" class="px-3 py-2 rounded-xl bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 text-xs font-mono border border-sky-500/30 transition-colors flex items-center gap-1 shadow-lg" title="Ver Vistas y Análisis Completo">
+                        <span>📋</span> Detalles ▼
+                    </button>
+                    <button onclick="switchMasterView('landing')" class="px-3 py-2 rounded-xl bg-black/85 hover:bg-white/10 text-slate-300 text-xs font-mono border border-white/15 transition-colors flex items-center gap-1 shadow-lg">
+                        <span>🏛️</span> Centro
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canvas Overlay para Anotaciones Vectoriales 3D en Cuenca (Oculto en landing limpio) -->
+            <canvas id="cerroVectorCanvas" class="hidden absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+            <div id="cerroDrawLayer" class="hidden absolute inset-0 w-full h-full z-25 pointer-events-none cursor-crosshair"></div>
+
+            <!-- BARRA INFERIOR DESPLEGABLE DE HERRAMIENTAS 3D DE CUENCA (Oculta en landing limpio) -->
+            <div id="cerroToolbarContainer" class="hidden absolute bottom-10 left-[450px] z-40 flex items-center transition-all duration-300">
+                <!-- Botón Toggle Martillo/Compás -->
+                <button id="btnCerroToggleToolbar" onclick="toggleCerroToolbar()" class="h-11 px-4 rounded-2xl bg-[#070b14]/95 hover:bg-[#0b1324] text-sky-400 border border-sky-500/50 shadow-2xl backdrop-blur-xl flex items-center gap-2.5 font-mono text-xs font-bold transition-all cursor-pointer hover:border-sky-300 active:scale-95 group">
+                    <span class="text-lg group-hover:rotate-12 transition-transform">🛠️</span>
+                    <span id="cerroToolbarToggleText" class="inline">Herramientas Cuenca 3D</span>
+                    <span id="cerroToolbarArrow" class="text-[11px] text-sky-300 transition-transform font-bold">▶</span>
+                </button>
+
+                <!-- Barra Desplegable Horizontal Expandible -->
+                <div id="cerroToolsExpandedBar" class="hidden items-center gap-2 ml-2 p-1.5 px-3 rounded-2xl bg-[#060a12]/98 border border-sky-500/50 shadow-2xl backdrop-blur-2xl animate-fadeIn">
+                    <!-- Polígonos de Amenaza / Zonificación -->
+                    <div class="flex items-center gap-1 border-r border-white/10 pr-2">
+                        <span class="text-[10px] font-mono text-slate-400 font-semibold uppercase hidden md:inline">Zonificación:</span>
+                        <button id="btnToolPolyFlood" onclick="toggleCerroVector('floodPoly')" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Zonificar Llanura de Inundación Fluvial T=100">
+                            <span>🌊</span> Inundación T=100
+                        </button>
+                        <button id="btnToolPolyFire" onclick="toggleCerroVector('firePoly')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Polígono de Exclusión Piro-Riesgo Puelche">
+                            <span>🔥</span> Exclusión FWI
+                        </button>
+                        <button id="btnToolPolyDraw" onclick="startDrawingCerroPolygon()" class="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Trazar Polígono Libre con Cálculo de Hectáreas">
+                            <span>✏️</span> Trazar
+                        </button>
+                    </div>
+
+                    <!-- Flechas Vectoriales de Propagación Animada -->
+                    <div class="flex items-center gap-1 border-r border-white/10 pr-2">
+                        <span class="text-[10px] font-mono text-slate-400 font-semibold uppercase hidden md:inline">Propagación:</span>
+                        <button id="btnToolVectorFlood" onclick="toggleCerroVector('floodWave')" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Onda de Crecida Fluvial: Cordillera -> Retiro (124.5 m³/s)">
+                            <span>⏩</span> Onda Crecida
+                        </button>
+                        <button id="btnToolVectorFire" onclick="toggleCerroVector('fireWave')" class="px-2.5 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Avance Fuego Puelche Este -> Oeste (R=1.8 km/h)">
+                            <span>💨</span> Fuego Puelche
+                        </button>
+                    </div>
+
+                    <!-- Etiquetas Territoriales Georreferenciadas -->
+                    <div class="flex items-center gap-1 border-r border-white/10 pr-2">
+                        <button id="btnToolLabels" onclick="toggleCerroLabels()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Mostrar/Ocultar Etiquetas de Cuenca">
+                            <span>🏷️</span> Labels
+                        </button>
+                        <button onclick="addCustomCerroLabelPrompt()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Añadir Nota Georreferenciada">
+                            <span>➕</span> Nota
+                        </button>
+                    </div>
+
+                    <!-- Acciones Finales: Limpiar & Canva Report Studio -->
+                    <div class="flex items-center gap-1">
+                        <button onclick="clearCerroVectors()" class="px-2 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 text-[11px] font-mono flex items-center gap-1 transition-all cursor-pointer" title="Limpiar todas las anotaciones y vectores">
+                            <span>🧹</span>
+                        </button>
+                        <button onclick="exportCerroToCanvaReport()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white font-mono text-[11px] font-bold shadow-lg flex items-center gap-1.5 transition-all cursor-pointer active:scale-95" title="Enviar Captura y Métricas al Canva Report Studio">
+                            <span>📋</span> A Informe
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRAWER LATERAL MULTI-PESTAÑA DE CUENCA: VISORES, TELEMETRÍA LIVE & LOCACIONES -->
+            <div id="cerroControlDrawer" class="hidden absolute right-0 top-0 bottom-0 w-full sm:w-[460px] bg-[#070b14]/98 border-l border-sky-500/40 z-[60] shadow-2xl flex-col backdrop-blur-2xl overflow-y-auto">
+                <!-- Header del Drawer -->
+                <div class="p-4 border-b border-white/10 bg-gradient-to-b from-sky-950/40 to-transparent flex items-center justify-between sticky top-0 bg-[#070b14]/98 z-10">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 flex items-center justify-center text-lg shadow">
+                            🛰️
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-black text-white">Panel Táctico de Cuenca</h3>
+                                <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-sky-500/20 text-sky-300 border border-sky-500/40">122k ha</span>
+                            </div>
+                            <div class="text-[10px] font-mono text-slate-400">Visores • Telemetría • Locaciones • Cámaras & Drones</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleCerroControlDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors cursor-pointer">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Barra de Pestañas del Drawer -->
+                <div class="flex border-b border-white/10 bg-black/40 text-[11px] font-mono">
+                    <button id="btnCerroDrawerTab-satellite" onclick="switchCerroDrawerTab('satellite')" class="flex-1 py-2.5 text-center font-bold border-b-2 border-sky-400 text-sky-300 bg-sky-500/10 cursor-pointer transition-all flex items-center justify-center gap-1">
+                        <span>🛰️</span> <span>Visores</span>
+                    </button>
+                    <button id="btnCerroDrawerTab-telemetry" onclick="switchCerroDrawerTab('telemetry')" class="flex-1 py-2.5 text-center font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent hover:bg-white/5 cursor-pointer transition-all flex items-center justify-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Telemetría</span>
+                    </button>
+                    <button id="btnCerroDrawerTab-locations" onclick="switchCerroDrawerTab('locations')" class="flex-1 py-2.5 text-center font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent hover:bg-white/5 cursor-pointer transition-all flex items-center justify-center gap-1">
+                        <span>🔭</span> <span>Locaciones</span>
+                    </button>
+                    <button id="btnCerroDrawerTab-cameras" onclick="switchCerroDrawerTab('cameras')" class="flex-1 py-2.5 text-center font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent hover:bg-white/5 cursor-pointer transition-all flex items-center justify-center gap-1">
+                        <span>📹</span> <span>Cámaras</span>
+                    </button>
+                </div>
+
+                <!-- CONTENIDO PESTAÑA 1: VISORES & SATÉLITE -->
+                <div id="cerroDrawerTab-satellite" class="p-5 space-y-4 block">
+                    <!-- Metadata Satelital -->
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-sky-500/30 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 text-sky-400 font-bold font-mono text-xs">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                                <span id="satSensorName">SENTINEL-2B MSI</span>
+                            </span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">ACTIVO</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[10px] font-mono pt-1">
+                            <div class="bg-white/5 p-2 rounded-xl text-center">
+                                <span class="text-slate-400 block">GSD</span>
+                                <b class="text-white">10 metros</b>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-xl text-center">
+                                <span class="text-slate-400 block">Nubosidad</span>
+                                <b class="text-emerald-400">1.2%</b>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-xl text-center">
+                                <span class="text-slate-400 block">Órbita</span>
+                                <b class="text-sky-300">#73 Desc.</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lentes Multiespectrales & Capas Espectrales -->
+                    <div class="space-y-2">
+                        <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider block">Lentes & Capas Satelitales (Sentinel-2 / Landsat):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btnSatLensRgb" onclick="setCerroSatelliteLens('rgb')" class="px-3 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 shadow cursor-pointer">
+                                <span>👁️</span> RGB Color Real
+                            </button>
+                            <button id="btnSatLensNdvi" onclick="setCerroSatelliteLens('ndvi')" class="px-3 py-2.5 rounded-xl bg-emerald-600/80 hover:bg-emerald-600 text-white font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 shadow cursor-pointer border border-emerald-400/50">
+                                <span>🛰️</span> NDVI Vigor (B8/B4)
+                            </button>
+                            <button id="btnSatLensNir" onclick="setCerroSatelliteLens('nir')" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🌱</span> NIR B8 Infrarrojo
+                            </button>
+                            <button id="btnSatLensSwir" onclick="setCerroSatelliteLens('swir')" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>💧</span> SWIR B12 Humedad
+                            </button>
+                            <button id="btnSatLensThermal" onclick="setCerroSatelliteLens('thermal')" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🌡️</span> LST Térmico (Landsat)
+                            </button>
+                            <button id="btnSatLensNbr" onclick="setCerroSatelliteLens('nbr')" class="px-3 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900 text-red-200 border border-red-500/40 text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🔥</span> NBR Piro-Riesgo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Épocas Multitemporales -->
+                    <div class="space-y-2 pt-2 border-t border-white/10">
+                        <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider block">Ventana Temporal (Épocas):</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="btnSatEpochEne" onclick="setCerroTimeEpoch('ene')" class="py-2 px-1 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 text-[11px] font-mono transition-all cursor-pointer text-center">
+                                Ene 26 (Estío)
+                            </button>
+                            <button id="btnSatEpochJun" onclick="setCerroTimeEpoch('jun')" class="py-2 px-1 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 text-[11px] font-mono transition-all cursor-pointer text-center">
+                                Jun 26 (Crecida)
+                            </button>
+                            <button id="btnSatEpochSep" onclick="setCerroTimeEpoch('sep')" class="py-2 px-1 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px] font-mono transition-all cursor-pointer text-center">
+                                Sep 26 (Primavera)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inspector de Píxel Satelital -->
+                    <div class="p-4 rounded-2xl bg-black/60 border border-purple-500/40 space-y-3 font-mono">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center gap-2 font-bold text-purple-300 text-xs">
+                                <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                                Inspector de Píxel Satelital
+                            </span>
+                            <button id="btnTogglePixelInspector" onclick="togglePixelInspector()" class="px-2.5 py-1 rounded-lg bg-purple-600/80 hover:bg-purple-600 text-white font-mono text-[10px] font-bold transition-all flex items-center gap-1 shadow cursor-pointer active:scale-95">
+                                <span>🎯</span> <span id="lblPixelInspector">Inspector Píxel</span>
+                            </button>
+                        </div>
+                        <div class="space-y-1 text-[11px] bg-slate-950/80 p-2.5 rounded-xl border border-white/5">
+                            <div class="flex justify-between"><span class="text-slate-400">Coordenadas:</span><b id="drawerPixCoord" class="text-sky-300">36°12'41"S 71°36'19"W</b></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Sector / Unidad:</span><b id="drawerPixSector" class="text-white">Fundo Meniel • Vega Fluvial</b></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Cota msnm:</span><b id="drawerPixCota" class="text-amber-300">340 msnm</b></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[10px]">
+                            <div class="p-2 rounded-xl bg-black/50 border border-white/10">
+                                <div class="text-slate-400">NDVI (Vigor):</div>
+                                <div id="drawerPixNdvi" class="text-emerald-400 font-bold text-sm mt-0.5">0.78 (Óptimo)</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-black/50 border border-white/10">
+                                <div class="text-slate-400">NDWI (Humedad):</div>
+                                <div id="drawerPixNdwi" class="text-sky-400 font-bold text-sm mt-0.5">+0.32 (Húmedo)</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-black/50 border border-white/10">
+                                <div class="text-slate-400">LST Superficie:</div>
+                                <div id="drawerPixLst" class="text-yellow-400 font-bold text-sm mt-0.5">21.4 °C</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-black/50 border border-white/10">
+                                <div class="text-slate-400">Biomasa Forraje:</div>
+                                <div id="drawerPixBiomass" class="text-lime-300 font-bold text-sm mt-0.5">4.820 kg MS/ha</div>
+                            </div>
+                        </div>
+                        <button onclick="exportPixelToCanvaReport()" class="w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-[10px] text-center transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 active:scale-95">
+                            <span>📋</span> Transferir Píxel a Canva Report
+                        </button>
+                    </div>
+
+                    <!-- Enlace directo al visor cartográfico -->
+                    <button onclick="openCerroMap()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer active:scale-95">
+                        <span>🗺️</span> Abrir Gemelo GIS en Pantalla Completa (122k ha)
+                    </button>
+                </div>
+
+                <!-- CONTENIDO PESTAÑA 2: TELEMETRÍA EN TIEMPO REAL -->
+                <div id="cerroDrawerTab-telemetry" class="p-5 space-y-4 hidden">
+                    <div class="flex items-center justify-between pb-1 border-b border-white/10">
+                        <span class="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            ESTACIONES ONLINE EN VIVO
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">DGA / INIA / LoRaWAN</span>
+                    </div>
+
+                    <!-- 1. Caudal Río Longaví -->
+                    <div class="p-4 rounded-2xl bg-black/50 border border-sky-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5">
+                                <span>🌊</span> Río Longaví (Quilaimo DGA)
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px] font-bold">Cota 340m</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-sky-400 font-mono">124.5</span>
+                            <span class="text-xs text-sky-200 font-mono font-bold">m³/s</span>
+                            <span class="text-[10px] text-slate-400 font-mono">Umbral Alerta: 210 m³/s</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-sky-500 to-blue-500 h-full rounded-full" style="width: 59%;"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-snug">
+                            Crecida invernal amortiguada por infiltración Keyline y terrazas de escorrentía en laderas altas.
+                        </p>
+                    </div>
+
+                    <!-- 2. Embalse Bullileo -->
+                    <div class="p-4 rounded-2xl bg-black/50 border border-emerald-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5">
+                                <span>🏔️</span> Embalse Bullileo (Cabecera)
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">Cota 540m</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-emerald-400 font-mono">78.5%</span>
+                            <span class="text-xs text-emerald-200 font-mono font-bold">47.1M m³</span>
+                            <span class="text-[10px] text-slate-400 font-mono">Capacidad: 60.0M m³</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full" style="width: 78.5%;"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-snug">
+                            Volumen disponible para temporada de riego estival. Válvula de desagüe de fondo en operación normal (4.2 m³/s).
+                        </p>
+                    </div>
+
+                    <!-- 3. FWI Puelche -->
+                    <div class="p-4 rounded-2xl bg-black/50 border border-amber-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5">
+                                <span>🔥</span> Piro-Riesgo FWI & Viento Puelche
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">CONAF / DMC</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-amber-400 font-mono">24</span>
+                            <span class="text-xs text-amber-200 font-mono font-bold">Moderado</span>
+                            <span class="text-[10px] text-orange-400 font-mono font-bold">Viento: 38 km/h Este</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px] font-mono text-slate-300 pt-1">
+                            <div class="p-1.5 rounded bg-slate-900 border border-white/5">FFMC (Combustible): <b class="text-amber-300">89 (Seco)</b></div>
+                            <div class="p-1.5 rounded bg-slate-900 border border-white/5">Humedad Relativa: <b class="text-sky-300">22%</b></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Pozos APR -->
+                    <div class="p-4 rounded-2xl bg-black/50 border border-teal-500/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5">
+                                <span>💧</span> Red Pozos APR (5 Comités)
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 font-mono text-[10px] font-bold">3.220 Familias</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px] font-mono">
+                            <div class="flex justify-between items-center p-2 rounded-xl bg-slate-900 border border-white/5">
+                                <span class="text-slate-300">APR Las Rosas</span>
+                                <b class="text-emerald-400">+1.8m (Nivel Freático -12.4m)</b>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-xl bg-slate-900 border border-white/5">
+                                <span class="text-slate-300">APR Meniel Rural</span>
+                                <b class="text-emerald-400">Estable (-14.2m)</b>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-xl bg-slate-900 border border-white/5">
+                                <span class="text-slate-300">APR La Quinta</span>
+                                <b class="text-emerald-400">+1.2m (Recuperación)</b>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-xl bg-slate-900 border border-white/5">
+                                <span class="text-slate-300">APR San José</span>
+                                <b class="text-sky-400">+0.9m (-15.1m)</b>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded-xl bg-slate-900 border border-white/5">
+                                <span class="text-slate-300">APR Villaseca</span>
+                                <b class="text-amber-400">Supervisado (-16.1m)</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enlace Radial -->
+                    <button onclick="openCerroHotspotModal('lora')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-mono text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                        <span>📻</span> Conectar con Repetidora VHF 146.520 / LoRa
+                    </button>
+                </div>
+
+                <!-- CONTENIDO PESTAÑA 3: LOCACIONES & VUELO -->
+                <div id="cerroDrawerTab-locations" class="p-5 space-y-4 hidden">
+                    <div class="flex items-center justify-between pb-1 border-b border-white/10">
+                        <span class="text-xs font-mono font-bold text-sky-300 flex items-center gap-1.5">
+                            <span>🔭</span> 6 PUNTOS CLAVE DE MONITOREO
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">Clic para volar</span>
+                    </div>
+
+                    <!-- Grilla de Botones de Vuelo -->
+                    <div class="space-y-2.5">
+                        <button onclick="flyToCerroLocation(-36.21156, -71.60530, 15, 'Fundo Meniel (Keyline)', 'tab-territory'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-emerald-950/40 border border-emerald-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-emerald-300 flex items-center gap-2">
+                                    <span>🏡</span> Fundo Meniel (Keyline)
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Tranque 18.5k m³ • Sondas FDR • Barrera Verde</div>
+                            </div>
+                            <span class="text-xs text-emerald-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+
+                        <button onclick="flyToCerroLocation(-36.2800, -71.4200, 13, 'Embalse Bullileo', 'tab-water'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-sky-950/40 border border-sky-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-sky-300 flex items-center gap-2">
+                                    <span>🏔️</span> Embalse Bullileo
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Capacidad 60M m³ • Cabecera cordillerana</div>
+                            </div>
+                            <span class="text-xs text-sky-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+
+                        <button onclick="flyToCerroLocation(-36.1432, -71.8267, 14, 'Parral Centro', 'tab-territory'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-orange-950/40 border border-orange-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-orange-300 flex items-center gap-2">
+                                    <span>🏛️</span> Parral Centro
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Nodo urbano • Canales matrices • Cota baja</div>
+                            </div>
+                            <span class="text-xs text-orange-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+
+                        <button onclick="flyToCerroLocation(-36.0500, -71.7667, 14, 'Retiro Pueblo', 'tab-centinela'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-yellow-950/40 border border-yellow-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-yellow-300 flex items-center gap-2">
+                                    <span>🌾</span> Retiro Pueblo
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Valle cerealero • Red Pozos APR • Arrozales</div>
+                            </div>
+                            <span class="text-xs text-yellow-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+
+                        <button onclick="flyToCerroLocation(-36.1300, -71.6500, 11, 'Vista General Cuenca', 'tab-territory'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-cyan-950/40 border border-cyan-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-cyan-300 flex items-center gap-2">
+                                    <span>🗺️</span> Vista General Cuenca
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">122.070 ha • Cordillera a secano completo</div>
+                            </div>
+                            <span class="text-xs text-cyan-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+
+                        <button onclick="flyToCerroLocation(-36.1800, -71.6400, 14, 'Río Longaví Crossing', 'tab-water'); toggleCerroControlDrawer(false);" class="w-full p-3 rounded-xl bg-black/50 hover:bg-blue-950/40 border border-blue-500/40 text-left transition-all flex items-center justify-between group cursor-pointer">
+                            <div>
+                                <div class="font-bold text-xs text-white group-hover:text-blue-300 flex items-center gap-2">
+                                    <span>🌊</span> Río Longaví Crossing
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">Simulación Crecidas T=50 • Anegamiento</div>
+                            </div>
+                            <span class="text-xs text-blue-400 font-mono font-bold">Volar ▶</span>
+                        </button>
+                    </div>
+
+                    <!-- Borde Sistémico: Fundo Meniel -->
+                    <div class="p-4 rounded-2xl bg-black/60 border border-emerald-500/40 space-y-2.5 pt-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">📐</span>
+                            <div>
+                                <h4 class="text-xs font-black text-white">Borde Sistémico • Fundo Meniel</h4>
+                                <div class="text-[10px] font-mono text-slate-400">Rol SII 142-88 • 24.8 ha • Caudal DGA 28 L/s</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+                            <div class="p-2 rounded bg-slate-900 border border-white/5">Infiltración: <b class="text-purple-300">42k m³/año</b></div>
+                            <div class="p-2 rounded bg-slate-900 border border-white/5">Pactos: <b class="text-teal-300">3 Activos</b></div>
+                        </div>
+                        <button onclick="setCerroSubView('decreto'); toggleCerroControlDrawer(false);" class="w-full py-2 rounded-xl bg-sky-600/30 hover:bg-sky-600/50 text-sky-200 border border-sky-500/40 font-mono text-[11px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                            <span>📜</span> Expedir Certificado DGA de Borde
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONTENIDO PESTAÑA 4: CÁMARAS CENTINELA & DRON VTOL DE CUENCA -->
+                <div id="cerroDrawerTab-cameras" class="p-4 space-y-3.5 hidden">
+                    <!-- 1. VISOR EN VIVO (CÁMARA CENTINELA vs DRON VTOL) -->
+                    <div class="p-3 rounded-2xl bg-black/75 border border-sky-500/40 space-y-2.5 shadow-xl">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                                <span id="cerroVisionFeedTitle" class="text-[11px] font-mono font-bold text-white">📹 CAM-C1 • Cumbre Longaví 360°</span>
+                            </div>
+                            <span id="cerroVisionLensBadge" class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[9px] font-mono font-bold">RGB • IA HUMO</span>
+                        </div>
+
+                        <!-- Selector de Fuente: Lo que ve la Cámara vs Lo que ve el Dron VTOL -->
+                        <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+                            <button id="btnCerroFeedCam" onclick="setCerroVisionSource('camera')" class="py-1.5 px-2 rounded-xl font-bold bg-sky-500/25 text-sky-200 border border-sky-400/60 cursor-pointer transition-all flex items-center justify-center gap-1">
+                                📹 Lo que ve la Cámara
+                            </button>
+                            <button id="btnCerroFeedDrone" onclick="setCerroVisionSource('drone')" class="py-1.5 px-2 rounded-xl font-medium bg-white/5 text-slate-300 border border-white/10 hover:bg-amber-500/20 hover:text-amber-200 cursor-pointer transition-all flex items-center justify-center gap-1">
+                                🚁 Lo que ve el Dron VTOL
+                            </button>
+                        </div>
+
+                        <!-- Canvas Sintético / Térmico en Vivo -->
+                        <div class="relative rounded-xl overflow-hidden border border-sky-500/30 bg-slate-950">
+                            <canvas id="cerroVisionCanvas" width="360" height="202" class="w-full h-auto block"></canvas>
+                            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+                                <span id="cerroVisionSubLabel" class="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-[9px] font-mono text-emerald-300">PTZ 140° SE • Cota 1.420 msnm</span>
+                                <span id="cerroVisionAiTag" class="px-2 py-0.5 rounded bg-slate-950/85 border border-sky-500/40 text-[9px] font-mono text-sky-300">YOLOv8 • 0 Plumas Humo</span>
+                            </div>
+                        </div>
+
+                        <!-- Controles PTZ y Lente Óptico / Térmico FLIR -->
+                        <div class="flex items-center justify-between gap-1.5 pt-0.5 font-mono text-[10px]">
+                            <div class="flex items-center gap-1">
+                                <button onclick="nudgeCerroCameraPtz(-15, 0)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 cursor-pointer" title="Paneo Izquierda">◀</button>
+                                <button onclick="nudgeCerroCameraPtz(15, 0)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 cursor-pointer" title="Paneo Derecha">▶</button>
+                                <button onclick="nudgeCerroCameraPtz(0, 5)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 cursor-pointer" title="Tilt Arriba">▲</button>
+                                <button onclick="nudgeCerroCameraPtz(0, -5)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 cursor-pointer" title="Tilt Abajo">▼</button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button id="btnCerroVisionRgb" onclick="setCerroVisionSpectral('rgb')" class="px-2 py-1 rounded-lg bg-sky-500/25 text-sky-300 border border-sky-400/50 font-bold cursor-pointer">👁️ RGB</button>
+                                <button id="btnCerroVisionFlir" onclick="setCerroVisionSpectral('flir')" class="px-2 py-1 rounded-lg bg-white/5 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 cursor-pointer">🔥 FLIR Térmico</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. CENTRO DE DESPACHO DRON VTOL DE CUENCA -->
+                    <div class="p-3 rounded-2xl bg-amber-950/20 border border-amber-500/40 space-y-2 font-mono">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+                                <span>🚁</span> Dron VTOL Cuenca (M350 RTK)
+                            </span>
+                            <span id="cerroDroneStatusBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold">EN BASE • 98% BAT</span>
+                        </div>
+                        <p class="text-[10px] text-slate-300 leading-snug font-sans">
+                            ¿A dónde enviar el Dron VTOL? Despáchalo a cualquier cámara centinela, al predio o haz clic directo en el mapa GIS:
+                        </p>
+                        <button id="btnCerroMapClickDrone" onclick="toggleCerroClickToDispatchDrone()" class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/50 text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                            <span>🎯</span> Elegir Punto en Mapa GIS (Clic en Cuenca)
+                        </button>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                            <button onclick="dispatchCerroDroneTo('CAM-C1')" class="py-1.5 px-2 rounded-lg bg-black/50 hover:bg-amber-950/50 text-slate-200 border border-white/10 hover:border-amber-400/50 text-left truncate cursor-pointer">🚁 ➔ CAM-C1 Cumbre</button>
+                            <button onclick="dispatchCerroDroneTo('CAM-C2')" class="py-1.5 px-2 rounded-lg bg-black/50 hover:bg-amber-950/50 text-slate-200 border border-white/10 hover:border-amber-400/50 text-left truncate cursor-pointer">🚁 ➔ CAM-C2 Río DGA</button>
+                            <button onclick="dispatchCerroDroneTo('CAM-C3')" class="py-1.5 px-2 rounded-lg bg-black/50 hover:bg-amber-950/50 text-slate-200 border border-white/10 hover:border-amber-400/50 text-left truncate cursor-pointer">🚁 ➔ CAM-C3 Bullileo</button>
+                            <button onclick="dispatchCerroDroneTo('MENIEL')" class="py-1.5 px-2 rounded-lg bg-black/50 hover:bg-emerald-950/50 text-emerald-300 border border-emerald-500/30 text-left truncate cursor-pointer">🚁 ➔ Predio Meniel</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. RED DE 4 CÁMARAS CENTINELA EN LA CUENCA (NUNCA SE PIERDEN) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                            <span class="font-bold text-slate-300 uppercase">📍 4 Cámaras Centinela en Terreno</span>
+                            <span>Ver • Ubicar • Dron</span>
+                        </div>
+                        <div id="cerroCamerasListContainer" class="space-y-2">
+                            <!-- Renderizado dinámico por cerro-cuenca.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- Fin Etapa Diegética Cuenca (cierre del contenedor de línea 4849) -->

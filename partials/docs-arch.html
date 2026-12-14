@@ -1,0 +1,1335 @@
+<!-- Banner de Introducción Arquitectónica (Actualizado v3.3.0) -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-white border border-[#E7DAC6] shadow-sm space-y-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl shrink-0">
+                            🏛️
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-sm font-bold text-stone-900 font-serif">Arquitectura Núcleo Continuo v3.3.0, Topología H3 &amp; Desacoplamiento VSD</h3>
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] font-bold">v3.3.0 VERIFICADA</span>
+                            </div>
+                            <p class="text-xs text-stone-600 mt-0.5">Producción limpia en <code>agritwin/</code> (puerto <code>:7777</code>, 8 motores <code>.cjs</code> reales, panel lateral izquierdo de <strong>6 pestañas Grid 2×3</strong> y bottom bar replegable) separada físicamente del auditor visual <strong>AgriTwin VSD Standalone</strong> (<code>agritwin-vsd/</code>, puerto <code>:7799</code>, 0 bytes en producción).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-[#F0E7D8] text-[11px] font-mono">
+                        <div class="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6]">
+                            <div class="font-bold text-emerald-800">⚡ Motores En Vivo (:7777)</div>
+                            <div class="text-stone-600 font-sans mt-0.5"><code>richards-monica-engine</code> (5 estratos, clima real), <code>crop-suitability-engine</code> (<code>h3-js</code> + Copernicus DEM <code>h3_dem_hand.json</code> + SoilGrids 2.0), <code>basin-hydrology-engine</code> (Clausius-Clapeyron, Keyline, WUI), <code>spiffs-wal-shadow</code> (Kalman persistido en <code>kalman_state.json</code>), <code>soil-water-engine</code>, <code>stac-cog-client</code>, <code>data-cube-engine</code>, <code>tactical-surface-engine</code>.</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6]">
+                            <div class="font-bold text-sky-800">🧭 6 Pestañas (Grid 2×3)</div>
+                            <div class="text-stone-600 font-sans mt-0.5">1) Tiempo &amp; Hídrico (Helada HAND sobre H3 real) · 2) Capas SIG (STAC Sentinel-2) · 3) Riesgos (CC +ΔT, Keyline, WUI) · 4) Agua &amp; Tranques · 5) Keyline &amp; Terreno (H3 122k ha + Calicata 0–100 cm + CutSheetRX) · 6) Sensores &amp; Red (INIA/DGA/DMC/KioT/MONICA).</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#E7DAC6]">
+                            <div class="font-bold text-amber-800">🗺️ Orquestador Offline &amp; VSD (:7799)</div>
+                            <div class="text-stone-600 font-sans mt-0.5"><code>scripts/offline-pipelines/run_all.py</code> precalcula <code>h3_dem_hand.json</code> (521 celdas) y publica <code>pipeline_manifest.json</code> (controlable desde <code>#docs-dggs</code> vía <code>GET/POST /api/pipelines/*</code>). Roadmap raster 2D (D8, Rothermel, Saint-Venant, Theobald) y registro FE/BE en <code>agritwin-vsd/registry.json</code>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master-Detail Layout de Arquitectura -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- PANEL IZQUIERDO: Selector de 7 Módulos de Ingeniería de Software & Hardware -->
+                    <div class="lg:col-span-4 space-y-2 bg-white p-3.5 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                        <div class="text-[11px] font-mono font-bold text-stone-500 uppercase px-2 py-1 tracking-wider border-b border-[#E7DAC6] pb-2 mb-2 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <span>Ingeniería del Sistema</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">7 Módulos Core</span>
+                        </div>
+
+                        <!-- Item 1: Ingesta, Caja de Terreno IP67 & Jerarquía de Visores -->
+                        <button onclick="switchArchModule('pipeline')" id="arch-nav-pipeline" class="arch-nav-item arch-item-active w-full text-left p-3 rounded-xl border border-[#D97706] transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-amber-100/80 border border-amber-300 shadow-sm">📟</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">1. Ingesta, Caja IP67 & Visores</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Tablero unificador Cuenca-Predio, 6 ramas e hijos Invernadero/Establo.</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 2: Topología Tridimensional Anidada -->
+                        <button onclick="switchArchModule('nested')" id="arch-nav-nested" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-emerald-100/70 border border-emerald-200">🌐</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">2. Topología Tridimensional</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Fusión de Predio (24.8 ha), Vecinal (508 ha) y Cuenca (122k ha).</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 3: Stack Tecnológico & Integración Cross-System -->
+                        <button onclick="switchArchModule('stack')" id="arch-nav-stack" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-indigo-100/70 border border-indigo-200">⚡</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">3. Stack Tecnológico & APIs</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Three.js WebGL, Leaflet GIS, Node.js Gateway y WebSockets.</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 4: El Principio Árbol (Tronco Suite Hub & Ramas Soberanas) -->
+                        <button onclick="switchArchModule('arbol')" id="arch-nav-arbol" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-emerald-100/70 border border-emerald-300">🌳</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">4. Principio Árbol & Núcleo Continuo</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Árbol Alquímico, Tronco AOE Maestro, Zoom Continuo y 4 Tableros de Rama.</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 5: Regla Visual AoE II (6 Ramas Ecosistémicas) -->
+                        <button onclick="switchArchModule('aoe')" id="arch-nav-aoe" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-amber-100/70 border border-amber-300">🎨</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">5. Regla Visual AoE & Tableros</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Landing AOE Maestro (9 estaciones) + 4 Tableros Maestros de Rama unificados.</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 6: Motores Biofísicos 3D & Herramientas CLI -->
+                        <button onclick="switchArchModule('engines')" id="arch-nav-engines" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-purple-100/70 border border-purple-300">⚙️</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">6. Motores & Herramientas CLI</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">WebGL PBR 60FPS, FAO-56 Penman, Vientos DEM y comandos de terminal.</p>
+                            </div>
+                        </button>
+
+                        <!-- Item 7: Doctrina Destination Earth & Motores Headless -->
+                        <button onclick="switchArchModule('destine')" id="arch-nav-destine" class="arch-nav-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-stone-50 transition-all cursor-pointer flex items-start gap-3">
+                            <span class="text-xl p-1.5 rounded-lg bg-teal-100/80 border border-teal-300">🌐</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs text-stone-900 truncate">7. Destination Earth Core</span>
+                                    
+                                </div>
+                                <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">Motores headless puros, acople Bullileo/Longaví, STAC/COG y Tensor 4D.</p>
+                            </div>
+                        </button>
+
+                        <!-- Tarjeta Informativa de Reorganización Biofísica & Gobernanza -->
+                        <div class="p-3.5 rounded-xl bg-gradient-to-br from-stone-50 to-amber-50/40 border border-[#E7DAC6] text-[11px] space-y-2.5 mt-3">
+                            <div class="font-bold text-stone-800 flex items-center gap-1.5 font-serif">
+                                <span>📐</span> <span>Física & Metodología en Marco Teórico</span>
+                            </div>
+                            <p class="text-stone-600 leading-relaxed">
+                                Los modelos matemáticos de física del terreno y clima fueron consolidados en la subpestaña <strong>1. Marco Teórico & Metodología</strong>:
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="window.jumpToDocModule('docs-vecino', 'mod-teorico-1-hidrologia');" class="px-2 py-1 rounded-md bg-white border border-stone-200 hover:border-blue-400 text-stone-700 font-mono text-[10px] font-bold cursor-pointer transition-all">💧 Hidrología</button>
+                                <button onclick="window.jumpToDocModule('docs-vecino', 'mod-teorico-2-fuego');" class="px-2 py-1 rounded-md bg-white border border-stone-200 hover:border-red-400 text-stone-700 font-mono text-[10px] font-bold cursor-pointer transition-all">🔥 FWI & Albini</button>
+                                <button onclick="window.jumpToDocModule('docs-vecino', 'mod-teorico-7-keyline');" class="px-2 py-1 rounded-md bg-white border border-stone-200 hover:border-teal-400 text-stone-700 font-mono text-[10px] font-bold cursor-pointer transition-all">🌊 Keyline Yeomans</button>
+                                <button onclick="window.jumpToDocModule('docs-vecino', 'mod-teorico-4-catabatico');" class="px-2 py-1 rounded-md bg-white border border-stone-200 hover:border-indigo-400 text-stone-700 font-mono text-[10px] font-bold cursor-pointer transition-all">🌪️ Viento 30m</button>
+                                <button onclick="window.jumpToDocModule('docs-vecino', 'mod-teorico-6-tactico');" class="px-2 py-1 rounded-md bg-white border border-stone-200 hover:border-amber-400 text-stone-700 font-mono text-[10px] font-bold cursor-pointer transition-all">🎯 Mando Táctico</button>
+                                <button onclick="switchDocsTab('docs-uq');" class="px-2 py-1 rounded-md bg-purple-100/70 border border-purple-300 hover:border-purple-500 text-purple-900 font-mono text-[10px] font-bold cursor-pointer transition-all">🔬 Calibración &amp; UQ</button>
+                            </div>
+                            <div class="border-t border-[#E7DAC6] pt-2 flex items-center justify-between">
+                                <span class="text-stone-500 font-serif">Gobernanza Ostrom ($C = V^2$):</span>
+                                <button onclick="switchDocsTab('docs-tables');" class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300 font-mono font-bold text-[10px] cursor-pointer">🏡 Ver en Expediente</button>
+                            </div>
+                        </div>
+                    </div> <!-- /.lg:col-span-4 (Panel Izquierdo Selector Módulos) -->
+
+                    <!-- PANEL DERECHO: Detalle Expandido con Diagrama Mermaid & Tablas -->
+                    <div class="lg:col-span-8 space-y-6">
+
+                        <!-- MODULO 1: INGESTA, CAJA DE TERRENO INDUSTRIAL (IP67) & JERARQUÍA DE VISORES -->
+                        <div id="arch-detail-pipeline" class="arch-detail-panel space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">📟</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">1. Ingesta, Caja de Terreno Industrial (IP67) & Jerarquía de Visores</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Nexo maestro físico-digital que orquesta la ingesta de las 6 ramas, une Cuenca con Predio y deriva a sus visores especializados (Invernadero y Establo).</p>
+                                </div>
+                            </div>
+
+                            <!-- Enlace Espejo: Arquitectura ➔ Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg">📐</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-sky-950 block">Fundamento Científico & Geodesia:</span>
+                                        <p class="text-[11px] text-stone-600">Revisa la calibración de línea base, el catastro DGA-MOP y la teledetección de polígonos biofísicos en el Marco Teórico.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                </div>
+                            </div>
+
+                            <!-- Banner de Arquitectura de Hardware & Ingesta -->
+                            <div class="p-4 rounded-xl bg-stone-900 text-stone-200 text-xs font-mono space-y-2 border border-stone-800">
+                                <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+                                    <span class="text-amber-400 font-bold flex items-center gap-1.5">
+                                        <span>⚡</span> EL TABLERO MAESTRO: PUENTE BIDIRECCIONAL DE DATOS
+                                    </span>
+                                    
+                                </div>
+                                <p class="text-stone-300 leading-relaxed text-[11px]">
+                                    El <b>Gabinete Industrial de Terreno IP67</b> (cerebro ESP32, pantalla TFT 3.5" ILI9341 y banco de relés optoacoplados) actúa como el <b>nodo traductor</b> entre la escala macro y la escala micro:
+                                    <br>
+                                    1. <b>Capta de la Cuenca:</b> Viento catabático Puelche, aforo Río Longaví (DGA 124.5 m³/s) y pronóstico barométrico Open-Meteo 7D.
+                                    <br>
+                                    2. <b>Fusiona con el Predio:</b> Sondas FDR multinivel (10/30/60 cm), bulbo húmedo Stull y estado del Tranque Keyline (18.500 m³).
+                                    <br>
+                                    3. <b>Especializa y Deriva hacia los Visores Hijos:</b>
+                                    <br>
+                                    &nbsp;&nbsp;• <b>Hijo 1: Visor Invernadero & Cultivos:</b> Microaspersión térmica antihelada, fertirriego y cálculo LER (+34%).
+                                    <br>
+                                    &nbsp;&nbsp;• <b>Hijo 2: Visor Establo & Ganadería PRV:</b> Electrificadores solares de potreros, bebederos automáticos y ciclado forrajero.
+                                </p>
+                            </div>
+
+                            <!-- Diagrama Vectorial de Flujo: Hardware & Jerarquía de Visores -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-mono font-bold text-stone-700 uppercase flex items-center gap-1.5">
+                                        <span>📊</span> Diagrama de Arquitectura de Flujo (Jerarquía de Visores & Caja IP67)
+                                    </span>
+                                    
+                                </div>
+
+                                <div class="overflow-x-auto py-2">
+                                    <svg viewBox="0 0 860 300" class="w-full min-w-[760px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <filter id="hwShadow" x="-10%" y="-10%" width="120%" height="130%">
+                                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1C1917" flood-opacity="0.08"/>
+                                            </filter>
+                                            <marker id="hwArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+                                            </marker>
+                                            <marker id="hwArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                                            </marker>
+                                            <marker id="hwArrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7" />
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Conexiones Nivel 1 (Macro) a Nivel 2 (Caja IP67) -->
+                                        <path d="M 210 95 L 300 95" stroke="#0284C7" stroke-width="2.5" marker-end="url(#hwArrowSky)" stroke-dasharray="4 2"/>
+                                        <text x="255" y="85" fill="#0369A1" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" text-anchor="middle">Telemetría Macro</text>
+
+                                        <!-- Conexiones Nivel 2 (Caja IP67) a Nivel 3 (Predio Padre) -->
+                                        <path d="M 520 95 L 610 95" stroke="#D97706" stroke-width="2.5" marker-end="url(#hwArrowAmber)" stroke-dasharray="4 2"/>
+                                        <path d="M 610 115 L 520 115" stroke="#059669" stroke-width="2" marker-end="url(#hwArrowEmerald)" stroke-dasharray="3 3"/>
+                                        <text x="565" y="85" fill="#B45309" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" text-anchor="middle">DataBus LoRa / WiFi</text>
+
+                                        <!-- Conexiones Nivel 3 (Predio) a Nivel 4 (Hijos: Invernadero y Establo) -->
+                                        <path d="M 710 160 L 710 200 L 450 200 L 450 215" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#hwArrowEmerald)"/>
+                                        <path d="M 710 160 L 710 200 L 730 200 L 730 215" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#hwArrowAmber)"/>
+                                        <text x="590" y="195" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" text-anchor="middle">Especialización Derivada a Visores Hijos</text>
+
+                                        <!-- NODO 1: NIVEL MACRO-CUENCA -->
+                                        <g filter="url(#hwShadow)">
+                                            <rect x="20" y="35" width="190" height="125" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+                                            <rect x="20" y="35" width="190" height="28" rx="14" fill="#F0F9FF"/>
+                                            <text x="32" y="54" fill="#0369A1" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🌊 NIVEL 1: MACRO-CUENCA</text>
+                                            <text x="32" y="80" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Río Longaví (122k ha)</text>
+                                            <text x="32" y="99" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• DGA Caudal: 124.5 m³/s</text>
+                                            <text x="32" y="116" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Viento Puelche & FWI 52</text>
+                                            <text x="32" y="133" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• DEM 30m & Curvas Nivel</text>
+                                            <text x="32" y="150" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="bold">Visor Cuenca (El Cerro)</text>
+                                        </g>
+
+                                        <!-- NODO 2: CAJA DE TERRENO IP67 (NEXO MAESTRO) -->
+                                        <g filter="url(#hwShadow)">
+                                            <rect x="300" y="30" width="220" height="135" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+                                            <rect x="300" y="30" width="220" height="28" rx="14" fill="#FEF3C7"/>
+                                            <text x="312" y="49" fill="#92400E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">📟 NIVEL 2: CAJA IP67 (NEXO)</text>
+                                            <text x="312" y="76" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Gabinete Físico-Digital</text>
+                                            <text x="312" y="95" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• ESP32 Dual-Core + LoRa</text>
+                                            <text x="312" y="112" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• TFT 3.5" ILI9341 en Vivo</text>
+                                            <text x="312" y="129" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Banco Relés Optoacoplados</text>
+                                            <text x="312" y="146" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Sondas FDR 10/30/60 cm</text>
+                                            <text x="312" y="158" fill="#D97706" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">AUTÓNOMO • CERO INTERNET</text>
+                                        </g>
+
+                                        <!-- NODO 3: GEMELO PREDIAL PADRE -->
+                                        <g filter="url(#hwShadow)">
+                                            <rect x="610" y="35" width="230" height="125" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+                                            <rect x="610" y="35" width="230" height="28" rx="14" fill="#ECFDF5"/>
+                                            <text x="622" y="54" fill="#065F46" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🏡 NIVEL 3: PREDIO PADRE</text>
+                                            <text x="622" y="80" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Fundo Meniel 3D (24.8 ha)</text>
+                                            <text x="622" y="99" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Casa Tudor & Galpón PBR</text>
+                                            <text x="622" y="116" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Tranque Keyline 18.5k m³</text>
+                                            <text x="622" y="133" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Identidad Activa (FarmProfile)</text>
+                                            <text x="622" y="150" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="bold">Three.js WebGL 60 FPS</text>
+                                        </g>
+
+                                        <!-- NODO 4A: HIJO 1 - INVERNADERO & CULTIVOS -->
+                                        <g filter="url(#hwShadow)">
+                                            <rect x="330" y="215" width="240" height="75" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+                                            <rect x="330" y="215" width="240" height="24" rx="12" fill="#ECFDF5"/>
+                                            <text x="342" y="232" fill="#047857" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🌿 HIJO 1: INVERNADERO & CULTIVOS</text>
+                                            <text x="342" y="254" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• Microaspersión antihelada & LER +34%</text>
+                                            <text x="342" y="271" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="bold">Delta térmico • Lucarnas automáticas</text>
+                                        </g>
+
+                                        <!-- NODO 4B: HIJO 2 - ESTABLO & GANADERÍA PRV -->
+                                        <g filter="url(#hwShadow)">
+                                            <rect x="600" y="215" width="240" height="75" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+                                            <rect x="600" y="215" width="240" height="24" rx="12" fill="#FEF3C7"/>
+                                            <text x="612" y="232" fill="#92400E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🐄 HIJO 2: ESTABLO & GANADERÍA PRV</text>
+                                            <text x="612" y="254" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="9.5">• 8 Potreros Voisin • Trazabilidad SAG</text>
+                                            <text x="612" y="271" fill="#B45309" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="bold">Bebederos de nivel • Pesaje RFID</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Matriz de Especialización: Predio Padre ➔ Visores Hijos -->
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider">
+                                    Matriz de Especialización: Predio Padre ➔ Visores Hijos
+                                </h4>
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-[11px] font-mono text-left border-collapse">
+                                        <thead class="bg-[#FAF7F2] text-stone-700 border-b border-[#E7DAC6]">
+                                            <tr>
+                                                <th class="p-2.5">Componente / Visor</th>
+                                                <th class="p-2.5">Rol en la Jerarquía</th>
+                                                <th class="p-2.5">Datos Recibidos del Tablero IP67</th>
+                                                <th class="p-2.5">Actuación / Renderizado Local</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-600">
+                                            <tr>
+                                                <td class="p-2.5 font-bold text-amber-800">🏔️ Visor Cuenca (Cerro)</td>
+                                                <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-bold">Entorno Macro</span></td>
+                                                <td class="p-2.5">Alerta FWI 52, isoterma 0°C, caudal de río 124.5 m³/s</td>
+                                                <td class="p-2.5">Polígonos de inundación T10/50/100, vectores de viento orográfico</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2.5 font-bold text-amber-900">📟 Tablero de Terreno IP67</td>
+                                                <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[9px] font-bold">Nexo Físico-Digital</span></td>
+                                                <td class="p-2.5">FDR suelo, temperatura bulbo húmedo, pulsos de lluvia</td>
+                                                <td class="p-2.5">Display ILI9341, control de relés de potencia, telemetría LoRa</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2.5 font-bold text-emerald-800">🏡 Visor Predio (Galpón 3D)</td>
+                                                <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">Padre Predial</span></td>
+                                                <td class="p-2.5">Telemetría consolidada, nivel tranque, insolación solar</td>
+                                                <td class="p-2.5">Gemelo 3D Three.js PBR, orquestador de submódulos</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2.5 font-bold text-green-700">🌿 Visor Invernadero (Hijo 1)</td>
+                                                <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-green-100 text-green-800 text-[9px] font-bold">Hijo Especializado</span></td>
+                                                <td class="p-2.5">Delta térmico, déficit de presión de vapor (VPD), VWC suelo</td>
+                                                <td class="p-2.5">Apertura lucarnas cenitales, niebla térmica, balance LER</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2.5 font-bold text-amber-700">🐄 Visor Establo (Hijo 2)</td>
+                                                <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">Hijo Especializado</span></td>
+                                                <td class="p-2.5">Aforo MS/ha, temperatura de estrés THI, nivel de bebederos</td>
+                                                <td class="p-2.5">Planificador de rotación Voisin (P1-P8), pesaje dinámico RFID</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Matriz de las 6 Ramas Desacopladas & Protocolo de Ingesta -->
+                            <div class="space-y-3 pt-2 border-t border-[#E7DAC6]">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider flex items-center justify-between">
+                                    <span>🔄 Ingesta Multiescala de las 6 Ramas Desacopladas</span>
+                                    
+                                </h4>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    <!-- Rama 1: Galpón Predial -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-amber-700 font-mono flex items-center gap-1.5">
+                                                <span>🏡</span> 1. El Galpón Predial
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">PREDIO-01</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Gemelo 3D local. Ingesta de telemetría de microrred fotovoltaica (18 kWp), bombeo solar y nivel de tranques Keyline.
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>farm_entities.json</code></div>
+                                            <div>• Frecuencia: Eventos / 1 Hz</div>
+                                            <div>• Salida: Estado Three.js PBR</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rama 2: Invernadero & Cultivos -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-emerald-700 font-mono flex items-center gap-1.5">
+                                                <span>🌱</span> 2. Invernadero & Cultivos
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">CULT-02</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Agroecología, intercropping y semilleros. Ingesta de sondas FDR multinivel, evapotranspiración FAO-56 y LER (+34%).
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>permacultureData.ts</code></div>
+                                            <div>• Frecuencia: Horario (Penman-Monteith)</div>
+                                            <div>• Salida: Balance hídrico radicular</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rama 3: Establo & Ganadería PRV -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-amber-800 font-mono flex items-center gap-1.5">
+                                                <span>🐄</span> 3. Establo & Ganadería PRV
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">GANAD-03</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Pastoreo Racional Voisin (8 potreros). Ingesta de trazabilidad SAG RFID (caravanas), aforos forrajeros y ciclado de bosta.
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>LivestockManager.js</code></div>
+                                            <div>• Frecuencia: Diaria (Rotación potreros)</div>
+                                            <div>• Salida: Matriz UGM & Carga activa</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rama 4: Incursión a Campo -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-lime-700 font-mono flex items-center gap-1.5">
+                                                <span>🧭</span> 4. Incursión a Campo
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-lime-100 text-lime-800 font-bold">REWILD-04</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Rewilding, calicatas de suelo VESS y biodiversidad. Ingesta de protocolos de carbono en suelo (7.8% MOS) y cámaras trampa.
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>rewild/app.js</code></div>
+                                            <div>• Frecuencia: En faena / Muestreo</div>
+                                            <div>• Salida: Puntuación Sq1 & ACI 0.82</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rama 5: La Cumbre del Cerro (Cuenca) -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-sky-700 font-mono flex items-center gap-1.5">
+                                                <span>🏔️</span> 5. La Cumbre del Cerro
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">CUENCA-05</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Macro-cuenca Río Longaví (122k ha). Ingesta de DGA (124.5 m³/s), Open-Meteo 7D, 8 momentos climáticos, FWI y DEM.
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>OpenMeteo + DGA DHY</code></div>
+                                            <div>• Frecuencia: 15 min / Pronóstico 7D</div>
+                                            <div>• Salida: Dinámica de inundación & Piro</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rama 6: La Mesa Vecinal DAO -->
+                                    <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-indigo-700 font-mono flex items-center gap-1.5">
+                                                <span>📜</span> 6. La Mesa Vecinal DAO
+                                            </span>
+                                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">MESA-06</span>
+                                        </div>
+                                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                                            Gobernanza territorial y pactos de cuenca. Ingesta de acuerdos APR, fajas cortafuegos perimetrales y votación cuadrática.
+                                        </p>
+                                        <div class="text-[10px] font-mono bg-white p-2 rounded border border-stone-200 text-stone-600 space-y-1">
+                                            <div>• Ingesta: <code>cooperative_projects.json</code></div>
+                                            <div>• Frecuencia: Quincenal / Asambleas</div>
+                                            <div>• Salida: Índice de Quórum Comunal</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 2: TOPOLOGÍA TRIDIMENSIONAL ANIDADA -->
+                        <div id="arch-detail-nested" class="arch-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🌐</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">2. Topología Tridimensional Anidada (Un Solo Gemelo, Tres Momentos)</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Integración multiescala sin fisuras cognitivas entre la micro-física predial, la vecindad rural y la macro-cuenca.</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold self-start">
+                                    CALIBRACIÓN GROUND-TRUTH
+                                </span>
+                            </div>
+
+                            <!-- Enlace Espejo: Arquitectura ➔ Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg">📐</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-emerald-950 block">Fundamento Epistemológico Multiescala:</span>
+                                        <p class="text-[11px] text-stone-600">Revisa la doctrina Destination Earth de downscaling micro-orográfico 30m y asimilación de Kalman en Marco Teórico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diagrama Mermaid Graph: Topología Multiescala -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-mono font-bold text-stone-700 uppercase flex items-center gap-1.5">
+                                        <span>📊</span> Diagrama de Arquitectura de Flujo (Mermaid Graph)
+                                    </span>
+                                    <span class="text-[10px] font-mono text-stone-500">Sincronización Bidireccional</span>
+                                </div>
+
+                                <div class="overflow-x-auto py-2">
+                                    <svg viewBox="0 0 820 220" class="w-full min-w-[720px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+                                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1C1917" flood-opacity="0.08"/>
+                                            </filter>
+                                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+                                            </marker>
+                                            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                                            </marker>
+                                            <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7" />
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Conexiones -->
+                                        <path d="M 230 110 L 310 110" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)" stroke-dasharray="4 2"/>
+                                        <path d="M 530 110 L 610 110" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arrowSky)" stroke-dasharray="4 2"/>
+                                        
+                                        <!-- Loop de Retorno y Calibración -->
+                                        <path d="M 710 170 C 710 205, 130 205, 130 170" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 3"/>
+                                        <text x="420" y="200" fill="#B45309" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold" text-anchor="middle">Calibración de Evapotranspiración & Restricción DGA en Cascada</text>
+
+                                        <!-- Nodo 1: Micro-Predial (El Galpón) -->
+                                        <g filter="url(#cardShadow)">
+                                            <rect x="30" y="45" width="200" height="120" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+                                            <rect x="30" y="45" width="200" height="28" rx="14" fill="#ECFDF5"/>
+                                            <text x="42" y="64" fill="#065F46" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🟡 MOMENTO 1: EL GALPÓN</text>
+                                            <text x="42" y="92" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Fundo Meniel (24.8 ha)</text>
+                                            <text x="42" y="112" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• 15 Sondas FDR estratificadas</text>
+                                            <text x="42" y="128" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• Balance Forrajero PRV (8 pot.)</text>
+                                            <text x="42" y="144" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Three.js WebGL 60 FPS</text>
+                                        </g>
+
+                                        <!-- Nodo 2: Vecinal (La Mesa) -->
+                                        <g filter="url(#cardShadow)">
+                                            <rect x="310" y="45" width="220" height="120" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+                                            <rect x="310" y="45" width="220" height="28" rx="14" fill="#F5F3FF"/>
+                                            <text x="322" y="64" fill="#5B21B6" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🟢 MOMENTO 3: LA MESA</text>
+                                            <text x="322" y="92" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Mosaico Vecinal (508 ha)</text>
+                                            <text x="322" y="112" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• 10 Predios con Roles SII</text>
+                                            <text x="322" y="128" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• Fajas Cortafuego Mancomunadas</text>
+                                            <text x="322" y="144" fill="#7C3AED" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">DAO Cuadrática Costo = V²</text>
+                                        </g>
+
+                                        <!-- Nodo 3: Macro-Cuenca (El Cerro) -->
+                                        <g filter="url(#cardShadow)">
+                                            <rect x="610" y="45" width="190" height="120" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+                                            <rect x="610" y="45" width="190" height="28" rx="14" fill="#F0F9FF"/>
+                                            <text x="622" y="64" fill="#0369A1" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11">🔵 MOMENTO 2: EL CERRO</text>
+                                            <text x="622" y="92" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12">Cuenca Longaví (122k ha)</text>
+                                            <text x="622" y="112" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• Crecidas Río Longaví (T=50)</text>
+                                            <text x="622" y="128" fill="#57534E" font-family="'JetBrains Mono', monospace" font-size="10">• Viento Puelche & FWI Maule</text>
+                                            <text x="622" y="144" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">Copernicus DEM 30m</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Tabla Técnica: Arquitectura de Escalas -->
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider">Matriz de Especificación Multiescala</h4>
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-left text-xs font-mono border-collapse">
+                                        <thead>
+                                            <tr class="bg-[#F5EFEB] text-stone-700 border-b border-[#E7DAC6]">
+                                                <th class="py-2.5 px-3">Escala / Momento</th>
+                                                <th class="py-2.5 px-3">Resolución Espacial</th>
+                                                <th class="py-2.5 px-3">Motor Computacional</th>
+                                                <th class="py-2.5 px-3">Variables Clave</th>
+                                                <th class="py-2.5 px-3">Frecuencia</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-700">
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-emerald-800">1. Micro-Predial</td>
+                                                <td class="py-2.5 px-3">Centimétrica (24.8 ha / Multipredio)</td>
+                                                <td class="py-2.5 px-3">Three.js WebGL / Shaders</td>
+                                                <td class="py-2.5 px-3">Humedad FDR (10/30/60 cm), MS/ha potreros</td>
+                                                <td class="py-2.5 px-3 text-emerald-700 font-bold">15 min (IoT)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-purple-800">2. Vecinal Mosaico</td>
+                                                <td class="py-2.5 px-3">Predial SII (508 ha)</td>
+                                                <td class="py-2.5 px-3">Matriz Relacional / Smart Contract</td>
+                                                <td class="py-2.5 px-3">Voice Credits, Fajas Cortafuego 45m</td>
+                                                <td class="py-2.5 px-3 text-purple-700 font-bold">Por Evento DAO</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-sky-800">3. Macro-Cuenca</td>
+                                                <td class="py-2.5 px-3">Regional (122.070 ha)</td>
+                                                <td class="py-2.5 px-3">Leaflet GIS + DEM Copernicus</td>
+                                                <td class="py-2.5 px-3">Q Río Longaví, FWI Puelche, Pozos APR</td>
+                                                <td class="py-2.5 px-3 text-sky-700 font-bold">1 hora (DGA/Meteo)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 3: STACK TECNOLÓGICO & INTEGRACIÓN CROSS-SYSTEM -->
+                        <div id="arch-detail-stack" class="arch-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">⚡</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">3. Stack Tecnológico & Integración Cross-System</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Infraestructura reactiva de microservicios locales, render WebGL acelerado y telemetría JSON viva.</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-300 font-mono text-[10px] font-bold self-start">
+                                    PUERTO 7777 • HTTP/REST
+                                </span>
+                            </div>
+
+                            <!-- Enlace Espejo: Arquitectura ➔ Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg">📐</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-purple-950 block">Fundamento Científico & Alertas Convectivas:</span>
+                                        <p class="text-[11px] text-stone-600">Revisa la termodinámica de inestabilidad CAPE, cizalladura vertical y doctrina de tornados en Marco Teórico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider">Catálogo de Endpoints REST & Especificación</h4>
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-left text-xs font-mono border-collapse">
+                                        <thead>
+                                            <tr class="bg-[#F5EFEB] text-stone-700 border-b border-[#E7DAC6]">
+                                                <th class="py-2.5 px-3">Método & Endpoint</th>
+                                                <th class="py-2.5 px-3">Protocolo</th>
+                                                <th class="py-2.5 px-3">Payload / Parámetros</th>
+                                                <th class="py-2.5 px-3">Respuesta</th>
+                                                <th class="py-2.5 px-3">Acción Rápida</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-700">
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-emerald-700">GET /api/telemetry/summary</td>
+                                                <td class="py-2.5 px-3">HTTP JSON</td>
+                                                <td class="py-2.5 px-3">None</td>
+                                                <td class="py-2.5 px-3 text-stone-600">Estado de los 9 nodos centinela</td>
+                                                <td class="py-2.5 px-3">
+                                                    <button onclick="testLiveApi()" class="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-bold cursor-pointer">
+                                                        ⚡ Testear
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-sky-700">GET /api/basin-sync</td>
+                                                <td class="py-2.5 px-3">HTTP JSON</td>
+                                                <td class="py-2.5 px-3">stationId: 'dga-longavi'</td>
+                                                <td class="py-2.5 px-3 text-stone-600">Caudal $Q$, alerta crecida $T$</td>
+                                                <td class="py-2.5 px-3">
+                                                    <span class="text-[10px] text-stone-400">Automático (15m)</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-purple-700">POST /api/dao/vote</td>
+                                                <td class="py-2.5 px-3">HTTP JSON</td>
+                                                <td class="py-2.5 px-3">{ parcelId, proposalId, votes }</td>
+                                                <td class="py-2.5 px-3 text-stone-600">Digest SHA-256 inmutable</td>
+                                                <td class="py-2.5 px-3">
+                                                    <span class="text-[10px] text-stone-400">Firma Ed25519</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Inspector de API viva -->
+                                <pre id="api-live-output" class="p-3.5 bg-stone-900 rounded-xl text-[10px] font-mono text-emerald-400 overflow-x-auto max-h-40 border border-stone-800 shadow-inner">// Presiona 'Testear' para inspeccionar la respuesta viva del Gateway...</pre>
+                            </div>
+
+                            <!-- Desglose Exhaustivo de Lenguajes & Programas de AgriTwin -->
+                            <div class="space-y-4 pt-3 border-t border-[#E7DAC6]">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider flex items-center gap-1.5">
+                                        <span>🛠️</span> Lenguajes & Herramientas por Subsistema (AgriTwin Predio)
+                                    </h4>
+                                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                        60 FPS WebGL + C++ Edge
+                                    </span>
+                                </div>
+
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-left text-xs font-mono border-collapse">
+                                        <thead>
+                                            <tr class="bg-[#F5EFEB] text-stone-700 border-b border-[#E7DAC6]">
+                                                <th class="py-2.5 px-3">Capa / Subsistema</th>
+                                                <th class="py-2.5 px-3">Lenguaje Principal</th>
+                                                <th class="py-2.5 px-3">Frameworks & Herramientas</th>
+                                                <th class="py-2.5 px-3">Módulos en AgriTwin</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-700">
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-blue-800">1. Motor 3D & Shaders</td>
+                                                <td class="py-2.5 px-3 font-bold text-orange-700">GLSL + JS ESM</td>
+                                                <td class="py-2.5 px-3">Three.js r128, CesiumJS, R3F</td>
+                                                <td class="py-2.5 px-3 text-stone-600">BiophysicalTerrainShader.js, PBRArchitecturalMaterialFactory</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-purple-800">2. Interfaz & UX (Núcleo Continuo)</td>
+                                                <td class="py-2.5 px-3 font-bold text-yellow-700">JavaScript ES6+</td>
+                                                <td class="py-2.5 px-3">Glassmorphism CSS3, Chart.js</td>
+                                                <td class="py-2.5 px-3 text-stone-600">hub-navigation.js, branch-master-boards.js, farm-profile-manager.js</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-emerald-800">3. Hardware IoT de Terreno</td>
+                                                <td class="py-2.5 px-3 font-bold text-emerald-700">C / C++ (Arduino)</td>
+                                                <td class="py-2.5 px-3">TFT_eSPI, ArduinoJson, SPI/I2C</td>
+                                                <td class="py-2.5 px-3 text-stone-600">firmware/esp32_field_enclosure.ino, Sondas FDR multinivel</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-indigo-800">4. Backend Local & Gateway Unificado</td>
+                                                <td class="py-2.5 px-3 font-bold text-indigo-700">Node.js (.cjs)</td>
+                                                <td class="py-2.5 px-3">HTTP nativo, WebSockets (Zero-deps)</td>
+                                                <td class="py-2.5 px-3 text-stone-600">server.cjs (:7777 Unificado: Hub + /predio/ + APIs REST)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 px-3 font-bold text-rose-800">5. Escritorio Nativo</td>
+                                                <td class="py-2.5 px-3 font-bold text-pink-700">TypeScript / Swift</td>
+                                                <td class="py-2.5 px-3">Electron, macOS CLI Helper</td>
+                                                <td class="py-2.5 px-3 text-stone-600">desktop/main.js, set_icon.swift, launch-desktop.command</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Selector & Renderizador de Diagramas de Arquitectura Vectorial del Vault -->
+                            <div class="space-y-3 pt-3 border-t border-[#E7DAC6]">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider flex items-center gap-1.5">
+                                        <span>📊</span> Diagramas Vectoriales de Alta Definición (SVG Galpón Vault)
+                                    </h4>
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <button onclick="renderHubVaultMermaid('arch')" id="btnHubMermaid-arch" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-amber-600 text-white shadow-sm transition-all cursor-pointer">
+                                            1. Arquitectura 3 Capas
+                                        </button>
+                                        <button onclick="renderHubVaultMermaid('events')" id="btnHubMermaid-events" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white hover:bg-stone-100 text-stone-700 border border-[#E7DAC6] transition-all cursor-pointer">
+                                            2. Ciclo Reactivo EventBus
+                                        </button>
+                                        <button onclick="renderHubVaultMermaid('tree')" id="btnHubMermaid-tree" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white hover:bg-stone-100 text-stone-700 border border-[#E7DAC6] transition-all cursor-pointer">
+                                            3. Mapa del Ecosistema
+                                        </button>
+                                        <button onclick="renderHubVaultMermaid('vision')" id="btnHubMermaid-vision" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white hover:bg-stone-100 text-stone-700 border border-[#E7DAC6] transition-all cursor-pointer">
+                                            4. Visión & Drones (C2)
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DAC6] shadow-sm overflow-x-auto min-h-[340px] flex items-center justify-center">
+                                    <div id="hubVaultMermaidContainer" class="w-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 7: EL PRINCIPIO ÁRBOL (TRONCO HUB Y RAMAS DESACOPLADAS) -->
+                        <div id="arch-detail-arbol" class="arch-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🌳</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">4. El Principio Árbol & Núcleo Continuo: Tronco AOE Maestro, Zoom Espacial y Tableros de Rama</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Arquitectura Núcleo Continuo: Árbol Alquímico de entrada (identidad predial), un único Taller AOE Maestro (#view-landing), eje continuo Cuenca ⇄ Predio 3D y 4 Tableros Maestros de Rama.</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-300 font-mono text-[10px] font-bold self-start">
+                                    NÚCLEO CONTINUO v4.3
+                                </span>
+                            </div>
+
+                            <!-- Enlace Espejo: Arquitectura ➔ Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg">📐</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-amber-950 block">Fundamento Operacional & Desacople:</span>
+                                        <p class="text-[11px] text-stone-600">Revisa la doctrina de Mando Táctico C2 y el desacople entre leyes universales inmutables y estados particulares en Marco Teórico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diagrama Vectorial SVG Mermaid del Principio Árbol -->
+                            <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-mono font-bold text-stone-700 uppercase flex items-center gap-1.5">
+                                        <span>🌲</span> Diagrama Topológico: Árbol Alquímico ➔ Tronco AOE Maestro ➔ Ejes Espaciales & Ramas
+                                    </span>
+                                    
+                                </div>
+
+                                <div class="overflow-x-auto py-2">
+                                    <svg viewBox="0 0 860 380" class="w-full min-w-[780px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <filter id="treeCardShadow" x="-10%" y="-10%" width="120%" height="130%">
+                                                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1C1917" flood-opacity="0.10"/>
+                                            </filter>
+                                            <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+                                            </marker>
+                                            <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                                            </marker>
+                                            <marker id="arrowSkyTree" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7" />
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Fondo de Jerarquía -->
+                                        <rect x="20" y="20" width="820" height="135" rx="16" fill="#FDFBF7" stroke="#D97706" stroke-width="2" stroke-dasharray="6 3"/>
+                                        <text x="40" y="45" fill="#92400E" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">🏛️ ZONA DEL TRONCO: ÁRBOL ALQUÍMICO (SELECTOR DE PREDIO) + TALLER AOE MAESTRO (#view-landing)</text>
+
+                                        <!-- NODO TRONCO CENTRAL (Suite Hub) -->
+                                        <g filter="url(#treeCardShadow)">
+                                            <rect x="190" y="55" width="480" height="85" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+                                            <text x="430" y="80" fill="#92400E" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="900" text-anchor="middle">🌳 TRONCO: Landing AOE Maestro (9 Estaciones + Panel Predial)</text>
+                                            <text x="430" y="98" fill="#4B5563" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">FarmProfileManager (Identidad Activa) • Bus Global • Expediente & Vault</text>
+                                            <text x="430" y="118" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" text-anchor="middle">agritwin:profileChanged • SYNC_BRANCH_STATE • returnToLanding</text>
+                                        </g>
+
+                                        <!-- LÍNEAS VERTICALES BIDIRECCIONALES (TRONCO <-> RAMAS) -->
+                                        <!-- Tronco <-> Rama 1: Predio -->
+                                        <path d="M 290 140 L 160 230" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+                                        <path d="M 175 230 L 305 140" stroke="#059669" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrowEmerald)" />
+                                        <text x="195" y="178" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">Estación 01 (WebGL 3D)</text>
+
+                                        <!-- Tronco <-> Rama 2: Tableros de Rama -->
+                                        <path d="M 430 140 L 430 230" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+                                        <path d="M 445 230 L 445 140" stroke="#059669" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrowEmerald)" />
+                                        <text x="452" y="185" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">4 Tableros (#view-ramas)</text>
+
+                                        <!-- Tronco <-> Rama 3: Cuenca -->
+                                        <path d="M 570 140 L 700 230" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+                                        <path d="M 685 230 L 555 140" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrowSkyTree)" />
+                                        <text x="645" y="178" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">Estación 02 (Órbita GIS)</text>
+
+                                        <!-- RAMA 1: PREDIO -->
+                                        <g filter="url(#treeCardShadow)">
+                                            <rect x="40" y="240" width="240" height="95" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+                                            <rect x="52" y="250" width="30" height="30" rx="8" fill="#ECFDF5" />
+                                            <text x="67" y="271" font-size="16" text-anchor="middle">🏡</text>
+                                            <text x="92" y="265" fill="#065F46" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">Eje 1A: Predio 3D</text>
+                                            <text x="92" y="278" fill="#6B7280" font-family="'JetBrains Mono', monospace" font-size="9">Fundo Meniel 3D WebGL (24.8 ha)</text>
+                                            <text x="52" y="300" fill="#374151" font-family="'JetBrains Mono', monospace" font-size="9">• Sin 2° Landing AOE • Botón 🏛️ Taller</text>
+                                            <text x="52" y="318" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">BOTÓN 🛰️ ASCENDER A ÓRBITA CUENCA</text>
+                                        </g>
+
+                                        <!-- RAMA 2: TABLEROS DE RAMA -->
+                                        <g filter="url(#treeCardShadow)">
+                                            <rect x="310" y="240" width="240" height="95" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+                                            <rect x="322" y="250" width="30" height="30" rx="8" fill="#F0FDF4" />
+                                            <text x="337" y="271" font-size="16" text-anchor="middle">🗂️</text>
+                                            <text x="362" y="265" fill="#047857" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">4 Tableros de Rama</text>
+                                            <text x="362" y="278" fill="#6B7280" font-family="'JetBrains Mono', monospace" font-size="9">branch-master-boards.js (#view-ramas)</text>
+                                            <text x="322" y="300" fill="#374151" font-family="'JetBrains Mono', monospace" font-size="9">• Agrícola • Pecuario • Vecinal/Panal • Expl.</text>
+                                            <text x="322" y="318" fill="#047857" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">FONDO FIJO + TARJETAS UNIFICADAS</text>
+                                        </g>
+
+                                        <!-- RAMA 3: CUENCA -->
+                                        <g filter="url(#treeCardShadow)">
+                                            <rect x="580" y="240" width="240" height="95" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+                                            <rect x="592" y="250" width="30" height="30" rx="8" fill="#F0F9FF" />
+                                            <text x="607" y="271" font-size="16" text-anchor="middle">🛰️</text>
+                                            <text x="632" y="265" fill="#0369A1" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">Eje 1B: Órbita Cuenca</text>
+                                            <text x="632" y="278" fill="#6B7280" font-family="'JetBrains Mono', monospace" font-size="9">Visor Satelital 122k ha (#territory)</text>
+                                            <text x="592" y="300" fill="#374151" font-family="'JetBrains Mono', monospace" font-size="9">• Pin 🏡 del Predio Activo • Hindcast</text>
+                                            <text x="592" y="318" fill="#0284C7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">DESCENSO CINEMÁTICO A PREDIO 3D</text>
+                                        </g>
+
+                                        <!-- PUENTE DE ZOOM CONTINUO ENTRE PREDIO 3D Y ÓRBITA CUENCA -->
+                                        <path d="M 160 335 C 260 372, 600 372, 700 335" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 3" marker-start="url(#arrowEmerald)" marker-end="url(#arrowSkyTree)"/>
+                                        <text x="430" y="368" fill="#0369A1" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="900" text-anchor="middle">🔄 EJE 1 DE ZOOM CONTINUO: PIN 🏡 EN CUENCA (DESCENSO 3D) ⇄ BOTÓN 🛰️ ÓRBITA CUENCA (ASCENSO)</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Postulados del Principio Árbol -->
+                            <div class="space-y-3">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider">
+                                    Los 4 Axiomas de la Arquitectura Núcleo Continuo
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+                                        <div class="flex items-center gap-1.5 font-bold text-amber-900 font-mono text-[11px]">
+                                            <span>🌲</span> 1. Árbol Alquímico & Único Landing AOE Maestro
+                                        </div>
+                                        <p class="text-stone-600 leading-relaxed text-[11px]">
+                                            Al iniciar la suite, el <strong>Árbol Alquímico</strong> permite elegir el predio activo (<code class="font-mono text-amber-900 bg-amber-100 px-1 rounded">FarmProfileManager</code>). Al ingresar, existe un <strong>único Taller Central AOE</strong> (<code class="font-mono text-amber-900 bg-amber-100 px-1 rounded">#view-landing</code>) con 9 estaciones diegéticas y el Panel Maestro Predial, eliminando el antiguo segundo landing redundante dentro del visor 3D.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
+                                        <div class="flex items-center gap-1.5 font-bold text-emerald-900 font-mono text-[11px]">
+                                            <span>🛰️</span> 2. Eje 1 de Zoom Continuo (Órbita Cuenca ⇄ Predio 3D)
+                                        </div>
+                                        <p class="text-stone-600 leading-relaxed text-[11px]">
+                                            El Visor Satelital de Cuenca (<code class="font-mono text-emerald-900 bg-emerald-100 px-1 rounded">#territory</code>) y el Gemelo 3D (<code class="font-mono text-emerald-900 bg-emerald-100 px-1 rounded">#view-galpon</code>) forman una misma cámara multiescala continua: el marcador <code class="font-mono text-emerald-900 bg-emerald-100 px-1 rounded">🏡</code> en el mapa satelital desciende con animación cinemática al 3D, y el botón <code class="font-mono text-emerald-900 bg-emerald-100 px-1 rounded">🛰️ Órbita Cuenca ▴</code> en el 3D asciende de vuelta al mapa.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200 space-y-1">
+                                        <div class="flex items-center gap-1.5 font-bold text-purple-900 font-mono text-[11px]">
+                                            <span>🗂️</span> 3. Tableros Maestros de Rama Unificados (#view-ramas)
+                                        </div>
+                                        <p class="text-stone-600 leading-relaxed text-[11px]">
+                                            Las 4 ramas especializadas (<strong>Agrícola</strong>, <strong>Pecuario</strong>, <strong>Vecinal/Mesa con El Panal</strong> y <strong>Exploración/Rewilding</strong>) operan sobre un motor unificado (<code class="font-mono text-purple-900 bg-purple-100 px-1 rounded">branch-master-boards.js</code>) con fondo fijo del bioma y tarjetas directas a cada herramienta, reemplazando los antiguos mundos estáticos de sprites dispersos.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+                                        <div class="flex items-center gap-1.5 font-bold text-sky-900 font-mono text-[11px]">
+                                            <span>🔄</span> 4. Identidad por Predio & Estado Reactivo
+                                        </div>
+                                        <p class="text-stone-600 leading-relaxed text-[11px]">
+                                            El cambio de predio emite <code class="font-mono text-sky-900 bg-sky-100 px-1 rounded">agritwin:profileChanged</code> y sincroniza automáticamente el pin <code class="font-mono text-sky-900 bg-sky-100 px-1 rounded">🏡</code> en la cuenca, las hectáreas de la Estación 01, el Panel Maestro Predial, el Expediente Maestro y los encabezados de cada Tablero de Rama, además del bus <code class="font-mono text-sky-900 bg-sky-100 px-1 rounded">SYNC_BRANCH_STATE</code>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simulador Interactivo de Sincronización del Principio Árbol -->
+                            <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3 shadow-lg">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-800 pb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-lg">🧪</span>
+                                        <span class="text-xs font-bold font-mono text-amber-400 uppercase tracking-wide">
+                                            Simulador Interactivo de Sincronización Rama ➔ Tronco (Hub)
+                                        </span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-stone-400">Canal postMessage & DataBus</span>
+                                </div>
+
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                    <button onclick="syncBranchWithHub('predio')" class="p-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🚜</span> <span>Rama Predio ➔ Hub</span>
+                                    </button>
+                                    <button onclick="syncBranchWithHub('mesa')" class="p-2.5 rounded-xl bg-teal-950/80 hover:bg-teal-900 border border-teal-500/40 text-teal-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🤝</span> <span>Rama Mesa ➔ Hub</span>
+                                    </button>
+                                    <button onclick="syncBranchWithHub('cuenca')" class="p-2.5 rounded-xl bg-sky-950/80 hover:bg-sky-900 border border-sky-500/40 text-sky-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🏔️</span> <span>Rama Cuenca ➔ Hub</span>
+                                    </button>
+                                    <button onclick="syncBranchWithHub('establo')" class="p-2.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🐄</span> <span>Rama Establo ➔ Hub</span>
+                                    </button>
+                                    <button onclick="syncBranchWithHub('invernadero')" class="p-2.5 rounded-xl bg-green-950/80 hover:bg-green-900 border border-green-500/40 text-green-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🌿</span> <span>Rama Invernadero ➔ Hub</span>
+                                    </button>
+                                    <button onclick="syncBranchWithHub('excursion')" class="p-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-mono text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <span>🥾</span> <span>Rama Excursión ➔ Hub</span>
+                                    </button>
+                                </div>
+
+                                <div class="p-3 bg-black/60 rounded-xl border border-stone-800 space-y-1">
+                                    <div class="flex items-center justify-between text-[10px] font-mono text-stone-400">
+                                        <span>Consola de Eventos del Tronco Hub:</span>
+                                        <span class="text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Escuchando Bus</span>
+                                    </div>
+                                    <pre id="arbolEventLog" class="text-[11px] font-mono text-amber-300 max-h-32 overflow-y-auto leading-relaxed">// Esperando sincronización... Haz clic en cualquiera de las 6 ramas arriba.</pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 9: REGLA DE DISEÑO VISUAL DIEGÉTICO AOE II (6 RAMAS) -->
+                        <div id="arch-detail-aoe" class="arch-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">🎨</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">5. Regla Visual Diegética AoE II: Landing Maestro (9 Estaciones) & Tableros de Rama</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Estandarización diegética inspirada en Age of Empires II: un único Taller Central con 9 sprites anclados y 4 Tableros Maestros de Rama con tarjetas unificadas.</p>
+                                </div>
+                            </div>
+
+                            <!-- Enlace Espejo: Arquitectura ➔ Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg">📐</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-amber-950 block">Fundamento Diegético & Cinemática Táctica:</span>
+                                        <p class="text-[11px] text-stone-600">Revisa la ventana cinemática de maniobra (0 a 12 horas) y la matriz multiamenaza R(x,t) en Marco Teórico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Los 3 Pilares UI/UX -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="p-3.5 rounded-xl bg-stone-900 text-white border border-amber-500/30 space-y-1.5">
+                                    <div class="font-mono text-xs font-bold text-amber-400">1. LANDING AOE MAESTRO (9 ESTACIONES)</div>
+                                    <p class="text-[11px] text-stone-300 leading-relaxed font-sans">
+                                        El Taller Central (<code>#view-landing</code>) concentra las 9 estaciones diegéticas en una sola escena viva: Twin 3D Predio, Órbita Cuenca, Agrícola, Pecuario, Vecinal, Exploración, Panel Maestro Predial, Tablero IP67 y Vault/Expediente.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-900 text-white border border-amber-500/30 space-y-1.5">
+                                    <div class="font-mono text-xs font-bold text-amber-300">2. CARTELAS EN REPOSO ACTIVO</div>
+                                    <p class="text-[11px] text-stone-300 leading-relaxed font-sans">
+                                        100% visibles sin requerir hover. Ancho canónico de 135px a 155px de cartela fija en obsidiana y latón con la tríada informativa diegética: <b>[Icono]</b> + <b>[Título de Estación]</b> + <b>[Métrica Viva Dinámica]</b>.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-900 text-white border border-cyan-500/30 space-y-1.5">
+                                    <div class="font-mono text-xs font-bold text-cyan-400">3. TABLEROS DE RAMA UNIFICADOS</div>
+                                    <p class="text-[11px] text-stone-300 leading-relaxed font-sans">
+                                        Al entrar a una rama especializada (<code>#view-ramas</code>), se despliega el fondo fijo del bioma con un tablero unificado de tarjetas ilustradas con los sprites de cada herramienta y el estado activo del predio.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tabla Matriz de las Superficies Diegéticas -->
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold text-stone-800 font-mono uppercase tracking-wider">Matriz de Superficies Diegéticas & Tableros del Núcleo Continuo</h4>
+                                <div class="overflow-x-auto rounded-xl border border-[#E7DAC6]">
+                                    <table class="w-full text-left text-xs font-mono border-collapse">
+                                        <thead>
+                                            <tr class="bg-[#F5EFEB] text-stone-700 border-b border-[#E7DAC6]">
+                                                <th class="py-2.5 px-3">Superficie / Rama</th>
+                                                <th class="py-2.5 px-3">Contenedor / Motor</th>
+                                                <th class="py-2.5 px-3">Acento Cromático</th>
+                                                <th class="py-2.5 px-3">Componentes & Herramientas Clave</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#E7DAC6] bg-white text-stone-700">
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-amber-900">0. Taller Central AOE Maestro</td>
+                                                <td class="py-2 px-3 text-amber-700">#view-landing</td>
+                                                <td class="py-2 px-3 text-amber-600 font-bold">#fbbf24 (Ámbar/Latón)</td>
+                                                <td class="py-2 px-3">9 Estaciones Diegéticas + Panel Maestro Predial (5 pestañas)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-amber-800">1. Gemelo 3D de Predio</td>
+                                                <td class="py-2 px-3 text-amber-700">#view-galpon (Three.js)</td>
+                                                <td class="py-2 px-3 text-amber-600 font-bold">#f59e0b (Ámbar)</td>
+                                                <td class="py-2 px-3">Vuelo WebGL 60FPS • Botón 🏛️ Taller Central • Botón 🛰️ Órbita Cuenca</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-sky-900">2. Visor Satelital de Cuenca</td>
+                                                <td class="py-2 px-3 text-sky-700">#territory (Leaflet GIS)</td>
+                                                <td class="py-2 px-3 text-sky-600 font-bold">#38bdf8 (Cielo)</td>
+                                                <td class="py-2 px-3">122k ha • Pin 🏡 del Predio Activo • Hindcast Viña/Santa Juana</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-emerald-900">3. Tablero Agrícola & Riego</td>
+                                                <td class="py-2 px-3 text-emerald-700">openBranchBoard('agricola')</td>
+                                                <td class="py-2 px-3 text-emerald-600 font-bold">#34d399 (Esmeralda)</td>
+                                                <td class="py-2 px-3">6 Tarjetas: Almácigos, Cuarteles, Milpa LER 1.34, Bokashi, GDD, Atlas</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-amber-800">4. Tablero Pecuario & Establo</td>
+                                                <td class="py-2 px-3 text-amber-600">openBranchBoard('pecuario')</td>
+                                                <td class="py-2 px-3 text-amber-600 font-bold">#f59e0b (Caramelo)</td>
+                                                <td class="py-2 px-3">6 Tarjetas: Rotación PRV, RFID SAG, Botiquín, Báscula, Aforo, Bosta</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-indigo-900">5. Tablero Vecinal & Mesa DAO</td>
+                                                <td class="py-2 px-3 text-indigo-700">openBranchBoard('vecinal')</td>
+                                                <td class="py-2 px-3 text-indigo-600 font-bold">#a855f7 (Púrpura)</td>
+                                                <td class="py-2 px-3">6 Tarjetas + Acceso Directo a 🐝 Topología El Panal (11 Hexágonos)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 px-3 font-bold text-teal-900">6. Tablero Exploración & Rewilding</td>
+                                                <td class="py-2 px-3 text-teal-700">openBranchBoard('exploracion')</td>
+                                                <td class="py-2 px-3 text-teal-600 font-bold">#2dd4bf (Teal)</td>
+                                                <td class="py-2 px-3">3 Tarjetas Reales: Protocolos VESS, Horizontes Suelo, Fototrampeo</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 10: MOTORES BIOFÍSICOS & HERRAMIENTAS CLI -->
+                        <div id="arch-detail-engines" class="arch-detail-panel hidden space-y-5 bg-white p-6 rounded-2xl border border-[#E7DAC6] shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7DAC6] pb-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-2xl">⚙️</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">6. Motores Algorítmicos Biofísicos Headless & Herramientas CLI</h3>
+                                    </div>
+                                    <p class="text-xs text-stone-500 mt-0.5">Motores de simulación biofísica, renderizado 3D WebGL PBR y lanzadores rápidos de terminal.</p>
+                                </div>
+                            </div>
+                                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                    <button onclick="switchDocsTab('docs-uq')" class="px-2.5 py-1 rounded bg-purple-700 hover:bg-purple-800 text-white font-mono text-[10.5px] font-bold cursor-pointer transition-all shadow-sm">
+                                        Calibración &amp; UQ ➔
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Motores en Cuadrícula (6 Motores Biofísicos & Gráficos) -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-purple-900 font-mono flex items-center gap-1.5">
+                                        <span>💻</span> Motor Gráfico 3D (Three.js WebGL)
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Sombreadores PBR con relieve DEM dinámico, texturas de suelo y sombreado solar diurno calibrado a 60 FPS estables.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-emerald-900 font-mono flex items-center gap-1.5">
+                                        <span>🌱</span> Motor Biofísico FAO-56 Penman-Monteith
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Balance hídrico estratificado (0-20cm, 20-60cm, 60-100cm) y cálculo de estrés vegetal CWSI acoplado a la cuenca.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-sky-900 font-mono flex items-center gap-1.5">
+                                        <span>🌪️</span> Dinámica de Vientos Orográficos (DEM)
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Microescala DEM: Viento Puelche catabático, brisas marinas nocturnas y canalización fluvial en quebradas.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-red-900 font-mono flex items-center gap-1.5">
+                                        <span>🔥</span> Motor de Fuego: Rothermel + Albini Spotting
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Propagación continua 2D celda a celda acoplada a sub-malla estocástica de pavesas ($D_{\text{spot}}$ y pluma convectiva $z_{\text{loft}}$ bajo ráfagas de Caja IP67).
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-teal-900 font-mono flex items-center gap-1.5">
+                                        <span>🌊</span> Hidro-Geometría Keyline (Yeomans D8)
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Despacho superficial D8 sobre tensor DEM, determinación de Keypoints e infiltración retardada hacia tranques en cascada.
+                                    </p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <div class="font-bold text-amber-900 font-mono flex items-center gap-1.5">
+                                        <span>🎯</span> 8 Momentos Climáticos & AOI Libre
+                                    </div>
+                                    <p class="text-stone-600 font-sans leading-relaxed">
+                                        Simulador espacial de amenazas: Río atmosférico T=100, megasequía, heladas polares y cálculo de área y cotas sobre polígonos libres.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Comandos CLI -->
+                            <div class="p-4 rounded-xl bg-stone-900 text-white space-y-2 font-mono text-xs">
+                                <div class="text-amber-400 font-bold uppercase tracking-wider text-[11px]">💻 Comandos CLI & Enrutamiento Rápido (Servidor Unificado :7777):</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                                    <div class="p-2 rounded bg-stone-950 border border-stone-800 flex items-center justify-between">
+                                        <span class="text-stone-300">node server.cjs</span>
+                                        <span class="text-amber-400 font-bold">:7777 (Hub + /predio/ 3D)</span>
+                                    </div>
+                                    <div class="p-2 rounded bg-stone-950 border border-stone-800 flex items-center justify-between">
+                                        <span class="text-stone-300">http://localhost:7777/#cerro | #panal</span>
+                                        <span class="text-emerald-400 font-bold">Órbita Cuenca / Topología Panal</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODULO 7: ARQUITECTURA DESTINATION EARTH & MOTORES BIOFÍSICOS HEADLESS -->
+                        <div id="arch-detail-destine" class="arch-detail-panel hidden space-y-7 bg-white p-6 sm:p-7 rounded-2xl border border-[#E7DAC6] shadow-sm font-sans">
+                            <!-- Header del Módulo -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E7DAC6] pb-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="text-2xl p-1.5 rounded-xl bg-teal-50 border border-teal-200">🌐</span>
+                                        <div>
+                                            <h3 class="text-base sm:text-lg font-bold text-stone-900 font-serif">
+                                                7. Arquitectura Destination Earth: Motores Biofísicos Headless & Tensor 4D
+                                            </h3>
+                                            <p class="text-xs text-stone-500 font-mono mt-0.5">
+                                                AgriTwin v4.2.0 • Gemelo Digital Isomórfico • Cuenca Río Longaví / Fundo Meniel
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                </div>
+                            </div>
+
+                            <!-- Vínculo al Fundamento Científico en Marco Teórico -->
+                            <div class="p-3.5 rounded-xl bg-gradient-to-r from-teal-50 to-white border border-teal-200 text-xs text-teal-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">📐</span>
+                                    <div>
+                                        <strong class="font-serif">Fundamentación Científica &amp; Epistemológica:</strong>
+                                        <p class="text-[11px] text-stone-600 mt-0.5">La formulación del gemelo continuo, downscaling micro-orográfico (30m) y asimilación de datos (nudging) se detalla en el Marco Teórico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Banner Resumen DestinE -->
+                            <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-teal-50 via-[#FAF7F2] to-sky-50 border border-teal-200 space-y-2 text-xs leading-relaxed text-stone-700">
+                                <p>
+                                    Inspirado en la iniciativa europea <strong>Destination Earth (DestinE)</strong>, AgriTwin evoluciona desde un visor cartográfico agronómico estático hacia un <strong>Gemelo Digital Territorial Isomórfico y Multiescala</strong>. Los modelos matemáticos no dependen del DOM ni de librerías visuales: son funciones puras ejecutables idénticamente en Node.js (headless server) y en el navegador del agricultor (latencia cero offline).
+                                </p>
+                            </div>
+
+                            <!-- Los 5 Motores Biofísicos Headless & Sub-mallas Estocásticas -->
+                            <div class="space-y-4">
+                                <h4 class="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider flex items-center gap-2">
+                                    <span>⚙️</span> Motores Biofísicos Headless & Sub-mallas en <code>js/engines/</code>
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                    <!-- Motor 1 -->
+                                    <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-stone-900 font-mono text-[11px]">1. soil-water-engine.js</span>
+                                            <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-emerald-100 text-emerald-800 font-bold">FAO-56 Dual</span>
+                                        </div>
+                                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                                            Balance hídrico diario en zona radicular ($Z_r$), $TAW$, $RAW$, factor de estrés $K_s$, percolación profunda y asimilación de observaciones Kalman/nudging.
+                                        </p>
+                                        <div class="p-2 rounded bg-white border border-[#E7DAC6] text-[10px] font-mono text-emerald-900 text-center">
+                                            $$TAW = 1000 \cdot (\theta_{FC} - \theta_{WP}) \cdot Z_r, \quad RAW = p \cdot TAW$$
+                                        </div>
+                                    </div>
+
+                                    <!-- Motor 2 -->
+                                    <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-stone-900 font-mono text-[11px]">2. basin-hydrology-engine.js</span>
+                                            <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-sky-100 text-sky-800 font-bold">Extremes DT</span>
+                                        </div>
+                                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                                            Modelo acoplado de cuenca: balance de masa del Embalse Bullileo ($110\text{ hm}^3$), hidrograma de recesión del Río Longaví y prorrateo de turnos DGA ($28\text{ L/s}$).
+                                        </p>
+                                        <div class="p-2 rounded bg-white border border-[#E7DAC6] text-[10px] font-mono text-sky-900 text-center">
+                                            $$\frac{dV_{\text{res}}}{dt} = Q_{\text{in}} - Q_{\text{out}} - E_{\text{evap}}, \quad Q_t = Q_0 e^{-\alpha t} + Q_{\text{base}}$$
+                                        </div>
+                                    </div>
+
+                                    <!-- Motor 3 -->
+                                    <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-stone-900 font-mono text-[11px]">3. stac-cog-client.js</span>
+                                            <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-purple-100 text-purple-800 font-bold">STAC 1.0.0 • 10 BANDAS</span>
+                                        </div>
+                                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                                            Indexación de escenas Sentinel-2 L2A (Tile 18HYD), HTTP Range requests en Cloud Optimized GeoTIFFs (B02 a B12) y cálculo espectral BOA de 8 variables biofísicas: NDVI (vigor), NDRE (clorofila fruta densa), MCARI (clorofila pura), NDWI (agua libre), NDMI (estrés foliar), SAVI (suelo ajustado), NBR (necromasa) y BSI/SOC (carbono orgánico).
+                                        </p>
+                                        <div class="p-2 rounded bg-white border border-[#E7DAC6] text-[10px] font-mono text-purple-900 text-center">
+                                            $$\text{NDRE} = \frac{B08 - B05}{B08 + B05}, \quad \text{MCARI} = [(B05 - B04) - 0.2(B05 - B03)] \cdot \frac{B05}{B04}$$
+                                        </div>
+                                    </div>
+
+                                    <!-- Motor 4 -->
+                                    <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-stone-900 font-mono text-[11px]">4. data-cube-engine.js</span>
+                                            <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-teal-100 text-teal-800 font-bold">Tensor 4D Polytope</span>
+                                        </div>
+                                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                                            Estructura tensorial $\mathcal{C} \in \mathbb{R}^{5 \times 5 \times 7 \times 7}$ ($5\text{ cuarteles} \times 5\text{ estratos} \times 7\text{ días} \times 7\text{ variables}$) con proyecciones ortogonales $O(1)$ sin duplicación de memoria.
+                                        </p>
+                                        <div class="p-2 rounded bg-white border border-[#E7DAC6] text-[10px] font-mono text-teal-900 text-center">
+                                            $$\mathcal{T}(p, z, t, v) \implies \text{slice}(\{ z=z^*, t=t^*, v=R \})$$
+                                        </div>
+                                    </div>
+
+                                    <!-- Motor 5: Albini Fire Spotting Submesh -->
+                                    <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DAC6] space-y-2 md:col-span-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-red-950 font-mono text-[11px]">5. fire-spotting-albini.js (Sub-malla Balística de Pavesas)</span>
+                                            <span class="px-2 py-0.5 rounded text-[9px] font-mono bg-red-100 text-red-800 font-bold">Albini 1979 & Tarifa 1965</span>
+                                        </div>
+                                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                                            Acople cinemático entre el frente de Rothermel 2D y la sub-malla estocástica de dispersión de pavesas. Modela elevación convectiva $z_{\text{loft}}$, alcance balístico horizontal $D_{\text{spot}}$, tiempo de combustión residual y probabilidad de salto $\mathbb{P}_{\text{salto}}$ sobre cortafuegos perimetrales bajo viento Puelche ($U > 60\text{ km/h}$).
+                                        </p>
+                                        <div class="p-2 rounded bg-white border border-[#E7DAC6] text-[10px] font-mono text-red-900 text-center overflow-x-auto">
+                                            $$D_{\text{spot}} = 0.052 \cdot H_{\text{copa}}^{0.8} \cdot U_{\text{ráfaga}}^{1.15} \cdot \ln\left(1 + \frac{z_{\text{loft}}}{H_{\text{copa}}}\right), \quad \mathbb{P}_{\text{salto}} = 1 - \exp\left(-\frac{D_{\text{spot}}}{W_{\text{faja}}} \cdot \left[\frac{80 - \text{LFMC}}{60}\right]\right)$$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ramas de Simulación What-If -->
+                            <div class="space-y-3 pt-4 border-t border-[#E7DAC6]">
+                                <h4 class="text-xs font-mono font-bold text-stone-700 uppercase tracking-wider flex items-center gap-2">
+                                    <span>🌿</span> Arquitectura What-If: Separación Estricta Telemetría vs Simulación
+                                </h4>
+                                <p class="text-xs text-stone-600 leading-relaxed">
+                                    A diferencia de paneles tradicionales donde alterar un slider sobreescribe las lecturas vivas, AgriTwin mantiene la telemetría in-situ como el estado ancla en $t_0$, mientras bifurca 4 ramas de pronóstico en paralelo:
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
+                                    <div class="p-3 rounded-xl bg-white border border-stone-200 shadow-sm space-y-1">
+                                        <span class="font-bold text-stone-900 text-[11px]">baseline</span>
+                                        <p class="text-[10px] text-stone-500 font-sans">Pronóstico nominal con riego regularizado (28 L/s) y $K_s = 1.0$.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 shadow-sm space-y-1">
+                                        <span class="font-bold text-rose-900 text-[11px]">pump_failure</span>
+                                        <p class="text-[10px] text-rose-700 font-sans">Falla de bomba: Riego $= 0\text{ mm/día}$, agotamiento hacia PMP en día 4.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 shadow-sm space-y-1">
+                                        <span class="font-bold text-amber-900 text-[11px]">heatwave_puelche</span>
+                                        <p class="text-[10px] text-amber-700 font-sans">Ola de calor: $ET_0 \times 1.45$, desecación acelerada de estratos $0-30\text{ cm}$.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm space-y-1">
+                                        <span class="font-bold text-emerald-900 text-[11px]">deficit_rdi</span>
+                                        <p class="text-[10px] text-emerald-700 font-sans">Riego deficitario: $60\%$ de $ET_c$, $40\%$ de ahorro con $K_s \ge 0.82$.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer del Módulo 14 -->
+                            <div class="p-4 rounded-xl bg-[#F5EFEB] border border-[#E7DAC6] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs">
+                                <div class="text-stone-600">
+                                    Especificación Técnica Canónica DestinE v4.2.0 • Puerto 7777 • Motores en <code>js/engines/</code>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    
+                                    <a href="docs/ARQUITECTURA_DIGITAL_TWIN_DESTINE.md" target="_blank" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold cursor-pointer transition-all shadow-sm flex items-center gap-1.5">
+                                        <span>📜</span> <span>Ver Doctrina (.md)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- /.lg:col-span-8 (Panel Derecho Módulos) -->
