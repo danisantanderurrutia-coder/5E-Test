@@ -952,10 +952,10 @@
              ═══════════════════════════════════════════════════════════════════ -->
         <div class="cover-page">
             <div class="cover-institution">
-                Iniciativa de Investigación AgriTwin • Agrotech Lab Chile
+                5°E Quinto Elemento (:7778) • Ecosistema AgroTech Chile
             </div>
             <div class="cover-series">
-                Serie Técnica Monográfica en Biofísica Territorial, Teledetección y Cuantificación de Incertidumbre
+                Paper 1 • Serie Técnica Monográfica en Biofísica de Cuenca, 4 Elementos, MONICA y Cuantificación de Incertidumbre
             </div>
 
             <div class="cover-seal">
@@ -963,15 +963,15 @@
             </div>
 
             <div class="cover-badge">
-                MONOGRAFÍA CIENTÍFICA CANÓNICA • ACREDITACIÓN OPERACIONAL TRL 7/8
+                PAPER 1 CANÓNICO (5°E + NÚCLEO BIOFÍSICO) • ACREDITACIÓN OPERACIONAL TRL 7/8
             </div>
 
             <h1 class="cover-title">
-                AgriTwin: Un Gemelo Digital Biofísico Multiescala para la Resiliencia Hídrica, la Gestión Multiamenaza y el Diseño Regenerativo de Cuenca
+                5°E (Quinto Elemento) · Núcleo Biofísico Multiescala: Resiliencia Hídrica de Cuenca, Gestión Multiamenaza y Modelación Edáfica MONICA
             </h1>
 
             <div class="cover-subtitle">
-                De la atomización parcelaria al continuo territorial: Integración de Agro-Hidrología semi-distribuida, Balística de Incendios, Topoclimatología Catabática, Teledetección de 10 Bandas, Geometría Keyline y Metrología ISO/IEC Guide 98-3 (GUM) en el Maule Sur, Chile
+                Separación arquitectónica 5°E (:7778) ↔ xGemeloDigital (:7777, Paper 4): Integración de los 4 Elementos de Cuenca (Agua, Fuego, Aire, Tierra), solver Richards 1D-MONICA por celda H3, Cono de Thiem, Operadores Landscope/Theobald, Subrogado PPO, OGC y Metrología GUM / Klemeš en el Maule Sur, Chile
             </div>
 
             <!-- Bloque Canónico de Autoría -->
@@ -1023,8 +1023,8 @@
 
             <div class="cover-footer">
                 <span>Santiago / Talca, Región del Maule, Chile</span>
-                <span>Edición Canónica • Noviembre 2026</span>
-                <span>Aprobado para Comités I+D</span>
+                <span>Edición Canónica 5°E (v3.4) • Diciembre 2026</span>
+                <span>Desacople 5°E (:7778) ↔ xGemeloDigital (:7777, Paper 4)</span>
             </div>
         </div>
 
@@ -1311,9 +1311,9 @@
 
         <h2 class="section-title">2.2. Arquitectura de Motores Desacoplados y Modelo Agro-Hidrológico Semi-Distribuido SCS-CN con TWI y Balance SPAC</h2>
         
-        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura de Motores Headless v3.3.1, Integración Multiresolución (OGC DGGS / H3) y Separación Online vs. Precalculado</h3>
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura Desacoplada 5°E (:7778) ↔ xGemeloDigital (:7777), Integración Multiresolución (OGC DGGS / H3) y Doctrina Visual VSD</h3>
         <p style="margin-bottom: 12px;">
-            Para sortear las severas restricciones de conectividad y capacidad de cómputo del agro rural chileno sin sacrificar el rigor de la física continua, <strong>AgriTwin v3.3.0</strong> implementa un <strong>desacople estricto entre ocho motores biofísicos headless</strong> (<code>richards-monica-engine.cjs</code>, <code>soil-water-engine.cjs</code>, <code>basin-hydrology-engine.cjs</code>, <code>crop-suitability-engine.cjs</code>, <code>data-cube-engine.cjs</code>, <code>stac-cog-client.cjs</code>, <code>spiffs-wal-shadow.cjs</code> y <code>tactical-surface-engine.cjs</code>) servidos desde <code>agritwin/server.cjs</code> (puerto <code>7777</code>), completamente aislados del auditor visual <strong>AgriTwin VSD Standalone</strong> (<code>agritwin-vsd/</code>, puerto <code>7799</code>, 0 bytes en producción).
+            Para responder a las restricciones de conectividad y capacidad de cómputo del agro rural chileno sin sacrificar el rigor de la física continua, la arquitectura consolidada del ecosistema (<strong>núcleo biofísico v3.3.1 + desacople v3.4</strong>) separa dos productos autónomos sobre <strong>ocho motores biofísicos headless puros compartidos</strong> (<code>richards-monica-engine.cjs</code>, <code>soil-water-engine.cjs</code>, <code>basin-hydrology-engine.cjs</code>, <code>crop-suitability-engine.cjs</code>, <code>data-cube-engine.cjs</code>, <code>stac-cog-client.cjs</code>, <code>spiffs-wal-shadow.cjs</code> y <code>tactical-surface-engine.cjs</code>): (i) <strong>5°E Quinto Elemento</strong> (<code>quinto-elemento/</code>, puerto <code>:7778</code>, objeto de este Paper 1), visor satelital multiamenaza de cuenca ($122.070\,\text{ha}$) organizado en 4 Elementos más modelación edáfica <strong>MONICA / Richards 1D</strong> por celda H3 y gobernanza Ostrom (con demo pública estática <code>5E-Test</code>); y (ii) <strong>xGemeloDigital</strong> (<code>agritwin/</code>, puerto <code>:7777</code>, desarrollado en el <strong>Paper 4, en elaboración</strong>), gemelo 3D operativo intrapredial ($24.8\,\text{ha}$) con estricto <strong>Aislamiento de Sensores de Predio (ADR-001)</strong>, conectado mediante contratos auditados (<code>audit_contracts_5e_7777_7778.py</code>) y bus <code>AgriBus</code>, además de <code>Rewild</code> (<code>:7779</code>), <code>Comunidad</code> (<code>:7780</code>) y la auditoría visual <strong>AgriTwin VSD Standalone</strong> (<code>agritwin-vsd/</code>, puerto <code>:7799</code>, Triaje <code>L4</code> en 5 Slots y <code>ADR-002</code>).
         </p>
         <p style="margin-bottom: 12px;">
             Para resolver el <strong>Problema de Cambio de Soporte Espacial (COSP / MAUP)</strong> al cruzar fuentes de resolución nativa heterogénea (Open-Meteo ~9 km, ISRIC SoilGrids 250 m, DEM 12,5–30 m, Sentinel-2 10–20 m y columnas 1D), la plataforma adopta el <strong>Estándar Híbrido</strong> y una separación explícita entre cómputo en vivo y precalculado:
@@ -1322,7 +1322,7 @@
             <li><strong>Capa Continua en Vivo (Atmósfera, Helada, Viento y NDVI):</strong> Renderizado continuo bajo el <em>Patrón Windy</em> (satélite monocromo + rampas científicas de Fabio Crameri). Resuelve en &lt;100 ms balance radiativo nocturno <strong>Stefan-Boltzmann + Brutsaert (1975)</strong> acoplado a <strong>HAND</strong> (<code>/api/simulation/frost</code>), escalamiento <strong>Clausius-Clapeyron (+ΔT)</strong>, amortiguación <strong>Keyline</strong> y cortafuegos <strong>WUI / Byram</strong> (<code>/api/simulation/basin-scenarios</code>).</li>
             <li><strong>Grilla Discreta Oficial OGC DGGS / H3 (<code>h3-js</code> sobre 122.070 ha):</strong> <code>crop-suitability-engine.cjs</code> tesela la macro-cuenca Maule Sur sin huecos mediante <strong>358 hexágonos H3 Res 7</strong> (~516 ha), subdividiendo el área visible a <strong>Res 8</strong> (~74 ha) y <strong>Res 9</strong> (~10,5 ha, compatible 1:1 con <strong>ISRIC SoilGrids 2.0 a 250 m</strong>). Al clic (<code>/api/h3/cell/:h3Id</code>) proyecta el borde del hexágono padre, consulta SoilGrids con caché en disco, calcula <strong>Aptitud de Cultivos (0–100%)</strong> e instancia <strong>MONICA Richards 1D</strong>.</li>
             <li><strong>Asimilación Progresiva Kalman (Prior → Posterior):</strong> Construye línea base con clima + satélite + suelo y expone <code>POST /api/simulation/assimilate</code> (<code>assimilateObservation</code> + <code>kalmanUpdate</code>) para corregir el modelo al ingresar lecturas reales de sondas LoRa o calicatas.</li>
-            <li><strong>Separación Online (:7777) vs. Orquestador Modular Offline (<code>scripts/offline-pipelines/run_all.py</code>) y Gobernanza Continua (Figura 1):</strong> Los pre-cálculos geoespaciales pesados se ejecutan en batch idempotente fuera de Node.js mediante <code>run_all.py</code>. El Paso 1 (<code>step_01_h3_dem_hand.py</code>) precalcula elevación real, pendiente y <strong>HAND</strong> desde <strong>Copernicus DEM GLO-90</strong> para <strong>521 celdas H3</strong> (<code>agritwin/data/precomputed/h3_dem_hand.json</code>) y publica <code>pipeline_manifest.json</code> (consultable y ejecutable en caliente vía <code>GET/POST /api/pipelines/*</code> desde el Vault <code>#docs-dggs</code>). Los pasos raster 2D (D8 12,5 m, Rothermel 2D, Saint-Venant 2D, Theobald) quedan declarados en el manifiesto como <code>planned</code>, con auditoría standalone en <strong>AgriTwin VSD (:7799)</strong>.</li>
+            <li><strong>Separación Online (:7778 / :7777) vs. Orquestador Modular Offline (<code>scripts/offline-pipelines/run_all.py</code>) y Gobernanza Continua (Figura 1):</strong> Los pre-cálculos geoespaciales pesados se ejecutan en batch idempotente fuera de Node.js mediante <code>run_all.py</code>. El Paso 1 (<code>step_01_h3_dem_hand.py</code>) precalcula elevación real, pendiente y <strong>HAND</strong> desde <strong>Copernicus DEM GLO-90</strong> para <strong>521 celdas H3</strong> (<code>agritwin/data/precomputed/h3_dem_hand.json</code>) y publica <code>pipeline_manifest.json</code> (consultable y ejecutable en caliente vía <code>GET/POST /api/pipelines/*</code>). Los pasos raster 2D (D8 12,5 m, Rothermel 2D, Saint-Venant 2D, Theobald) quedan declarados en el manifiesto como <code>planned</code>, con auditoría standalone en <strong>AgriTwin VSD (:7799)</strong>.</li>
         </ul>
 
         <figure class="figure-card">
@@ -1604,6 +1604,18 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             donde el flujo interfacial $q_{i+1/2}$ se resuelve con la función pedotransferencial de Campbell (1974) $\psi_i(\theta_i) = \psi_{e, i} (\theta_i / \theta_{s, i})^{-b_i}$, y la extracción radical $S_{\text{root}, i}(t)$ incorpora la función de reducción por anoxia y estrés estomático de Feddes et al. (1978).
         </p>
 
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.13. Hidrogeología Subterránea: Balance de Acuífero y Cono de Depresión Radial de Thiem</h3>
+        <p>
+            Dado que Sentinel-2 y Sentinel-1 solo captan la superficie edáfica, el nivel freático se estima mediante balance de masa acoplado a la recarga por percolación profunda ($\Delta h_{\text{wt}} = (R_{\text{infil}} - Q_{\text{bombeo}} - Q_{\text{base}})/S_y$, con $S_y \in [0.08, 0.15]$ sujeto a calibración en pozos DGA) y se evalúa la interferencia entre pozos APR vecinos mediante el cono radial estacionario de <strong>Thiem (1906)</strong>:
+            $$s(r) = \frac{Q}{2\pi T}\,\ln\!\left(\frac{R}{r}\right)$$
+            con transmisividad $T$ y radio de influencia $R$, anticipando pérdidas críticas de carga hidráulica durante el estiaje.
+        </p>
+
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.14. Operadores Geomorfométricos y de Paisaje (Landscope, Geomorphons y Corredores Theobald)</h3>
+        <p>
+            El núcleo territorial incorpora cuatro operadores derivados del DEM y uso de suelo: (i) redes de acumulación de flujo topográfico <strong>D8</strong>; (ii) clasificación geomorfológica (<em>Geomorphons</em>) e insolación solar ($\text{Wh/m}^2$); (iii) <strong>Ficha Edafológica Diagnóstica 1-Clic</strong>; y (iv) <strong>Corredores Ecológicos de Mínima Resistencia (Theobald)</strong> basados en superficies de fricción energética para conectar fragmentos de bosque nativo con el valle productivo.
+        </p>
+
         <h2 class="section-title">2.3. Dinámica Pirogénica, Balística de Pavesas y Regímenes Eólicos</h2>
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.3.1. Propagación Cuasi-Estacionaria del Frente de Fuego según Modelo Físico de Rothermel</h3>
@@ -1858,11 +1870,12 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             AgriTwin modela la interacción física entre la demanda de especies sensibles plantadas por decisión comercial y las discontinuidades del perfil edáfico (e.g., cerezos sobre estrato con tosca a 45 cm con $K_{\text{sat}} = 0.8\text{ mm/h}$). Ante sobre-riego, se induce una napa colgada <em>perched</em> en $z_3$ ($\theta \ge 38\%$), diagnosticando hipoxia por asfixia radicular ($ODR < 0.20\,\mu\text{g}\cdot\text{cm}^{-2}\cdot\text{min}^{-1}$) a las <strong>$+12\text{ a }+14\,\text{horas}$</strong> ($K_s \to 0.15$). Esto anticipa en más de 9 días la caída espectral tardía en $NDVI$, resolviendo el desfase biofísico entre la raíz y el dosel.
         </p>
 
-        <h3 class="section-subtitle">2.6.6. El Filtro Pragmático de DestinE: De la Exascala a Motores Isomórficos Zero-DOM con Slicing $O(1)$</h3>
+        <h3 class="section-subtitle">2.6.6. El Filtro Pragmático de DestinE: De la Exascala a Motores Isomórficos Zero-DOM, Subrogado RL y PPO</h3>
         <p>
-            AgriTwin traduce los principios de DestinE a motores en JavaScript puro (<code>data-cube-engine.js</code>) con memoria contigua linealizada:
+            El núcleo biofísico traduce los principios de DestinE a motores en JavaScript puro (<code>data-cube-engine.js</code>) con memoria contigua linealizada:
             $$\text{Offset}(p, z, t, v) = p \cdot (Z \cdot T \cdot V) + z \cdot (T \cdot V) + t \cdot V + v \implies \mathcal{O}(1)$$
-            Las proyecciones ortogonales (mapa espacial 2D, matriz estratigráfica de calicata virtual y serie temporal 1D) se ejecutan en <strong>$<5\,\text{ms}$</strong>, posibilitando la simulación completa sin conexión (<em>offline</em>) en el navegador del agricultor en pleno secano.
+            Las proyecciones ortogonales se ejecutan en <strong>&lt;5 ms</strong> para operación autónoma sin conexión. Para mantener $60\,\text{FPS}$ sobre cientos de celdas H3 manteniendo la física de <strong>MONICA / Richards 1D</strong>, la arquitectura bi-modal combina ejecución completa en servidor con un <strong>metamodelo subrogado XGBoost</strong> ($18\,\mu\text{s}$ por celda, $R^2 = 0.994$) acoplado al optimizador secuencial <strong>PPO (<em>Proximal Policy Optimization</em>)</strong>:
+            $$L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( r_t(\theta) \hat{A}_t, \, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}_t \right) \right]$$
         </p>
 
 
@@ -2508,9 +2521,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             En fase TRL 4 (Sensor Virtual Puro sin sondas), $\mathbf{K} \to 0$ y el gemelo opera con física de conservación con $KGE \ge 0.915$ y $PBIAS &lt; 6\%$. Al desplegar en fase TRL 7 exactamente 1 sonda de referencia por cada 25 ha, el término de innovación $(\mathbf{y}_{\text{obs}} - \mathbf{H}\hat{\mathbf{x}})$ colapsa la varianza residual en un $86.4\%$ (demostración de la Hipótesis 3), completando la ruta de maduración tecnológica sin rehacer el gemelo.
         </p>
 
-        <h3 class="section-subtitle">4.5.4. Validación del Salto a AgriTwin v3.0.0: Solver Richards 1D-MONICA (5 Estratos), Surrogate RL (18 µs), Replay SPIFFS WAL y Pila OGC</h3>
+        <h3 class="section-subtitle">4.5.4. Validación del Salto a v3.3.1 / Desacople 5°E (:7778) ↔ xGemeloDigital (:7777): Richards 1D-MONICA, Surrogate RL + PPO, Replay SPIFFS WAL y Pila OGC</h3>
         <p>
-            En la versión unificada <strong>AgriTwin v3.0.0 (SemVer Ciberfísico)</strong> servida desde el monolito en el puerto <code>7777</code> (<code>server.cjs</code>), la plataforma opera bajo <strong>coexistencia dual</strong> entre la línea base FAO-56 (<code>soil-water-engine.js</code>) y el nuevo motor mecanístico <code>richards-monica-engine.js</code> (5 estratos verticales: $0\text{--}10, 10\text{--}25, 25\text{--}50, 50\text{--}75, 75\text{--}100\,\text{cm}$ con retención de Campbell $\psi(\theta)$, función de anoxia radicular de Feddes $\psi_1$, ciclo C/N de Michaelis-Menten de ZALF MONICA y aproximador <em>Surrogate RL</em> en $18\,\mu\text{s}$ para mallas hexagonales H3 en los 4 niveles espaciales AMR), acoplado al gestor de resiliencia IoT <code>spiffs-wal-shadow.js</code> y a la pila nativa <strong>OGC / IDE Chile (<code>EPSG:32719</code>)</strong> (<code>/api/ogc/features</code>, <code>/api/ogc/edr</code>, <code>/api/ogc/sta/v1.1</code>).
+            En la arquitectura desacoplada <strong>v3.4</strong> (sobre el núcleo biofísico validado <strong>v3.3.1</strong>) —separando a <strong>5°E Quinto Elemento</strong> (<code>:7778</code>, cuenca + MONICA por celda H3) de <strong>xGemeloDigital</strong> (<code>:7777</code>, gemelo 3D predial del <strong>Paper 4</strong>)—, la plataforma integra el motor mecanístico <code>richards-monica-engine.cjs</code> (5 estratos con Campbell $\psi(\theta)$, anoxia de Feddes $\psi_1$, cinética C/N de Michaelis-Menten de ZALF MONICA y aproximador <em>Surrogate RL / PPO</em> en $18\,\mu\text{s}$ para mallas H3/AMR N1–N4), contratos tipados anti-deriva + privacidad federada <code>FedAvg</code>, gestor de resiliencia IoT <code>spiffs-wal-shadow.cjs</code> y la pila nativa <strong>OGC / IDE Chile (<code>EPSG:32719</code>)</strong> (<code>/api/ogc/features</code>, <code>/api/ogc/edr</code>, <code>/api/ogc/sta/v1.1</code>).
         </p>
         <p>Las <strong>Figuras 22 a 25</strong> resumen el contraste arquitectónico de los cuatro subsistemas avanzados del núcleo físico: perfil Richards 1D-MONICA de 5 estratos (<strong>Figura 22</strong>), recuperación de estado ante desconexión mediante SPIFFS WAL + Kalman (<strong>Figura 23</strong>), resolución espacial de la malla adaptativa AMR frente al polígono uniforme (<strong>Figura 24</strong>) y atenuación de hidrogramas por movimiento de tierras CutSheetRX-Keyline (<strong>Figura 25</strong>).</p>
         <figure class="figure-card">
@@ -2551,15 +2564,15 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <li><strong>Fronteras Honestas de Dominio:</strong> El menor ajuste en Río Maipo (<code>r = 0.32</code>) frente a Purapel (<code>r = 0.81</code>) y Malleco (<code>r = 0.78</code>) delimita la frontera física de HBV 1-punto: plenamente transferible en cuencas pluviales/mixtas mediterráneas, mientras que cuencas glaciares &gt;4.000 m requieren bandas altitudinales nival-glaciares.</li>
         </ol>
 
-        <h1 class="part-title">Parte V: Conclusiones y Transferencia Tecnológica</h1>
+        <h1 class="part-title">Parte V: Conclusiones y Transferencia Tecnológica (5°E + Núcleo Compartido)</h1>
         <p>
-            El presente compendio consolida el marco teórico, matemático y empírico de <strong>AgriTwin v3.3.1</strong> como un Gemelo Digital Biofísico Multiescala para cuencas agrícolas mediterráneas:
+            El presente compendio (Paper 1) consolida el marco teórico, matemático y empírico de <strong>5°E (Quinto Elemento, <code>:7778</code>)</strong> y del núcleo biofísico compartido (<code>v3.3.1</code> + desacople <code>v3.4</code>) para cuencas agrícolas mediterráneas:
         </p>
         <ol>
             <li><strong>Validación Científica Integral ($H_1$–$H_5$):</strong> Las cinco hipótesis fueron contrastadas sobre datos reales independientes. El núcleo biofísico v3.3.1 superó a FAO-56 en correlación vertical profunda (<code>r = 0.919</code> vs. <code>0.872</code>) y al aire crudo en temperatura edáfica profunda (<code>RMSE = 1.81 °C</code>, <code>SS = +0.588</code>), elevó la detección de heladas reales en Chillán DMC (<code>CSI = 0.524</code>, <code>F1 = 0.688</code>) y sostuvo eficiencia hidrológica fuera de muestra en megasequía en cuencas mediterráneas DGA (Purapel <code>r = 0.808, NSE = 0.513</code>; Malleco <code>r = 0.775, KGE = 0.699, NSE = 0.580</code>).</li>
             <li><strong>Demostración Empírica de la Asimilación Frugal:</strong> Sobre 731 días reales ERA5-Land, la fusión <em>Prior físico + Kalman persistente</em> colapsó el RMSE desde 6.04% hasta <strong>3.23%</strong> con una lectura mensual (<code>SS = +0.714</code>) y <strong>1.81%</strong> con sonda diaria (<code>SS = +0.910</code>), con 0 falsos positivos en <code>drift_flag</code> (<code>Precision = 1.000</code>).</li>
-            <li><strong>Arquitectura Operacional Auditable (v3.3.1):</strong> Separación verificada entre motores en vivo (<code>:7777</code>, &lt;100 ms), orquestador offline idempotente (<code>scripts/offline-pipelines/run_all.py</code> → <code>h3_dem_hand.json</code> Copernicus DEM sobre 521 celdas H3 + <code>pipeline_manifest.json</code>), visor de Calicata 0–100 cm por hexágono H3, y auditoría visual standalone en <code>AgriTwin VSD (:7799)</code>.</li>
-            <li><strong>Honestidad Epistemológica y Proyección I+D:</strong> Al transparentar procedencia (<code>provenance</code>, <code>is_real</code>) y fronteras físicas de dominio, este trabajo sustenta transferencia tecnológica en terreno, postulaciones ANID/CORFO y publicaciones arbitradas.</li>
+            <li><strong>Arquitectura Operacional Desacoplada y Auditable (<code>5°E :7778</code> ↔ <code>xGemeloDigital :7777</code>):</strong> Separación verificada entre el visor satelital de cuenca <strong>5°E</strong> (<code>quinto-elemento/</code>, <code>:7778</code> + demo pública <code>5E-Test</code>) y el gemelo 3D operativo predial <strong>xGemeloDigital</strong> (<code>agritwin/</code>, <code>:7777</code>, desarrollado en el <strong>Paper 4, en elaboración</strong>), compartiendo motores puros (&lt;100 ms, incluyendo MONICA, Thiem, Piro-Vórtice WUI, PPO subrogado y operadores Landscope/Theobald), orquestador offline (<code>scripts/offline-pipelines/run_all.py</code> → <code>h3_dem_hand.json</code> sobre 521 celdas H3), auditoría de contratos (<code>audit_contracts_5e_7777_7778.py</code>) y auditoría visual standalone en <code>AgriTwin VSD (:7799)</code>.</li>
+            <li><strong>Honestidad Epistemológica y Proyección I+D:</strong> Al transparentar procedencia (<code>provenance</code>, <code>is_real</code>) y fronteras físicas de dominio, este Paper 1 sustenta transferencia tecnológica territorial en terreno, postulaciones ANID/CORFO y publicaciones arbitradas, en articulación directa con los Papers 2–3 (hindcasts históricos) y el Paper 4 (operación predial 3D).</li>
         </ol>
 
         <!-- ═══════════════════════════════════════════════════════════════════

@@ -899,11 +899,12 @@
     main.innerHTML = `
       <div style="max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div><div class="e5-mono" style="font-size:11px;color:var(--e5-accent);font-weight:700;">TRAZABILIDAD CIENTÍFICA · VAULT DE CUENCA v3.2.0</div><h2 style="margin:2px 0 0;font-size:20px;font-weight:800;">Documentación &amp; Trilogía de Papers</h2></div>
+          <div><div class="e5-mono" style="font-size:11px;color:var(--e5-accent);font-weight:700;">TRAZABILIDAD CIENTÍFICA · VAULT DE CUENCA v3.4</div><h2 style="margin:2px 0 0;font-size:20px;font-weight:800;">Documentación &amp; Serie de 4 Papers</h2></div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="/docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html" target="_blank" class="e5-btn e5-btn-primary" style="text-decoration:none;font-size:11.5px;">📄 Paper 1: Marco Teórico &amp; UQ</a>
+            <a href="/docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html" target="_blank" class="e5-btn e5-btn-primary" style="text-decoration:none;font-size:11.5px;">📄 Paper 1: 5°E + MONICA &amp; UQ</a>
             <a href="/docs/INFORME_HINDCAST_REAL_IMPRIMIBLE.html" target="_blank" class="e5-btn" style="text-decoration:none;font-size:11.5px;">🔥 Paper 2: Hindcast Incendios</a>
             <a href="/docs/INFORME_HINDCAST_REAL_INUNDACIONES_IMPRIMIBLE.html" target="_blank" class="e5-btn" style="text-decoration:none;font-size:11.5px;">🌊 Paper 3: Hindcast Inundaciones</a>
+            <a href="/docs/PAPER_4_XGEMELODIGITAL_IMPRIMIBLE.html" target="_blank" class="e5-btn" style="text-decoration:none;font-size:11.5px;border-color:#d97706;color:#fbbf24;">🚧 Paper 4: xGemeloDigital (En elab.)</a>
           </div>
         </div>
 

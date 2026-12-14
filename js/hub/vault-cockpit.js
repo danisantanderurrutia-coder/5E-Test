@@ -787,9 +787,9 @@ FIN DEL INFORME TÉCNICO • AGROTWIN DIGITAL TWIN PLATFORM (HTTP://LOCALHOST:77
 
         // Llamada de inicialización de Badges y Obras al cargar el mapa
         setTimeout(() => {
-            addHexBadgesToMap();
-            initObrasGisMarkers();
-            loadCooperativeProjects();
+            if (typeof addHexBadgesToMap === 'function') addHexBadgesToMap();
+            if (typeof initObrasGisMarkers === 'function') initObrasGisMarkers();
+            if (typeof loadCooperativeProjects === 'function') loadCooperativeProjects();
             handleRouteHash();
             if (!window.basinTwin && typeof BasinTwinEngine !== 'undefined') {
                 window.basinTwin = new BasinTwinEngine();

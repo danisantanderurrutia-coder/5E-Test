@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper 4 (En Elaboración): xGemeloDigital Operativo 3D • AgroTech Chile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) {
+                    retries++;
+                    setTimeout(initKaTeX, 60);
+                }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-sheet: #ffffff;
+            --bg-subtle: #edf2f7;
+            --bg-callout: #ecfdf5;
+            --bg-draft: #fffbeb;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #059669;
+            --accent-secondary: #b45309;
+            --border-color: #cbd5e1;
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --body-size: 16px;
+            --line-height: 1.78;
+            --max-width: 960px;
+            --text-align-body: left;
+        }
+
+        body[data-theme="dark"] {
+            --bg-page: #040d13;
+            --bg-sheet: #081822;
+            --bg-subtle: #0f2534;
+            --bg-callout: rgba(16, 185, 129, 0.08);
+            --bg-draft: rgba(245, 158, 11, 0.09);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #34d399;
+            --accent-secondary: #fbbf24;
+            --border-color: #1e3a4a;
+        }
+
+        body[data-format="editorial"] {
+            --font-display: 'Newsreader', Georgia, serif;
+            --font-body: 'Newsreader', Georgia, serif;
+            --body-size: 17.5px;
+            --line-height: 1.85;
+            --max-width: 880px;
+        }
+
+        body[data-align="justify"] {
+            --text-align-body: justify;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 84px 20px 60px;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            line-height: var(--line-height);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .top-toolbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(8, 24, 34, 0.94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.06);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .toolbar-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-decoration: none;
+        }
+        .toolbar-btn:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+        .toolbar-btn.active {
+            background: #059669;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+        }
+
+        .sheet {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 56px 64px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+        h1 { font-size: 2.35rem; margin: 0.4rem 0 1rem; letter-spacing: -0.01em; }
+        h2 { font-size: 1.6rem; margin-top: 2.5rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.45rem; color: var(--accent); }
+        h3 { font-size: 1.2rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--accent-secondary); }
+
+        p, li { text-align: var(--text-align-body); }
+        code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge-amber { background: rgba(217, 119, 6, 0.14); color: var(--accent-secondary); border: 1px solid rgba(217, 119, 6, 0.4); }
+        .badge-emerald { background: rgba(5, 150, 105, 0.12); color: var(--accent); border: 1px solid rgba(5, 150, 105, 0.35); }
+
+        .callout {
+            background: var(--bg-callout);
+            border-left: 4px solid var(--accent);
+            padding: 18px 22px;
+            border-radius: 0 12px 12px 0;
+            margin: 22px 0;
+        }
+        .callout-draft {
+            background: var(--bg-draft);
+            border-left: 4px solid var(--accent-secondary);
+            padding: 18px 22px;
+            border-radius: 0 12px 12px 0;
+            margin: 22px 0;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.92em; }
+        th, td { border: 1px solid var(--border-color); padding: 10px 14px; text-align: left; }
+        th { background: var(--bg-subtle); font-weight: 700; }
+
+        @media print {
+            .top-toolbar { display: none !important; }
+            body { padding: 0; background: #fff; color: #000; }
+            .sheet { box-shadow: none; border: none; padding: 18px; max-width: 100%; }
+        }
+        @media (max-width: 720px) {
+            .sheet { padding: 28px 20px; }
+            h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body data-theme="light" data-format="modern" data-align="left">
+    <nav class="top-toolbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="font-family:var(--font-mono);color:#34d399;">PAPER 4 • xGEMELODIGITAL (:7777)</strong>
+            <span style="padding:2px 8px;border-radius:999px;background:rgba(245,158,11,0.2);color:#fbbf24;font-family:var(--font-mono);font-size:10px;font-weight:700;">🚧 EN ELABORACIÓN v0.1</span>
+        </div>
+
+        <div class="toolbar-group">
+            <button class="toolbar-btn active" id="btnLight" onclick="setTheme('light')">Claro</button>
+            <button class="toolbar-btn" id="btnDark" onclick="setTheme('dark')">Oscuro</button>
+        </div>
+
+        <div class="toolbar-group">
+            <button class="toolbar-btn active" id="btnModern" onclick="setFormat('modern')">Moderna</button>
+            <button class="toolbar-btn" id="btnEditorial" onclick="setFormat('editorial')">Nature Editorial</button>
+        </div>
+
+        <div class="toolbar-group">
+            <button class="toolbar-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <a class="toolbar-btn" href="PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html">📄 Ir a Paper 1 (5°E)</a>
+        </div>
+    </nav>
+
+    <main class="sheet">
+        <div class="badge-row">
+            <span class="badge badge-amber">🚧 Paper 4 · Borrador Vivo v0.1 (En Elaboración)</span>
+            <span class="badge badge-emerald">xGemeloDigital · Puerto :7777 · Fundo Meniel 24.8 ha</span>
+        </div>
+
+        <h1>xGemeloDigital: Gemelo Digital Operativo 3D Intrapredial, Asimilación Federada y Control Biofísico en Tiempo Real</h1>
+        <p class="mono" style="color:var(--text-muted);font-size:0.85em;margin-top:-6px;">
+            Daniel Santander Urrutia • AgroTech Lab Chile • Maule Sur / Living Lab Parral • Diciembre 2026
+        </p>
+
+        <div class="callout-draft">
+            <strong>Deslinde Arquitectónico Oficial (Paper 1 vs. Paper 4):</strong> Este <strong>Paper 4 (en elaboración activa)</strong> aborda exclusivamente el gemelo operativo vivo puertas adentro del predio (<strong><code>xGemeloDigital</code></strong>, <code>agritwin/</code>, puerto <code>:7777</code>). La modelación satelital multiamenaza de cuenca a $122.070\,\text{ha}$ —incluyendo los 4 Elementos, H3, hidrología D8/Thiem, Piro-Vórtice WUI y el núcleo edáfico <strong>MONICA / Richards 1D</strong> a escala de cuenca— se presenta en el <strong>Paper 1 (<code>5°E Quinto Elemento</code>, <code>:7778</code>)</strong>.
+        </div>
+
+        <h2>1. Fundamento de la Separación: Predio vs. Cuenca (<code>ADR-001</code>)</h2>
+        <p>
+            Separar la inteligencia territorial regional (<code>5°E :7778</code>) de la operación cotidiana del campo (<code>xGemeloDigital :7777</code>) elimina el acoplamiento monolítico previo y resuelve tres exigencias de ingeniería de campo:
+        </p>
+        <ol>
+            <li><strong>Aislamiento de Sensores de Predio (<code>ADR-001</code>):</strong> El gemelo 3D representa únicamente los activos propios del agricultor (cuarteles, tranque, riego, nodos KioT, corrales, energía solar), consumiendo alertas climáticas y caudales externos como condiciones de contorno (<code>:7778 → :7777</code>).</li>
+            <li><strong>Privacidad de Datos Productivos:</strong> Costos de insumos, rendimientos, manejo animal PRV y estado energético no abandonan la instancia privada del predio ni se filtran al visor comunitario ni al cascarón público <code>5E-Test</code>.</li>
+            <li><strong>Operación Desconectada en Secano:</strong> Persistencia local con cola <code>SPIFFS/LittleFS WAL</code> y reconciliación determinista frente a cortes de red.</li>
+        </ol>
+
+        <h2>2. Arquitectura 3D PBR, Subsuelo <code>0–150 cm</code> y Contratos Desacoplados</h2>
+        <table>
+            <thead>
+                <tr><th>Subsistema</th><th>Implementación Actual (`:7777`)</th><th>Acoplamiento con Núcleo / `5°E`</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Motor 3D &amp; Embudo</strong></td>
+                    <td><code>Three.js WebGL</code> PBR, embudo 3 niveles (<code>acceso → landing → index.html</code>), reconfiguración Fundo Meniel `1–18` y Modo Edición 2D.</td>
+                    <td>Sincronización 2D↔3D vía bus <code>AgriBus</code> y auditoría visual standalone en <code>AgriTwin VSD (:7799)</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Subsuelo Integrado (<code>0–150 cm</code>)</strong></td>
+                    <td>Estaciones frontales con corte de calicata en 2D sin saturar el lienzo 3D con objetos falsos.</td>
+                    <td>Consulta a celda H3 vecina y solver compartido <code>MONICA / Richards 1D</code> (<code>richards-monica-engine.cjs</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Puente <code>xEcosystemMonitor</code></strong></td>
+                    <td>Traductor de grilla satelital macro hacia parámetros operativos de cuartel y riego.</td>
+                    <td>Contratos auditados extremo-a-extremo mediante <code>scripts/audit_contracts_5e_7777_7778.py</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. Resiliencia IoT, Contratos Tipados y Aprendizaje Federado (<code>FedAvg</code>)</h2>
+        <div class="callout">
+            <p style="margin-top:0;"><strong>Reconciliación <code>SPIFFS WAL + EKF</code> y Blindaje Anti-Deriva:</strong> Durante cortes rurales, los microcontroladores almacenan tramas cada 15 min en flash circular y las sincronizan en ráfaga sobre <code>spiffs-wal-shadow.cjs</code> mediante Filtro de Kalman Extendido:</p>
+            $$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k \left(\mathbf{z}_k - \mathbf{H}\hat{\mathbf{x}}_{k|k-1}\right)$$
+            <p style="margin-bottom:0;">Si el residuo de innovación supera el umbral físico ($|y_k| &gt; 12\%\,\text{VWC}$), se dispara <code>drift_flag = true</code> rechazando la observación corrupta. Toda lectura y alerta pecuaria exige contratos tipados (<code>Sensor</code>, <code>HealthAlert</code>) con rango válido, nivel de confianza y proveniencia (<code>Ley 10</code>).</p>
+        </div>
+
+        <p>
+            Para que cooperativas mejoren prescripciones conjuntas de riego/fertilización o políticas <strong>PPO</strong> sobre el subrogado de MONICA ($18\,\mu\text{s}$) sin revelar datos comerciales individuales, el diseño adopta agregación federada <strong><code>FedAvg</code></strong>:
+        </p>
+        $$W_{t+1} = \sum_{k=1}^K \frac{n_k}{n} \left( W_t - \eta \sum_{b \in \mathcal{B}_k} \nabla \ell(W_t; b) \right)$$
+
+        <h2>4. Módulos Operativos y Hoja de Ruta Experimental <em>(En Elaboración)</em></h2>
+        <ul>
+            <li><strong>🚧 Ganadería Regenerativa PRV:</strong> Rotación de potreros, carga animal y alertas sanitarias tipadas.</li>
+            <li><strong>🚧 Energía Agrovoltaica Off-Grid:</strong> Monitoreo de arreglo $2.4\,\text{kW}$, bancos LiFePO4 reciclados y despacho óptimo de bombas.</li>
+            <li><strong>🚧 Campaña TRL 7/8 Living Lab Parral:</strong> Validación gravimétrica <code>0–150 cm</code>, contraste de ahorro <code>kWh</code> con PPO y piloto multi-predio <code>FedAvg</code>.</li>
+        </ul>
+    </main>
+
+    <script>
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            document.getElementById('btnLight').classList.toggle('active', theme === 'light');
+            document.getElementById('btnDark').classList.toggle('active', theme === 'dark');
+        }
+        function setFormat(fmt) {
+            document.body.setAttribute('data-format', fmt);
+            document.getElementById('btnModern').classList.toggle('active', fmt === 'modern');
+            document.getElementById('btnEditorial').classList.toggle('active', fmt === 'editorial');
+        }
+    </script>
+</body>
+</html>

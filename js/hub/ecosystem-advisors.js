@@ -3095,7 +3095,7 @@ ${data.governance.map(g => `- ${g}`).join('\n')}
             const canvaArea = document.getElementById('canvaReportTextarea');
             if (canvaArea) {
                 canvaArea.value += "\n" + textToAppend;
-                renderCanvaReport();
+                if (typeof renderCanvaReport === 'function') renderCanvaReport();
             }
 
             alert(`✅ Ficha de "${data.title}" transferida exitosamente a Canva Report Studio.`);
@@ -3112,7 +3112,7 @@ ${data.governance.map(g => `- ${g}`).join('\n')}
             if (typeof L !== 'undefined' && typeof map !== 'undefined' && map && !window.energyFlowEngine) {
                 window.energyFlowEngine = new LivingEnergyFlowEngine(map, 'energyFlowCanvas');
             }
-            renderCanvaReport();
+            if (typeof renderCanvaReport === 'function') renderCanvaReport();
         }, 500);
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -5599,7 +5599,7 @@ function transferDossierToCanva() {
     const canvaArea = document.getElementById('canvaReportTextarea');
     if (canvaArea) {
         canvaArea.value += "\n" + textToAppend;
-        renderCanvaReport();
+        if (typeof renderCanvaReport === 'function') renderCanvaReport();
     }
     switchMasterView('dashboard');
     switchAdminTab('canva');

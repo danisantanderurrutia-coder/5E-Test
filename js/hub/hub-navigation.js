@@ -307,7 +307,7 @@
                 if (statusBar) statusBar.style.display = 'none';
                 const expandBtn = document.getElementById('btnExpandTerritorialSidebar');
                 if (expandBtn) expandBtn.classList.add('hidden');
-                closeNeighborDrawer();
+                if (typeof closeNeighborDrawer === 'function') closeNeighborDrawer();
                 const targetEl = document.getElementById('view-' + viewId);
                 if (targetEl) targetEl.classList.add('active-view');
             }
